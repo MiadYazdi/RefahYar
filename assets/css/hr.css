@@ -1,0 +1,2863 @@
+/* ═══════════════════════════════════════════════════
+   سامانه ارزیابی عملکرد — نسخه ۲.۳.۰
+
+   ⚠️ ستاره‌ها از survey.css می‌آیند (کلاس‌های pz-sv-*)
+      اینجا فقط چیدمان و کارتابل استایل می‌شود.
+   ═══════════════════════════════════════════════════ */
+
+.pz-hr-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+
+/* ---------- هدر ---------- */
+.pz-hr-top{display:flex;justify-content:space-between;align-items:center;
+  gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.pz-hr-top h1{font-size:clamp(21px,3.4vw,28px);margin:0 0 6px;color:var(--brand)}
+html[data-theme="dark"] .pz-hr-top h1{color:var(--brand-2)}
+.pz-hr-period{color:var(--muted);font-size:13.5px;margin:0}
+.pz-hr-period b{color:var(--ink)}
+
+.pz-hr-user{display:flex;align-items:center;gap:11px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:8px 14px}
+.pz-hr-avatar{width:38px;height:38px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  color:#eafff9;display:grid;place-items:center;font-weight:800;font-size:17px}
+.pz-hr-uinfo{display:flex;flex-direction:column;line-height:1.5}
+.pz-hr-uinfo b{font-size:14px}
+.pz-hr-uinfo span{font-size:11.5px;color:var(--muted)}
+.pz-hr-logout-f{margin:0}
+.pz-hr-logout{background:transparent;border:1px solid var(--line);
+  color:var(--muted);border-radius:9px;padding:6px 13px;font:inherit;
+  font-size:12.5px;cursor:pointer;transition:.25s}
+.pz-hr-logout:hover{border-color:#d14343;color:#d14343}
+
+/* ---------- کارت ---------- */
+.pz-hr-card{background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-lg,22px);padding:34px 32px;
+  box-shadow:var(--shadow);margin-bottom:20px}
+.pz-hr-card h2{font-size:19px;margin:0 0 8px}
+.pz-hr-sub{color:var(--muted);font-size:14px;line-height:2;margin:0 0 20px}
+/* 🎨 نسخه ۳.۲۲.۰ — آیکون رسمی به‌جای ایموجی بزرگ
+   خواستهٔ کارفرما: «این قشنگ نیست برای یه سایت رسمی» */
+.pz-hr-icon{text-align:center;margin-bottom:14px;line-height:0}
+.pz-hr-icon .pz-ico{display:inline-block;color:var(--brand);
+  opacity:.9;vertical-align:middle}
+html[data-theme="dark"] .pz-hr-icon .pz-ico{color:var(--brand-2)}
+
+/* سربرگ ارم شرکت — نسخه ۳.۲۲.۱
+   خواستهٔ کارفرما: «فقط ارم شرکت و در وسط باشه بزرگتر از این»
+   → فقط ارم (بدون نوشتهٔ رفاه‌یار) · وسط‌چین · بزرگ‌تر */
+.pz-brand-head{display:flex;justify-content:center;align-items:center;
+  margin:4px auto 20px;line-height:0}
+.pz-brand-head img{display:block;width:96px;height:96px;object-fit:contain;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.22))}
+@media(max-width:480px){
+  .pz-brand-head img{width:76px;height:76px}
+  .pz-brand-head{margin-bottom:16px}
+}
+@media print{
+  .pz-brand-head img{filter:none;width:64px;height:64px}
+}
+
+/* ⏳ نسخه ۶.۱۸.۷.۳ — هشدار «نشست به اتمام رسید» در صفحهٔ ورود /hr/
+   خواستهٔ کارفرما: «دقیقاً همونجا و همون رنگ و شکل مثل اون (پنل)».
+   قواعد عیناً از .pzc-warn (پنل /panel/ — inc/car/car-assets.php)
+   کپی شده‌اند: همان کهربایی، همان قاب، همان جای‌گیری (داخل کارت،
+   زیر عنوان). تنها نام کلاس جداست تا هر دو سامانه مستقل بمانند. */
+.pzh-exp{background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.42);
+  border-radius:12px;padding:12px 16px;font-size:13.5px;color:#c98a1f;margin:14px 0}
+html[data-theme="dark"] .pzh-exp{color:#f5bf63}
+
+.pz-hr-login{max-width:430px;margin-inline:auto;text-align:center}
+.pz-hr-login .pz-hr-form{text-align:right}
+
+/* ---------- هشدار ---------- */
+.pz-hr-alert{border-radius:13px;padding:13px 18px;margin-bottom:18px;
+  font-size:14px;line-height:1.9}
+.pz-hr-alert.err{background:color-mix(in srgb,#d14343 14%,transparent);
+  border:1px solid color-mix(in srgb,#d14343 45%,transparent);color:#d14343}
+.pz-hr-alert.ok{background:color-mix(in srgb,var(--brand) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--brand) 45%,transparent);color:var(--brand)}
+html[data-theme="dark"] .pz-hr-alert.ok{color:var(--brand-2)}
+
+/* 📏 ۶.۱۳.۰ — خواستهٔ کارفرما: «این پیام هم اندازهٔ کادر ورود باشه».
+   در صفحهٔ ورود، پیام‌ها دقیقاً هم‌عرض کارت ۴۳۰ پیکسلی و وسط‌چین شوند. */
+.pz-hr-wrap.is-login .pz-hr-alert{max-width:430px;margin-inline:auto}
+
+/* ⏱ ۶.۱۳.۰ — محو شدن نرم بعد از چند ثانیه (مثل پیام‌های سامانهٔ خودرو) */
+.pz-hr-alert.pz-hr-flash{transition:opacity .45s ease,transform .45s ease}
+.pz-hr-alert.pz-hr-flash.fade{opacity:0;transform:translateY(-6px);
+  pointer-events:none}
+@media (prefers-reduced-motion:reduce){.pz-hr-alert.pz-hr-flash{transition:none}}
+
+/* ---------- فرم ---------- */
+/* نسخه ۲.۶.۰ — فلکس تا سه کادر کنار هم دقیقاً هم‌تراز شوند
+   حتی اگر عنوان یکی دو خطی و بقیه یک خطی باشد */
+.pz-hr-field{display:flex;flex-direction:column;margin-bottom:16px}
+.pz-hr-field>span{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px}
+.pz-hr-field>textarea{flex:1 1 auto}
+.pz-hr-field small{font-weight:400;color:var(--muted);font-size:12px}
+.pz-hr-field input,.pz-hr-field textarea{width:100%;background:var(--bg);
+  border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;
+  color:var(--ink);font:inherit;font-size:14.5px;transition:.25s}
+.pz-hr-field input:focus,.pz-hr-field textarea:focus{outline:0;
+  border-color:var(--brand);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.pz-hr-field textarea{resize:vertical;line-height:2}
+
+.pz-hr-btn{display:inline-block;background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  color:#eafff9;border:0;border-radius:12px;padding:13px 30px;font:inherit;
+  font-weight:700;font-size:15px;cursor:pointer;transition:.3s;text-decoration:none}
+.pz-hr-btn:hover{transform:translateY(-2px);
+  box-shadow:0 12px 28px color-mix(in srgb,var(--brand) 45%,transparent)}
+.pz-hr-btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.pz-hr-btn.ghost:hover{border-color:var(--brand);box-shadow:none}
+.pz-hr-help{color:var(--muted);font-size:12.5px;margin:18px 0 0;line-height:1.9}
+
+/* ---------- کارتابل ---------- */
+.pz-hr-tasks{display:flex;flex-direction:column;gap:11px}
+.pz-hr-task{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:var(--bg);border:1px solid var(--line);border-radius:14px;
+  padding:14px 18px;transition:.25s}
+.pz-hr-task:hover{border-color:var(--brand);transform:translateX(-3px)}
+.pz-hr-tinfo{flex:1;min-width:180px}
+.pz-hr-tname{font-weight:700;font-size:14.5px}
+.pz-hr-tmeta{color:var(--muted);font-size:12px;margin-top:3px}
+.pz-hr-badge{font-size:12px;font-weight:700;border-radius:8px;padding:4px 11px;
+  background:color-mix(in srgb,var(--c) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c)}
+.pz-hr-go{background:var(--brand);color:#eafff9;border-radius:9px;
+  padding:7px 18px;font-size:13px;font-weight:700;text-decoration:none;transition:.25s}
+.pz-hr-go:hover{background:var(--brand-3)}
+.pz-hr-lock{font-size:12.5px;color:var(--muted)}
+
+/* ═══ 👥 فهرست همهٔ کارکنان — نسخه ۳.۰.۰ ═══
+   فقط ناظر و مدیرعامل این بخش را می‌بینند */
+.pz-hr-filter{display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  margin:14px 0 18px}
+.pz-hr-filter input[type="search"]{flex:1 1 220px;min-width:160px}
+.pz-hr-filter input,.pz-hr-filter select{background:var(--bg);
+  border:1.5px solid var(--line);border-radius:11px;padding:10px 14px;
+  color:var(--ink);font:inherit;font-size:14px;transition:.25s}
+.pz-hr-filter input:focus,.pz-hr-filter select:focus{outline:0;
+  border-color:var(--brand);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.pz-hr-filter .pz-hr-btn{padding:10px 22px;font-size:14px}
+
+.pz-hr-stafflist{display:flex;flex-direction:column;gap:9px;
+  max-height:620px;overflow-y:auto;padding-inline-end:4px}
+.pz-hr-srow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:11px 16px;transition:.25s}
+.pz-hr-srow:hover{border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+.pz-hr-sinfo{flex:1 1 220px;min-width:0}
+.pz-hr-sname{font-size:14px;font-weight:600;line-height:1.8}
+.pz-hr-srole{font-size:12px;margin-inline-start:5px;opacity:.8}
+.pz-hr-smeta{color:var(--muted);font-size:12px;line-height:1.7}
+.pz-hr-sbadges{display:flex;gap:7px;flex-wrap:wrap;flex:0 0 auto}
+.pz-hr-sbadges .pz-hr-badge{font-size:11px;padding:3px 9px}
+.pz-hr-sact{flex:0 0 auto}
+.pz-hr-sact .pz-hr-go{padding:6px 15px;font-size:12.5px}
+
+/* ---------- نتیجه ---------- */
+.pz-hr-res{background:var(--bg);border:1px solid var(--line);
+  border-radius:13px;padding:14px 18px;margin-bottom:11px}
+.pz-hr-rhead{display:flex;align-items:baseline;gap:9px;margin-bottom:9px}
+.pz-hr-rhead b{font-size:14px;color:var(--brand)}
+html[data-theme="dark"] .pz-hr-rhead b{color:var(--brand-2)}
+.pz-hr-rhead small{color:var(--muted);font-size:11.5px}
+.pz-hr-rbar{position:relative;height:26px;background:var(--surface-2,#0002);
+  border-radius:9px;overflow:hidden}
+.pz-hr-rfill{height:100%;border-radius:9px;
+  background:linear-gradient(90deg,var(--brand-2),var(--brand));
+  transition:width .8s cubic-bezier(.22,.61,.36,1)}
+.pz-hr-rbar span{position:absolute;inset-inline-end:11px;top:50%;
+  transform:translateY(-50%);font-size:12px;font-weight:800;color:var(--ink)}
+
+/* ---------- صفحهٔ ارزیابی ---------- */
+.pz-hr-rhead2{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.pz-hr-hint{border-radius:12px;padding:12px 16px;margin-bottom:20px;
+  font-size:13px;line-height:1.9;
+  background:color-mix(in srgb,#c96a1f 12%,transparent);
+  border:1px solid color-mix(in srgb,#c96a1f 40%,transparent);color:#c9852b}
+.pz-hr-hint.open{background:color-mix(in srgb,var(--brand) 12%,transparent);
+  border-color:color-mix(in srgb,var(--brand) 40%,transparent);color:var(--brand)}
+html[data-theme="dark"] .pz-hr-hint.open{color:var(--brand-2)}
+
+.pz-hr-group{margin-bottom:26px}
+.pz-hr-gtitle{font-size:15px;font-weight:800;color:var(--brand);
+  padding-bottom:8px;margin-bottom:14px;border-bottom:2px solid var(--line)}
+html[data-theme="dark"] .pz-hr-gtitle{color:var(--brand-2)}
+
+/* شاخص‌ها — نسخه ۲.۹.۱
+   خواستهٔ کارفرما: «همش تو یک خط بود و ستاره‌ها هم جلوش بود»
+   چیدمان عیناً مثل نظرسنجی هتل کربلا (.pz-sv-q):
+   متن سؤال سمت راست · ستاره‌ها سمت چپ · همه در یک خط. */
+.pz-hr-kpi{background:var(--bg);border:1px solid var(--line);
+  border-radius:14px;padding:14px 18px;margin-bottom:12px;transition:.25s;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;flex-wrap:wrap}
+.pz-hr-kpi:hover{border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+.pz-hr-kpi.done{border-color:color-mix(in srgb,var(--brand) 60%,transparent);
+  background:color-mix(in srgb,var(--brand) 5%,transparent)}
+
+/* ستون راست: متن سؤال + توضیحش — با هم رشد می‌کنند */
+.pz-hr-kbody{flex:1 1 320px;min-width:0}
+.pz-hr-ktext{font-size:14.5px;font-weight:600;line-height:1.9;margin-bottom:0}
+.pz-hr-w{font-size:11px;font-weight:700;color:#c9852b;
+  background:color-mix(in srgb,#c96a1f 14%,transparent);
+  border-radius:6px;padding:2px 8px;margin-inline-start:8px}
+.pz-hr-kdesc{color:var(--muted);font-size:12.5px;line-height:1.8;
+  margin:3px 0 0}
+
+/* ستاره‌ها سمت چپ — جمع و جور، کش نمی‌آیند */
+.pz-hr-kpi > .pz-sv-stars{flex:0 0 auto;padding-inline-start:0}
+
+/* موبایل — مثل کربلا زیر هم می‌روند تا متن باریک نشود */
+@media(max-width:700px){
+  .pz-hr-kpi{flex-direction:column;align-items:stretch;gap:10px}
+  .pz-hr-kpi > .pz-sv-stars{justify-content:flex-start}
+  /* 🔴 باگ گوشی ۶.۱.۰ — کارفرما: «گوشی رو نگاه باگ داره».
+     ریشه: flex-basis روی «محور اصلی» می‌نشیند؛ تا وقتی ردیفی بودیم
+     ۳۲۰px یعنی «عرض»، ولی با flex-direction:column یعنی **ارتفاع**.
+     نتیجه: هر کارت پرسش ۴۱۶px می‌شد و وسطش خالی می‌ماند و ستاره‌ها
+     می‌رفتند ته کادر. اندازه‌گیری‌شده در مرورگر گوشی (۴۱۲×۹۱۵). */
+  .pz-hr-kbody{flex:0 0 auto}
+  .pz-hr-kpi{padding:12px 14px}
+  .pz-hr-kpi > .pz-sv-stars{align-self:flex-start;width:auto}
+}
+
+/* کادرهای تشریحی — نسخه ۲.۶.۰
+   align-items:stretch تا همهٔ کادرها هم‌ارتفاع شوند
+   و عنوان دوخطی کادر را پایین نیندازد */
+/* کادرهای تشریحی — نسخه ۲.۷.۱
+   قبلاً min-height گذاشته بودم که کافی نبود: عنوان دوخطی
+   از آن بلندتر می‌شد و باز کادر پایین می‌افتاد.
+   حالا height ثابت + فونت کوچک‌تر → هر سه دقیقاً هم‌اندازه. */
+.pz-hr-notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  align-items:stretch;
+  margin:26px 0 20px;padding-top:22px;border-top:1px solid var(--line)}
+/* سه کادر تشریحی — نسخه ۲.۴.۰ */
+.pz-hr-notes3{grid-template-columns:repeat(3,1fr)}
+
+/* عنوان: ارتفاع ثابت دو خط · فونت کوچک‌تر · متن به بالا می‌چسبد */
+.pz-hr-notes>.pz-hr-field>span{
+  height:3.4em;min-height:3.4em;
+  display:flex;align-items:flex-start;
+  font-size:12.5px;line-height:1.7;margin-bottom:8px;
+  overflow:hidden}
+
+/* textarea هر سه دقیقاً یک ارتفاع */
+.pz-hr-notes>.pz-hr-field>textarea{height:110px;min-height:110px;resize:vertical}
+
+@media(max-width:900px){
+  .pz-hr-notes3{grid-template-columns:1fr}
+  /* زیر هم که رفتند ارتفاع ثابت لازم نیست */
+  .pz-hr-notes>.pz-hr-field>span{height:auto;min-height:0}
+}
+@media(max-width:700px){.pz-hr-notes{grid-template-columns:1fr}}
+
+/* سطح عملکرد — جدول تفسیر سند کارفرما */
+.pz-hr-grade{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;
+  border-radius:8px;padding:3px 13px;color:var(--g);
+  background:color-mix(in srgb,var(--g) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--g) 45%,transparent)}
+
+.pz-hr-actions{display:flex;justify-content:space-between;align-items:center;
+  gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.pz-hr-progress{color:var(--muted);font-size:13.5px}
+.pz-hr-done{color:var(--brand);font-weight:800;font-size:16px}
+html[data-theme="dark"] .pz-hr-done{color:var(--brand-2)}
+.pz-hr-btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* بازگشت به کارتابل — نسخه ۲.۷.۰
+   قبلاً یک لینک خاکستری کم‌رنگ بود که دیده نمی‌شد.
+   حالا کادر واضح با حاشیه و دکمهٔ مشخص. */
+.pz-hr-back{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:16px 20px;margin-top:22px;text-align:center}
+/* 🔙 ۳.۴۷.۰ — این قاعدهٔ قدیمی (وزن ۰-۱-۱) روی دکمهٔ تازهٔ
+   .pz-back غالب می‌شد و display:inline-block فاصلهٔ فلش تا متن را
+   از بین می‌برد. حالا فقط لینک‌های قدیمیِ بدون کلاس را می‌گیرد.
+   (با آزمون مرورگر پیدا شد: فلش چسبیده بود به متن) */
+.pz-hr-back a:not(.pz-back){display:inline-block;background:transparent;
+  border:1.5px solid var(--line);border-radius:12px;
+  padding:11px 26px;color:var(--ink);font-size:14.5px;font-weight:600;
+  text-decoration:none;transition:.25s}
+.pz-hr-back a:not(.pz-back):hover{border-color:var(--brand);color:var(--brand);
+  background:color-mix(in srgb,var(--brand) 8%,transparent);
+  transform:translateY(-2px)}
+.pz-hr-back a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* ---------- موبایل ---------- */
+@media(max-width:640px){
+  .pz-hr-wrap{padding:26px 14px 60px}
+  .pz-hr-card{padding:24px 18px;border-radius:18px}
+  .pz-hr-top{flex-direction:column;align-items:stretch}
+  .pz-hr-user{justify-content:space-between}
+  .pz-hr-task{flex-direction:column;align-items:stretch;gap:10px}
+  .pz-hr-go{text-align:center}
+  /* فهرست کارکنان در موبایل — نسخه ۳.۰.۰ */
+  .pz-hr-srow{flex-direction:column;align-items:stretch;gap:9px}
+  .pz-hr-filter{flex-direction:column;align-items:stretch}
+  .pz-hr-filter input,.pz-hr-filter select,
+  .pz-hr-filter .pz-hr-btn{width:100%}
+  .pz-hr-actions{flex-direction:column;align-items:stretch}
+  .pz-hr-btns{flex-direction:column}
+  .pz-hr-btn{width:100%}
+}
+
+/* ═══════════════════════════════════════════════════
+   📊 داشبورد مدیریتی — نسخه ۳.۵.۰
+   فقط منابع انسانی و مدیرعامل
+   ═══════════════════════════════════════════════════ */
+
+/* ── بنر ورود در کارتابل ── */
+.pz-hr-repbanner{display:flex;align-items:center;gap:16px;
+  background:linear-gradient(135deg,
+    color-mix(in srgb,var(--brand) 14%,var(--surface)),
+    color-mix(in srgb,var(--brand-2) 8%,var(--surface)));
+  border:1px solid color-mix(in srgb,var(--brand) 35%,transparent);
+  border-radius:16px;padding:18px 22px;margin-bottom:18px;
+  text-decoration:none;color:var(--ink);transition:.3s}
+.pz-hr-repbanner:hover{transform:translateY(-2px);
+  border-color:var(--brand);
+  box-shadow:0 10px 30px color-mix(in srgb,var(--brand) 22%,transparent)}
+/* نسخه ۶.۱۸.۷.۷ — کارفرما: همهٔ کارت‌های hr یکدست؛ overrideهای رنگیِ border-color
+   برای car/survey/fac/health/svc/people حذف شدند؛ هاورِ همه از همین قاعدهٔ مشترک استفاده می‌کند. */
+/* آیکون کارت — نسخه ۳.۲۲.۱ · SVG به‌جای ایموجی */
+.pz-hr-repbanner .ic{flex:0 0 auto;line-height:0;display:grid;
+  place-items:center;width:46px;height:46px;border-radius:13px;
+  background:color-mix(in srgb,var(--brand) 15%,transparent)}
+.pz-hr-repbanner .ic .pz-ico{color:var(--brand);stroke-width:1.7}
+html[data-theme="dark"] .pz-hr-repbanner .ic .pz-ico{color:var(--brand-2)}
+/* رنگ کارت خودرو */
+.pz-hr-repbanner.car .ic{background:color-mix(in srgb,#3d8fb0 16%,transparent)}
+.pz-hr-repbanner.car .ic .pz-ico{color:#3d8fb0}
+html[data-theme="dark"] .pz-hr-repbanner.car .ic .pz-ico{color:#6fb9d6}
+/* رنگ کارت نظرسنجی */
+.pz-hr-repbanner.survey .ic{background:color-mix(in srgb,#c9a227 18%,transparent)}
+.pz-hr-repbanner.survey .ic .pz-ico{color:#c9a227}
+html[data-theme="dark"] .pz-hr-repbanner.survey .ic .pz-ico{color:#e0bd47}
+.pz-hr-repbanner .tx{flex:1;min-width:0}
+.pz-hr-repbanner .tx b{display:block;font-size:15.5px;font-weight:700;line-height:1.8}
+.pz-hr-repbanner .tx em{display:block;font-style:normal;font-size:12.5px;
+  color:var(--muted);line-height:1.7}
+.pz-hr-repbanner .go{flex:0 0 auto;background:var(--brand);color:#eafff9;
+  border-radius:10px;padding:8px 18px;font-size:13px;font-weight:700}
+
+/* ── قاب داشبورد ── */
+.pz-dash{padding-top:22px}
+.pz-dash-head{display:flex;align-items:flex-start;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.pz-dash-head h2{margin:0 0 4px}
+.pz-dash-role{display:inline-block;font-size:11.5px;font-weight:700;
+  border-radius:20px;padding:2px 11px;margin-inline-start:8px}
+.pz-dash-role.ceo{background:color-mix(in srgb,#9b7ede 20%,transparent);color:#9b7ede}
+.pz-dash-role.hr{background:color-mix(in srgb,var(--brand) 20%,transparent);color:var(--brand)}
+
+/* ── زبانه‌ها ── */
+.pz-dash-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;
+  border-bottom:1px solid var(--line);padding-bottom:12px}
+.pz-dash-tab{display:flex;align-items:center;gap:7px;
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:9px 18px;font-size:13.5px;font-weight:600;
+  color:var(--ink);text-decoration:none;transition:.25s}
+.pz-dash-tab span{font-size:15px;line-height:1}
+.pz-dash-tab:hover{border-color:var(--brand);color:var(--brand)}
+.pz-dash-tab.on{background:var(--brand);border-color:var(--brand);color:#eafff9}
+
+/* ── حالت خالی ── */
+.pz-dash-empty{text-align:center;padding:46px 20px;color:var(--muted)}
+.pz-dash-empty-icon{font-size:44px;opacity:.6;margin-bottom:10px}
+.pz-dash-empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
+.pz-dash-empty span{font-size:13.5px;line-height:1.9}
+
+/* ── کارت‌های آمار ── */
+.pz-dash-kpi{display:flex;gap:22px;align-items:center;flex-wrap:wrap;
+  background:var(--bg);border:1px solid var(--line);border-radius:16px;
+  padding:22px;margin-bottom:20px}
+
+.pz-dash-ring{position:relative;width:120px;height:120px;flex:0 0 auto}
+.pz-dash-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pz-dash-ring .ring-bg{fill:none;stroke:var(--line);stroke-width:9}
+.pz-dash-ring .ring-fg{fill:none;stroke:var(--brand);stroke-width:9;
+  stroke-linecap:round;transition:stroke-dasharray .9s ease}
+.pz-dash-ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center}
+.pz-dash-ring-txt b{font-size:27px;font-weight:800;color:var(--brand);line-height:1.2}
+.pz-dash-ring-txt b i{font-style:normal;font-size:15px}
+.pz-dash-ring-txt span{font-size:11.5px;color:var(--muted)}
+
+.pz-dash-stats{flex:1;min-width:260px;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:14px}
+.pz-dash-stat{text-align:center}
+.pz-dash-stat b{display:block;font-size:23px;font-weight:800;line-height:1.4;color:var(--ink)}
+.pz-dash-stat b.ok{color:var(--brand)}
+.pz-dash-stat b.hi{color:#2e9f8b}
+.pz-dash-stat b.lo{color:#e0685a}
+.pz-dash-stat b.wait{color:#d9a441}
+.pz-dash-stat span{font-size:11.5px;color:var(--muted)}
+
+/* ── بخش‌ها ── */
+.pz-dash-sec{background:var(--bg);border:1px solid var(--line);
+  border-radius:16px;padding:20px 22px;margin-bottom:18px}
+.pz-dash-sec h3{margin:0 0 14px;font-size:15.5px;font-weight:700;
+  display:flex;align-items:center;gap:10px}
+.pz-dash-cnt{font-size:11.5px;font-weight:600;color:var(--muted);
+  background:var(--surface);border-radius:20px;padding:2px 11px}
+.pz-dash-note{font-size:12.5px;color:var(--muted);line-height:1.9;margin:10px 0 0}
+.pz-dash-none{font-size:13px;color:var(--muted);padding:10px 0}
+
+/* ── توزیع سطوح ── */
+.pz-dash-dist{display:flex;flex-direction:column;gap:11px}
+.pz-dash-drow{display:flex;align-items:center;gap:14px}
+.pz-dash-dlbl{flex:0 0 120px;font-size:13px;display:flex;align-items:center;gap:7px}
+.pz-dash-dlbl i{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+.pz-dash-dbar{flex:1;height:12px;background:var(--surface);
+  border-radius:20px;overflow:hidden}
+.pz-dash-dbar span{display:block;height:100%;border-radius:20px;
+  transition:width .9s ease}
+.pz-dash-dnum{flex:0 0 78px;text-align:end;font-size:13px}
+.pz-dash-dnum b{font-weight:700}
+.pz-dash-dnum em{font-style:normal;color:var(--muted);font-size:11.5px;
+  margin-inline-start:5px}
+
+/* ── کارت‌های تصمیم ── */
+.pz-dash-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:14px}
+.pz-dash-dcard{background:var(--surface);border:1px solid var(--line);
+  border-inline-start:4px solid var(--c);border-radius:13px;padding:14px 16px}
+.pz-dash-dcard-h{display:flex;align-items:flex-start;gap:11px}
+.pz-dash-dcard-h .ic{font-size:20px;line-height:1.2;flex:0 0 auto}
+.pz-dash-dcard-h div{flex:1;min-width:0}
+.pz-dash-dcard-h b{display:block;font-size:13.5px;font-weight:700;
+  color:var(--c);line-height:1.7}
+.pz-dash-dcard-h em{display:block;font-style:normal;font-size:11.5px;
+  color:var(--muted);line-height:1.7}
+.pz-dash-dcard-h u{flex:0 0 auto;text-decoration:none;font-size:19px;
+  font-weight:800;color:var(--c)}
+.pz-dash-names{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.pz-dash-chip{background:var(--bg);border:1px solid var(--line);
+  border-radius:20px;padding:3px 11px;font-size:11.5px}
+.pz-dash-chip i{font-style:normal;color:var(--c);font-weight:700;
+  margin-inline-start:4px}
+.pz-dash-more{font-size:11.5px;color:var(--muted);padding:3px 6px}
+
+/* ── واحدها ── */
+.pz-dash-units{display:flex;flex-direction:column;gap:4px}
+.pz-dash-unit{display:flex;align-items:center;gap:13px;padding:11px 0}
+.pz-dash-rank{flex:0 0 32px;height:32px;line-height:32px;text-align:center;
+  background:var(--surface);border-radius:10px;font-size:13px;font-weight:700;
+  color:var(--muted)}
+.pz-dash-rank.top1{background:linear-gradient(135deg,#f5c842,#e0a800);color:#4a3800}
+.pz-dash-rank.top2{background:linear-gradient(135deg,#d4d8db,#a9b0b5);color:#33383b}
+.pz-dash-rank.top3{background:linear-gradient(135deg,#d9a06b,#b57a45);color:#3d2410}
+.pz-dash-uinfo{flex:0 0 155px;min-width:0}
+.pz-dash-uinfo b{display:block;font-size:13.5px;font-weight:600;line-height:1.7}
+.pz-dash-uinfo em{display:block;font-style:normal;font-size:11px;color:var(--muted)}
+.pz-dash-ubar{flex:1;height:10px;background:var(--surface);
+  border-radius:20px;overflow:hidden}
+.pz-dash-ubar span{display:block;height:100%;border-radius:20px;
+  transition:width .9s ease}
+.pz-dash-uscore{flex:0 0 88px;text-align:end}
+.pz-dash-uscore b{display:block;font-size:17px;font-weight:800;line-height:1.3}
+.pz-dash-uscore em{display:block;font-style:normal;font-size:11px}
+.pz-dash-udetail{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;
+  color:var(--muted);padding:0 0 11px 0;margin-inline-start:45px;
+  border-bottom:1px solid var(--line)}
+.pz-dash-udetail .up{color:#2e9f8b}
+.pz-dash-udetail .dn{color:#e0685a}
+
+/* ── فیلتر ── */
+.pz-dash-filter{display:flex;gap:9px;flex-wrap:wrap;align-items:center;
+  margin-bottom:16px}
+.pz-dash-filter select{background:var(--bg);border:1.5px solid var(--line);
+  border-radius:11px;padding:9px 13px;color:var(--ink);font:inherit;font-size:13.5px}
+.pz-dash-filter select:focus{outline:0;border-color:var(--brand)}
+.pz-dash-filter .pz-hr-btn{padding:9px 20px;font-size:13.5px}
+
+/* ── فهرست افراد ── */
+.pz-dash-people{display:flex;flex-direction:column;gap:8px;
+  max-height:560px;overflow-y:auto;padding-inline-end:4px}
+.pz-dash-person{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:11px 15px;transition:.25s}
+.pz-dash-person:hover{border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+.pz-dash-pinfo{flex:1 1 190px;min-width:0}
+.pz-dash-pinfo b{display:block;font-size:13.5px;font-weight:600;line-height:1.7}
+.pz-dash-pinfo em{display:block;font-style:normal;font-size:11.5px;
+  color:var(--muted);line-height:1.6}
+.pz-dash-pscores{display:flex;gap:16px;flex:0 0 auto}
+.pz-dash-ps{text-align:center;min-width:52px}
+.pz-dash-ps em{display:block;font-style:normal;font-size:10.5px;color:var(--muted)}
+.pz-dash-ps b{display:block;font-size:15px;font-weight:700}
+.pz-dash-ps b.dim{color:var(--muted);font-weight:600}
+.pz-dash-ps b.warn{color:#e0685a}
+.pz-dash-badge{flex:0 0 auto;font-size:11.5px;font-weight:700;
+  border-radius:20px;padding:4px 13px;color:var(--c);
+  background:color-mix(in srgb,var(--c) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.pz-dash-badge.dim{--c:var(--muted)}
+
+/* ── تحلیل متنی ── */
+.pz-dash-notes h3{color:var(--c)}
+.pz-dash-nlist{display:flex;flex-direction:column;gap:2px;
+  max-height:420px;overflow-y:auto;padding-inline-end:4px}
+.pz-dash-note-item{padding:10px 0;border-bottom:1px solid var(--line)}
+.pz-dash-note-item:last-child{border-bottom:0}
+.pz-dash-nhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  font-size:11.5px;color:var(--muted)}
+.pz-dash-nhead b{font-size:13px;color:var(--ink);font-weight:600}
+.pz-dash-nhead em{font-style:normal}
+.pz-dash-nhead u{text-decoration:none;color:var(--c);font-weight:700;
+  margin-inline-start:auto}
+.pz-dash-note-item p{margin:4px 0 0;font-size:13px;line-height:1.95}
+
+/* ── موبایل ── */
+@media(max-width:760px){
+  .pz-hr-repbanner{flex-direction:column;text-align:center;gap:11px}
+  .pz-dash-tabs{gap:6px}
+  .pz-dash-tab{padding:8px 13px;font-size:12.5px}
+  .pz-dash-kpi{justify-content:center}
+  .pz-dash-drow{flex-wrap:wrap;gap:7px}
+  .pz-dash-dlbl{flex:1 1 100%}
+  .pz-dash-dnum{flex:0 0 auto}
+  .pz-dash-unit{flex-wrap:wrap;gap:9px}
+  .pz-dash-uinfo{flex:1 1 auto}
+  .pz-dash-ubar{flex:1 1 100%;order:3}
+  .pz-dash-udetail{margin-inline-start:0}
+  .pz-dash-person{flex-direction:column;align-items:stretch;gap:9px}
+  .pz-dash-pscores{justify-content:space-around}
+  .pz-dash-filter select,.pz-dash-filter .pz-hr-btn{width:100%}
+}
+
+/* ── پرینت ── */
+@media print{
+  .pz-dash-tabs,.pz-dash-print,.pz-dash-filter,
+  .pz-hr-repbanner,.pz-hr-back{display:none !important}
+  .pz-dash-sec,.pz-dash-kpi{break-inside:avoid;border:1px solid #999}
+  .pz-dash-people,.pz-dash-nlist{max-height:none;overflow:visible}
+}
+
+/* ═══════════════════════════════════════════════════
+   📞 کارت پشتیبانی — نسخه ۳.۷.۰
+   در صفحهٔ ورود · کارتابل · فرم ارزیابی
+   ═══════════════════════════════════════════════════ */
+.pz-hr-support{display:flex;align-items:center;gap:15px;flex-wrap:wrap;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;padding:16px 20px;margin-top:16px;
+  transition:.3s;position:relative;overflow:hidden}
+
+/* نوار باریک رنگی سمت راست */
+.pz-hr-support::before{content:"";position:absolute;inset-inline-start:0;top:0;
+  bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--brand),var(--brand-2))}
+
+.pz-hr-support:hover{border-color:color-mix(in srgb,var(--brand) 40%,transparent);
+  box-shadow:0 8px 26px color-mix(in srgb,var(--brand) 13%,transparent)}
+
+/* آیکون تلفن */
+.pz-hr-sup-ic{flex:0 0 auto;width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--brand) 13%,transparent);
+  color:var(--brand)}
+
+/* متن */
+.pz-hr-sup-tx{flex:1;min-width:150px}
+.pz-hr-sup-tx b{display:block;font-size:14.5px;font-weight:700;line-height:1.8}
+.pz-hr-sup-tx em{display:block;font-style:normal;font-size:12.5px;
+  color:var(--muted);line-height:1.7}
+.pz-hr-sup-hr{display:inline-block;font-size:11.5px;color:var(--muted);
+  margin-top:3px;opacity:.9}
+
+/* شماره — برجسته و قابل کلیک */
+.pz-hr-sup-num{flex:0 0 auto;display:flex;flex-direction:column;
+  align-items:center;gap:1px;text-decoration:none;
+  background:color-mix(in srgb,var(--brand) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);
+  border-radius:13px;padding:9px 20px;transition:.25s}
+.pz-hr-sup-num:hover{background:var(--brand);border-color:var(--brand)}
+.pz-hr-sup-num:hover u,.pz-hr-sup-num:hover b,.pz-hr-sup-num:hover i{color:#eafff9}
+
+.pz-hr-sup-num u{text-decoration:none;font-size:10.5px;color:var(--muted);
+  letter-spacing:.5px;transition:.25s}
+.pz-hr-sup-num b{font-size:23px;font-weight:800;line-height:1.15;
+  color:var(--brand);letter-spacing:1px;transition:.25s}
+.pz-hr-sup-num i{font-style:normal;font-size:11px;color:var(--muted);
+  direction:ltr;margin-top:2px;transition:.25s}
+
+/* موبایل */
+@media(max-width:620px){
+  .pz-hr-support{flex-direction:column;text-align:center;gap:12px;
+    padding:18px 16px}
+  .pz-hr-support::before{inset-inline:0;top:0;bottom:auto;
+    width:auto;height:3px}
+  .pz-hr-sup-tx{min-width:0}
+  .pz-hr-sup-num{width:100%;padding:11px 20px}
+}
+
+/* پرینت — لینک تلفن بی‌معنی است */
+@media print{
+  .pz-hr-support{border:1px solid #999;box-shadow:none}
+  .pz-hr-sup-num{background:none;border:1px solid #999}
+}
+
+
+/* ═══════════════════════════════════════════════════
+   🎛 بخش مدیریت در سایت — نسخه ۳.۲۰.۰
+
+   خواستهٔ کارفرما: «صفحه رو مرتب کنیم · یه بخش اضافه کن
+   به اسم ارزیابی · یه کادر دیگه کادر خرید خودرو ·
+   و بالاش یه بخش دوره ها»
+   ═══════════════════════════════════════════════════ */
+
+/* ───── نوار دورهٔ فعال ───── */
+.pz-hr-pdbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  border:1px solid color-mix(in srgb,var(--brand) 38%,transparent);
+  border-radius:15px;padding:14px 20px;margin-bottom:16px;
+  background:color-mix(in srgb,var(--brand) 6%,var(--surface))}
+.pz-hr-pdbar-main{display:flex;align-items:center;gap:11px;
+  flex-wrap:wrap;flex:1;min-width:0}
+.pz-hr-pdbar .lbl{font-size:12px;color:var(--muted)}
+.pz-hr-pdbar .val{font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.pz-hr-pdbar .val.none{color:var(--muted);font-weight:600}
+.pz-hr-pdbar-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* ───── نشان وضعیت ───── */
+.pz-hr-pill{display:inline-block;border-radius:20px;padding:3px 13px;
+  font-size:11.5px;font-weight:700;white-space:nowrap}
+.pz-hr-pill.open{background:color-mix(in srgb,#16ad76 18%,transparent);
+  color:#0f7a54;border:1px solid rgba(22,173,118,.45)}
+html[data-theme="dark"] .pz-hr-pill.open{color:#41d18f}
+.pz-hr-pill.closed{background:color-mix(in srgb,#e0564f 14%,transparent);
+  color:#b32d2e;border:1px solid rgba(224,86,79,.42)}
+html[data-theme="dark"] .pz-hr-pill.closed{color:#ff8f8f}
+
+/* ───── دکمهٔ کوچک ───── */
+.pz-hr-minibtn{display:inline-block;border-radius:10px;padding:7px 15px;
+  font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer;
+  font-family:inherit;line-height:1.7;white-space:nowrap;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  transition:border-color .2s,background .2s}
+.pz-hr-minibtn:hover{border-color:var(--brand);
+  background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.pz-hr-minibtn.danger{color:#b32d2e;border-color:rgba(224,86,79,.62);background:linear-gradient(135deg,rgba(224,86,79,.28),rgba(224,86,79,.14))}
+html[data-theme="dark"] .pz-hr-minibtn.danger{color:#ff9c9c}
+.pz-hr-minibtn.danger:hover{background:rgba(224,86,79,.36);border-color:#b32d2e}
+
+/* فرم درون‌خطی — تا دکمه‌ها کنار هم بمانند */
+.pz-hr-inline{display:inline-block;margin:0}
+
+/* ───── دو کارت مدیریتی ───── */
+.pz-hr-repbanner.car{
+  background:linear-gradient(135deg,
+    color-mix(in srgb,#3d8fb0 14%,var(--surface)),
+    color-mix(in srgb,#3d8fb0 6%,var(--surface)));
+  border-color:color-mix(in srgb,#3d8fb0 38%,transparent)}
+.pz-hr-repbanner.car .go{background:var(--brand)}
+
+/* ───── جداکنندهٔ بخش مدیریتی از کارهای شخصی ───── */
+.pz-hr-divider{display:flex;align-items:center;gap:14px;
+  margin:26px 0 18px;color:var(--muted);font-size:12.5px}
+.pz-hr-divider::before,.pz-hr-divider::after{content:"";flex:1;
+  height:1px;background:var(--line)}
+
+/* ───── پیام نتیجه ───── */
+.pz-hr-flash{border-radius:13px;padding:13px 18px;margin-bottom:16px;
+  font-size:13.5px;line-height:1.9}
+.pz-hr-flash.ok{background:color-mix(in srgb,#16ad76 10%,transparent);
+  border:1px solid rgba(22,173,118,.45);color:#0f7a54}
+html[data-theme="dark"] .pz-hr-flash.ok{color:#41d18f}
+.pz-hr-flash.bad{background:color-mix(in srgb,#e0564f 10%,transparent);
+  border:1px solid rgba(224,86,79,.45);color:#b32d2e}
+html[data-theme="dark"] .pz-hr-flash.bad{color:#ff8f8f}
+
+/* ───── دکمهٔ بازگشت — یکدست در کل سایت · نسخه ۳.۴۷.۰ ─────
+   متن کارفرما: «این فلش‌های برگشت رو درست کن … یه SVG قشنگ و
+   رسمی بیار · دکمهٔ بازگشت به فهرست خودرو چرا کادرش نیست؟»
+
+   قبلاً سه شکل داشتیم: کادردار با نویسهٔ «←» · لینک لخت با «→» ·
+   و نسخهٔ درستِ سامانهٔ خودرو. حالا همه همین یکی‌اند و فلش،
+   SVG است (نه نویسهٔ فونت که در هر سیستم یک شکل می‌شود). */
+.pz-back,
+.pzh-back{display:inline-flex;align-items:center;gap:8px;
+  margin-bottom:16px;padding:10px 18px;border-radius:12px;
+  font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);
+  transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.pz-back:hover,
+.pzh-back:hover{border-color:var(--brand);transform:translateX(3px);
+  background:color-mix(in srgb,var(--brand) 8%,transparent);
+  box-shadow:0 4px 14px color-mix(in srgb,var(--brand) 14%,transparent)}
+.pz-back:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pz-back .pz-ar{width:16px;height:16px;flex:0 0 auto;
+  stroke:currentColor;stroke-width:2.2;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .2s}
+.pz-back:hover .pz-ar{transform:translateX(3px)}
+html[data-theme="dark"] .pz-back:hover{color:var(--brand-2)}
+
+/* نسخهٔ داخل کادر پایین صفحه (بازگشت به کارتابل) */
+.pz-hr-back .pz-back{margin-bottom:0;padding:11px 24px;font-size:14.5px}
+
+/* ───── متن کم‌رنگ و حالت خالی ───── */
+.pz-hr-dim{color:var(--muted);font-size:12.5px;line-height:1.9}
+.pz-hr-dim.sm{font-size:11.5px}
+.pz-hr-empty{text-align:center;padding:36px 20px;color:var(--muted);
+  font-size:13.5px}
+
+/* ───── کادر ساخت دورهٔ جدید ───── */
+.pz-hr-newpd{border:1px solid var(--line);border-radius:14px;
+  padding:16px 20px;margin:18px 0 22px;background:var(--bg)}
+.pz-hr-newpd > b{display:block;font-size:13.5px;margin-bottom:13px}
+.pz-hr-pdform{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.pz-hr-pdform label{display:block;font-size:12px;color:var(--muted)}
+.pz-hr-pdform input,.pz-hr-pdform select{display:block;margin-top:5px;
+  padding:9px 12px;border-radius:10px;font:inherit;font-size:13.5px;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.pz-hr-pdform input{width:110px;direction:ltr;text-align:center}
+.pz-hr-pdform select{min-width:200px}
+.pz-hr-pdform input:focus,.pz-hr-pdform select:focus{outline:0;
+  border-color:var(--brand)}
+.pz-hr-newpd .pz-hr-dim{margin-top:12px}
+
+/* ───── جدول دوره‌ها ───── */
+.pz-hr-pdtable{overflow-x:auto;border:1px solid var(--line);
+  border-radius:14px;margin-top:8px}
+.pz-hr-pdtable table{width:100%;border-collapse:collapse;font-size:13px}
+.pz-hr-pdtable th{background:var(--bg);padding:11px 14px;text-align:right;
+  font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap;
+  border-bottom:1px solid var(--line)}
+.pz-hr-pdtable td{padding:12px 14px;border-bottom:1px solid var(--line);
+  vertical-align:middle}
+.pz-hr-pdtable tr:last-child td{border-bottom:0}
+.pz-hr-pdacts{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+
+/* ───── جدول ثبت‌نام خودرو ───── */
+.pzh-car-cards{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.pzh-car-card{flex:1;min-width:110px;text-align:center;
+  border:1px solid var(--line);border-radius:13px;padding:14px 18px;
+  background:var(--bg)}
+.pzh-car-card b{display:block;font-size:24px;line-height:1.4;color:var(--brand)}
+html[data-theme="dark"] .pzh-car-card b{color:var(--brand-2)}
+.pzh-car-card.ok b{color:#0f7a54}
+html[data-theme="dark"] .pzh-car-card.ok b{color:#41d18f}
+.pzh-car-card.wait b{color:#c98a1f}
+html[data-theme="dark"] .pzh-car-card.wait b{color:#f5bf63}
+.pzh-car-card span{font-size:12px;color:var(--muted)}
+
+.pzh-car-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 13px}
+.pzh-car-tab{border:1px solid var(--line);border-radius:11px;
+  padding:8px 16px;font-size:12.5px;text-decoration:none;color:var(--ink);
+  background:var(--surface);transition:border-color .2s,background .2s}
+.pzh-car-tab:hover{border-color:var(--brand)}
+.pzh-car-tab.on{background:var(--brand);border-color:var(--brand);
+  color:#eafff9;font-weight:700}
+.pzh-car-tab span{opacity:.75;font-size:11.5px;margin-inline-start:3px}
+
+.pzh-car-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+
+.pzh-car-wrap{overflow-x:auto;border:1px solid var(--line);
+  border-radius:14px;margin-top:8px;scrollbar-width:thin}
+.pzh-car-wrap::-webkit-scrollbar{height:10px}
+.pzh-car-wrap::-webkit-scrollbar-thumb{background:var(--brand,#2e9f8b);border-radius:99px}
+.pzh-car-wrap::-webkit-scrollbar-track{background:color-mix(in srgb,var(--ink,#dbe7ea) 8%,transparent)}
+/* 🔴 نسخه ۳.۳۷.۱ — جدول با ستون جدید «چه مانده؟» به هم ریخته بود
+   دو ایراد: متن بلند از کادر بیرون می‌زد و دکمه‌ها زیر هم می‌افتادند.
+   چاره: عرض ثابت برای هر ستون + بریدن متن بلند با سه‌نقطه. */
+.pzh-car-table{width:100%;border-collapse:collapse;font-size:12.5px;
+  min-width:1160px;table-layout:fixed}
+.pzh-car-table th:nth-child(1),.pzh-car-table td:nth-child(1){width:42px}    /* # */
+.pzh-car-table th:nth-child(2),.pzh-car-table td:nth-child(2){width:150px}   /* نام */
+.pzh-car-table th:nth-child(3),.pzh-car-table td:nth-child(3){width:96px}   /* کد ملی */
+.pzh-car-table th:nth-child(4),.pzh-car-table td:nth-child(4){width:100px}   /* موبایل */
+.pzh-car-table th:nth-child(5),.pzh-car-table td:nth-child(5){width:108px}   /* محل خدمت */
+.pzh-car-table th:nth-child(6),.pzh-car-table td:nth-child(6){width:130px}   /* خودرو */
+.pzh-car-table th:nth-child(7),.pzh-car-table td:nth-child(7){width:70px}    /* مدارک */
+.pzh-car-table th:nth-child(8),.pzh-car-table td:nth-child(8){width:112px}   /* وضعیت */
+.pzh-car-table th:nth-child(9),.pzh-car-table td:nth-child(9){width:168px}   /* چه مانده */
+.pzh-car-table th:nth-child(10),.pzh-car-table td:nth-child(10){width:188px} /* کارها */
+.pzh-car-table th{background:var(--bg);padding:10px 7px;text-align:right;
+  font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;
+  border-bottom:1px solid var(--line)}
+.pzh-car-table td{padding:8px 7px;border-bottom:1px solid var(--line);
+  vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  height:48px;box-sizing:border-box}   /* ارتفاع یکسان همهٔ ردیف‌ها — ۳.۳۷.۱ */
+.pzh-car-table tr:last-child td{border-bottom:0}
+.pzh-car-table td b{display:block;overflow:hidden;text-overflow:ellipsis}
+
+/* ستون کارها — دکمه‌ها همیشه یک خط */
+/* ۳.۷۴.۰ — این خانه دیگر flex نیست (پایین‌تر: table-cell) */
+.pzh-car-acts .pz-hr-minibtn{padding:4px 9px;font-size:11px;white-space:nowrap}
+.pzh-car-acts .pz-hr-inline{display:inline-flex;margin:0}
+
+/* ستون مدارک — تیک سبز یا ضربدر قرمز */
+.pzh-docs{font-weight:700;text-align:center}
+.pzh-docs.ok{color:#0f7a54}
+html[data-theme="dark"] .pzh-docs.ok{color:#41d18f}
+.pzh-docs.no{color:#b32d2e}
+html[data-theme="dark"] .pzh-docs.no{color:#ff8f8f}
+
+/* ───── موبایل ───── */
+@media(max-width:640px){
+  .pz-hr-pdbar{flex-direction:column;align-items:stretch}
+  .pz-hr-pdbar-act{justify-content:flex-end}
+  .pz-hr-pdform input,.pz-hr-pdform select{width:100%}
+  .pz-hr-pdform label{flex:1 1 100%}
+}
+
+/* 🐛 باگ ۴۵ — نسخه ۳.۲۰.۲
+   دکمهٔ میان‌بر در حالت خالی، تا کاربر بن‌بست نبیند */
+.pz-dash-empty-go{display:inline-block;margin-top:16px;padding:10px 20px;
+  border-radius:12px;font-size:13.5px;font-weight:700;text-decoration:none;
+  color:#eafff9;background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  transition:filter .2s,transform .2s}
+.pz-dash-empty-go:hover{filter:brightness(1.09);transform:translateY(-1px)}
+
+
+/* ═══════════════════════════════════════════════════
+   ⭐ نظرسنجی هتل کربلا در کارتابل — نسخه ۳.۲۱.۰
+
+   خواستهٔ کارفرما: «مرتب و تمیز و رسمی باشه»
+   ═══════════════════════════════════════════════════ */
+
+/* ───── کارت طلایی در صفحهٔ اول ───── */
+.pz-hr-repbanner.survey{
+  background:linear-gradient(135deg,
+    color-mix(in srgb,#c9a227 15%,var(--surface)),
+    color-mix(in srgb,#c9a227 6%,var(--surface)));
+  border-color:color-mix(in srgb,#c9a227 40%,transparent)}
+.pz-hr-repbanner.survey .go{background:#c9a227;color:#2a2205}
+
+/* ───── سه کارت آمار ───── */
+.pzh-sv-cards{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 22px}
+.pzh-sv-card{flex:1;min-width:120px;text-align:center;
+  border:1px solid var(--line);border-radius:13px;padding:16px 18px;
+  background:var(--bg)}
+.pzh-sv-card b{display:block;font-size:26px;line-height:1.4;color:#c9a227}
+.pzh-sv-card.ok b{color:#0f7a54}
+html[data-theme="dark"] .pzh-sv-card.ok b{color:#41d18f}
+.pzh-sv-card.blue b{color:#3d8fb0}
+.pzh-sv-card span{font-size:12px;color:var(--muted)}
+
+/* ───── دو کارت انتخاب ───── */
+.pzh-sv-two{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:6px}
+@media(max-width:680px){.pzh-sv-two{grid-template-columns:1fr}}
+.pzh-sv-box{display:block;text-align:center;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line);border-radius:16px;padding:24px 20px;
+  background:var(--surface);transition:border-color .25s,transform .25s,box-shadow .25s}
+.pzh-sv-box:hover{border-color:var(--brand);transform:translateY(-3px);
+  box-shadow:0 12px 30px color-mix(in srgb,var(--brand) 18%,transparent)}
+.pzh-sv-box.blue:hover{border-color:#3d8fb0;
+  box-shadow:0 12px 30px color-mix(in srgb,#3d8fb0 18%,transparent)}
+.pzh-sv-box .ic{display:grid;place-items:center;width:56px;height:56px;
+  margin:0 auto 13px;border-radius:16px;line-height:0;
+  background:color-mix(in srgb,var(--brand) 13%,transparent)}
+.pzh-sv-box .ic .pz-ico{color:var(--brand);width:30px;height:30px}
+html[data-theme="dark"] .pzh-sv-box .ic .pz-ico{color:var(--brand-2)}
+.pzh-sv-box.blue .ic{background:color-mix(in srgb,#3d8fb0 14%,transparent)}
+.pzh-sv-box.blue .ic .pz-ico{color:#3d8fb0}
+html[data-theme="dark"] .pzh-sv-box.blue .ic .pz-ico{color:#6fb9d6}
+.pzh-sv-box b{display:block;font-size:16px;margin-bottom:7px}
+.pzh-sv-box em{display:block;font-style:normal;font-size:12.5px;
+  color:var(--muted);line-height:1.9;min-height:46px}
+.pzh-sv-box .go{display:inline-block;margin-top:13px;padding:7px 20px;
+  border-radius:10px;font-size:12.5px;font-weight:700;
+  background:var(--brand);color:#eafff9}
+.pzh-sv-box.blue .go{background:#3d8fb0;color:#06212a}
+
+/* ───── سربرگ گزارش ───── */
+.pzh-sv-wrap{padding-bottom:26px}
+.pzh-sv-head{display:flex;align-items:baseline;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--brand);
+  padding-bottom:11px;margin-bottom:18px}
+.pzh-sv-head h2{margin:0}
+.pzh-sv-date{font-size:12px;color:var(--muted)}
+
+/* ───── نوار ابزار ───── */
+.pzh-sv-bar{display:flex;align-items:flex-end;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;padding:14px 16px;margin-bottom:20px;
+  border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.pzh-sv-sort{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;flex:1}
+.pzh-sv-sort label{display:block;font-size:11.5px;color:var(--muted)}
+.pzh-sv-sort select,.pzh-sv-sort input{display:block;margin-top:5px;
+  padding:8px 11px;border-radius:10px;font:inherit;font-size:13px;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.pzh-sv-sort select{min-width:140px;cursor:pointer}
+.pzh-sv-sort select:focus,.pzh-sv-sort input:focus{outline:0;border-color:var(--brand)}
+.pzh-sv-search input{min-width:210px}
+.pzh-sv-out{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ───── جدول‌ها ───── */
+.pzh-sv-h3{font-size:15px;margin:24px 0 11px;padding-bottom:7px;
+  border-bottom:1px solid var(--line);display:flex;
+  align-items:baseline;justify-content:space-between;gap:10px}
+.pzh-sv-count{font-size:12px;font-weight:400;color:var(--muted)}
+.pzh-sv-tbl{overflow-x:auto;border:1px solid var(--line);border-radius:13px}
+.pzh-sv-tbl table{width:100%;border-collapse:collapse;font-size:13px}
+.pzh-sv-tbl th{background:var(--bg);padding:10px 13px;text-align:right;
+  font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;
+  border-bottom:1px solid var(--line)}
+.pzh-sv-tbl td{padding:11px 13px;border-bottom:1px solid var(--line);
+  vertical-align:middle}
+.pzh-sv-tbl tr:last-child td{border-bottom:0}
+.pzh-sv-list td{white-space:nowrap}
+
+/* ───── نوار میانگین ───── */
+.pzh-sv-meter{display:inline-block;vertical-align:middle;width:78px;height:7px;
+  border-radius:5px;overflow:hidden;margin-inline-end:8px;
+  background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.pzh-sv-meter i{display:block;height:100%;border-radius:5px;background:var(--brand)}
+.pzh-sv-meter.good i{background:#16ad76}
+.pzh-sv-meter.mid  i{background:#d99b1f}
+.pzh-sv-meter.bad  i{background:#e0564f}
+.pzh-sv-meter.s5 i{background:#16ad76}
+.pzh-sv-meter.s4 i{background:#5cb85c}
+.pzh-sv-meter.s3 i{background:#d99b1f}
+.pzh-sv-meter.s2 i{background:#e08a3c}
+.pzh-sv-meter.s1 i{background:#e0564f}
+.pzh-sv-num{font-size:13.5px}
+.pzh-sv-num.good{color:#0f7a54}
+html[data-theme="dark"] .pzh-sv-num.good{color:#41d18f}
+.pzh-sv-num.mid{color:#a8730f}
+html[data-theme="dark"] .pzh-sv-num.mid{color:#f5bf63}
+.pzh-sv-num.bad{color:#b32d2e}
+html[data-theme="dark"] .pzh-sv-num.bad{color:#ff8f8f}
+
+/* ───── بلوک هر سؤال در آمار تفصیلی ───── */
+.pzh-sv-q{border:1px solid var(--line);border-radius:15px;
+  padding:16px 18px;margin-bottom:16px;background:var(--bg)}
+.pzh-sv-q-h{display:flex;align-items:center;gap:11px;flex-wrap:wrap;
+  margin-bottom:13px}
+.pzh-sv-q-n{flex:0 0 auto;width:27px;height:27px;border-radius:50%;
+  display:grid;place-items:center;font-size:12.5px;font-weight:700;
+  background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand)}
+html[data-theme="dark"] .pzh-sv-q-n{color:var(--brand-2)}
+.pzh-sv-q-h b{flex:1;min-width:0;font-size:14px}
+.pzh-sv-q-avg{flex:0 0 auto;font-size:13px;font-weight:700;
+  padding:4px 12px;border-radius:20px;
+  background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pzh-sv-q-avg.good{color:#0f7a54}
+html[data-theme="dark"] .pzh-sv-q-avg.good{color:#41d18f}
+.pzh-sv-q-avg.mid{color:#a8730f}
+html[data-theme="dark"] .pzh-sv-q-avg.mid{color:#f5bf63}
+.pzh-sv-q-avg.bad{color:#b32d2e}
+html[data-theme="dark"] .pzh-sv-q-avg.bad{color:#ff8f8f}
+
+/* ───── پانویس رسمی ───── */
+.pzh-sv-foot{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);text-align:center}
+
+/* ───── پرینت — تمیز و رسمی ───── */
+@media print{
+  .no-print,.pzh-sv-bar,.pzh-back,.pz-hr-user,.site-header,.site-footer,
+  #wpadminbar,.pz-cw-wrap{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .pz-hr-card{border:0!important;box-shadow:none!important;padding:0!important;
+    background:#fff!important}
+  .pzh-sv-head{border-bottom:2pt solid #000}
+  .pzh-sv-tbl{border:1pt solid #999;border-radius:0}
+  .pzh-sv-tbl th{background:#eee!important;color:#000!important;
+    border-bottom:1pt solid #999}
+  .pzh-sv-tbl td{border-bottom:1pt solid #ddd;color:#000!important}
+  .pzh-sv-q{border:1pt solid #999;background:#fff!important;
+    break-inside:avoid;page-break-inside:avoid}
+  .pzh-sv-meter{border:1pt solid #999}
+  .pzh-sv-card{border:1pt solid #999;background:#fff!important}
+  .pzh-sv-card b,.pzh-sv-num,.pzh-sv-q-avg{color:#000!important}
+}
+
+/* ───── موبایل ───── */
+@media(max-width:640px){
+  .pzh-sv-bar{flex-direction:column;align-items:stretch}
+  .pzh-sv-sort{flex-direction:column;align-items:stretch}
+  .pzh-sv-sort select,.pzh-sv-search input{width:100%}
+  .pzh-sv-out{justify-content:center}
+}
+
+
+/* ═══════════════════════════════════════════════════
+   🔍 جزئیات آمار تفصیلی — نسخه ۳.۲۲.۰
+
+   خواستهٔ کارفرما: «تو پیشخوان جزئیات داشت میتونست
+   ببینه، الان اینجا جزئیات نداره اینم اضافه کن»
+   ═══════════════════════════════════════════════════ */
+
+/* نوار بالای صفحه — توضیح + دکمهٔ باز کردن همه */
+.pzh-sv-note{display:flex;align-items:center;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.pzh-sv-note p{margin:0;flex:1;min-width:200px}
+
+/* دکمهٔ جزئیات — حالت باز */
+.pzh-sv-toggle{white-space:nowrap}
+.pzh-sv-toggle.on{background:var(--brand);border-color:var(--brand);
+  color:#eafff9;font-weight:700}
+
+/* ردیف جزئیات */
+.pzh-sv-detail > td{padding:0!important;
+  background:color-mix(in srgb,var(--brand) 4%,var(--bg))}
+.pzh-sv-detail-h{padding:13px 16px 9px;font-size:12.5px;color:var(--muted)}
+.pzh-sv-detail-h b{color:var(--ink)}
+
+/* جدول داخلی */
+.pzh-sv-tbl.inner{margin:0 16px 16px;border-radius:11px;
+  background:var(--surface)}
+.pzh-sv-tbl.inner table{font-size:12.5px}
+.pzh-sv-tbl.inner th{font-size:11.5px;padding:8px 11px}
+.pzh-sv-tbl.inner td{padding:8px 11px}
+.pzh-sv-tbl .mono{font-family:Consolas,'Courier New',monospace;
+  font-size:12px;letter-spacing:.3px}
+
+/* 🖨 در چاپ همهٔ جزئیات باز و تمیز */
+@media print{
+  .pzh-sv-detail{display:table-row!important}
+  .pzh-sv-detail > td{background:#fff!important}
+
+  /* 🖨 نمودار در پرینت — نسخه ۳.۲۲.۱
+     خواستهٔ کارفرما: «تو بخش پرینت نمودار دیگه رنگی نیست و
+     نمایش نمیده … سیاه سفید بهتره فقط برای پرینت، در سایت
+     رو خراب نکن»
+
+     چرا نمایش داده نمی‌شد؟ مرورگرها به‌طور پیش‌فرض
+     پس‌زمینهٔ عناصر را چاپ نمی‌کنند (برای صرفه‌جویی جوهر).
+     پس نوار رنگی کاملاً سفید درمی‌آمد.
+
+     راه‌حل: print-color-adjust:exact مرورگر را مجبور می‌کند
+     پس‌زمینه را چاپ کند. رنگ‌ها را هم سیاه‌وسفید می‌کنیم تا
+     روی چاپگر تک‌رنگ خوانا بماند.
+
+     ⚠️ این قواعد فقط داخل @media print هستند — نمایش سایت
+     دست‌نخورده باقی می‌ماند. */
+  .pzh-sv-meter{
+    width:92px!important;height:11px!important;
+    border:1pt solid #000!important;
+    background:#fff!important;border-radius:2px!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important}
+  .pzh-sv-meter i{
+    background:#000!important;border-radius:0!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important}
+
+  /* هر پنج سطح امتیاز → سیاه یکدست
+     تفکیک با «درصد» در ستون کناری انجام می‌شود */
+  .pzh-sv-meter.good i,.pzh-sv-meter.mid i,.pzh-sv-meter.bad i,
+  .pzh-sv-meter.s5 i,.pzh-sv-meter.s4 i,.pzh-sv-meter.s3 i,
+  .pzh-sv-meter.s2 i,.pzh-sv-meter.s1 i{background:#000!important}
+
+  /* نوار پیشرفت عمومی هم همین‌طور */
+  .pz-hr-bar,.pzc-bar{border:1pt solid #000!important;background:#fff!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .pz-hr-bar i,.pzc-bar i{background:#000!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .pzh-sv-detail-h{color:#000!important;font-weight:bold}
+  .pzh-sv-tbl.inner{border:1pt solid #999;margin:0 0 10pt}
+  .pzh-sv-tbl.inner th{background:#f2f2f2!important;color:#000!important}
+  .pzh-sv-tbl.inner td{color:#000!important}
+  .pzh-sv-note button{display:none!important}
+  /* آیکون‌ها در چاپ سیاه شوند */
+  .pz-hr-icon .pz-ico{color:#000!important}
+}
+
+@media(max-width:640px){
+  .pzh-sv-note{flex-direction:column;align-items:stretch}
+  .pzh-sv-tbl.inner{margin:0 8px 12px}
+}
+
+
+/* ═══════════════════════════════════════════════════
+   🎨 آیکون درون‌متنی — نسخه ۳.۲۳.۰
+
+   خواستهٔ کارفرما: «ایموجی های باقیمونده رو درست کن»
+   ۹۰ ایموجی در عنوان‌ها، دکمه‌ها و برچسب‌ها به آیکون
+   SVG تک‌رنگ تبدیل شدند.
+   ═══════════════════════════════════════════════════ */
+
+/* پایهٔ همهٔ آیکون‌های درون‌متنی */
+.pz-ico{display:inline-block;vertical-align:-.18em;flex:0 0 auto;
+  stroke:currentColor;fill:none;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+
+/* در عنوان‌ها کمی فاصله بگیرد */
+h2 > .pz-ico,h3 > .pz-ico,h4 > .pz-ico{margin-inline-end:8px;
+  vertical-align:-.14em;opacity:.92}
+
+/* در دکمه‌ها و برچسب‌ها */
+.pz-hr-minibtn .pz-ico,.pz-hr-btn .pz-ico,.pzc-btn .pz-ico,
+.button .pz-ico{margin-inline-end:5px;vertical-align:-.16em}
+
+/* در گزینه‌های کشویی نمی‌شود SVG گذاشت — آنجا متن ساده می‌ماند */
+
+/* رنگ‌های معنایی */
+.pz-ico-ok{color:#0f7a54}
+html[data-theme="dark"] .pz-ico-ok{color:#41d18f}
+.pz-ico-warn{color:#a8730f}
+html[data-theme="dark"] .pz-ico-warn{color:#f5bf63}
+.pz-ico-bad{color:#b32d2e}
+html[data-theme="dark"] .pz-ico-bad{color:#ff8f8f}
+
+/* در چاپ سیاه شوند */
+@media print{
+  .pz-ico{color:#000!important;stroke:#000!important}
+}
+
+
+/* ═══ نوار صفحه‌بندی نظرسنجی — نسخه ۳.۲۳.۱ ═══ */
+.pzh-sv-pager{display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  justify-content:center;margin-top:18px;padding-top:16px;
+  border-top:1px solid var(--line)}
+.pzh-sv-pg{display:inline-grid;place-items:center;min-width:34px;height:34px;
+  padding:0 9px;border-radius:10px;font-size:13px;font-weight:600;
+  text-decoration:none;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);transition:border-color .2s,background .2s}
+.pzh-sv-pg:hover{border-color:var(--brand);
+  background:color-mix(in srgb,var(--brand) 9%,transparent)}
+.pzh-sv-pg.on{background:var(--brand);border-color:var(--brand);
+  color:#eafff9;cursor:default}
+.pzh-sv-gap{color:var(--muted);padding:0 3px}
+@media(max-width:560px){
+  .pzh-sv-pager{gap:5px}
+  .pzh-sv-pg{min-width:30px;height:30px;font-size:12px;padding:0 7px}
+}
+
+
+/* ═══ 📎 نمای مدارک در کارتابل — نسخه ۳.۳۶.۰ ═══ */
+.pzh-doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:16px;margin-top:18px}
+.pzh-doc{background:var(--surface-2,#16292f);border:1px solid var(--line,#24424a);
+  border-radius:14px;padding:12px;text-align:center}
+.pzh-doc b{display:block;font-size:13px;margin-bottom:9px;color:var(--ink,#dbe7ea)}
+.pzh-doc img{width:100%;height:170px;object-fit:cover;border-radius:10px;display:block;
+  border:1px solid var(--line,#24424a);transition:transform .25s}
+.pzh-doc img:hover{transform:scale(1.03)}
+.pzh-doc.miss{opacity:.65}
+.pzh-doc-no,.pzh-doc-pdf{display:grid;place-items:center;height:170px;border-radius:10px;
+  font-size:12.5px;line-height:2;border:1px dashed var(--line,#24424a)}
+.pzh-doc-no{color:#d14343;background:rgba(209,67,67,.06)}
+.pzh-doc-pdf{color:var(--brand-2,#51d8c0);background:rgba(81,216,192,.07);text-decoration:none}
+.pzh-zip-group{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center;
+  background:rgba(255,255,255,.04);border:1px solid var(--line,#24424a);
+  border-radius:10px;padding:5px 9px}
+.pzh-zip-group b{font-size:12.5px}
+.pz-hr-minibtn.sm{padding:3px 8px;font-size:12px}
+/* ۳.۴۷.۰ — این کلاس دیگر استفاده نمی‌شود؛ اگر جایی (یا در صفحهٔ
+   کش‌شدهٔ مرورگر) ماند، همان ظاهر کادردار را بگیرد نه لینک لخت. */
+.pz-hr-back-link{display:inline-flex;align-items:center;gap:8px;
+  margin-bottom:16px;padding:10px 18px;border-radius:12px;
+  font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line)}
+@media print{.pzh-zip-group,.pzh-car-tools{display:none}}
+
+
+/* ═══ 👥 فهرست افراد مجاز خودرو — نسخه ۳.۳۷.۰ ═══ */
+.pzh-car-card.none b{color:#8a9aa4}
+.pzh-car-progress{display:flex;align-items:center;gap:12px;margin:14px 0 6px;flex-wrap:wrap}
+.pzh-car-bar{flex:1 1 220px;height:10px;border-radius:99px;overflow:hidden;
+  background:color-mix(in srgb,var(--ink,#dbe7ea) 12%,transparent)}
+.pzh-car-bar i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--brand-2,#51d8c0),var(--brand,#2e9f8b));transition:width .6s}
+.pzh-car-progress span{font-size:13px;color:var(--muted,#8fa6ad)}
+.pz-hr-pill.none{background:rgba(138,154,164,.16);color:#8a9aa4;border-color:rgba(138,154,164,.4)}
+.pzh-pct{font-size:11.5px;color:var(--muted,#8fa6ad);margin-inline-start:5px}
+.pzh-miss{font-size:12px;line-height:1.75;white-space:normal!important;
+  overflow:hidden;text-overflow:ellipsis}
+.pzh-miss>span{display:block;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;cursor:help}
+.pzh-miss-ok{color:#2e9f8b;display:inline-flex;align-items:center;gap:4px}
+.pzh-miss-none{color:#8a9aa4}
+.pzh-miss-list{color:#c9852b}
+.pzh-miss-list b{color:#c9852b;font-size:11px}
+
+.pzh-doc-err{display:grid;place-items:center;height:170px;border-radius:10px;font-size:12px;
+  line-height:1.9;color:#e6aa3c;background:rgba(230,170,60,.08);
+  border:1px dashed rgba(230,170,60,.4);padding:8px;text-align:center}
+
+/* ═══════════════════════════════════════════════════
+   🐛 باگ ۵۸ — نسخه ۳.۴۱.۰ — زوم ناگهانی آیفون
+   سافاری روی هر کادری که فونتش کمتر از ۱۶ پیکسل باشد،
+   هنگام لمس کل صفحه را زوم می‌کند و دیگر برنمی‌گردد؛
+   کاربر فکر می‌کند سایت به‌هم ریخته. فقط روی گوشی
+   ۱۶ پیکسل می‌شود — ظاهر کامپیوتر دست‌نخورده می‌ماند.
+   ═══════════════════════════════════════════════════ */
+@media(max-width:820px){
+  .pz-hr-field input,.pz-hr-field textarea,
+  .pz-hr-filter input,.pz-hr-filter select,
+  .pz-hr-pdform input,.pz-hr-pdform select,
+  .pzh-sv-sort select,.pzh-sv-sort input,
+  .pzh-sv-search input{font-size:16px}
+}
+
+/* ═══════════════════════════════════════════════════
+   📄 نوار صفحه‌بندی فهرست خودرو — نسخه ۳.۴۲.۰
+   خواستهٔ کارفرما: «هر صفحه ۵۰ نفر باشن بعد بره صفحه بعدی»
+   بالا و پایین جدول چاپ می‌شود · روی گوشی وسط‌چین و چندخطی
+   ═══════════════════════════════════════════════════ */
+.pzh-pager{display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;margin:12px 0}
+.pzh-pager-info{font-size:12.5px;color:var(--muted)}
+.pzh-pager-info b{color:var(--ink);font-weight:700}
+.pzh-pager-info i{font-style:normal;opacity:.75}
+.pzh-pager-btns{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pzh-pg{display:inline-grid;place-items:center;min-width:34px;height:34px;
+  padding:0 10px;border-radius:10px;font-size:13px;font-weight:600;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  text-decoration:none;transition:.2s;line-height:1}
+.pzh-pg:hover{border-color:var(--brand);color:var(--brand)}
+.pzh-pg.on{background:var(--brand);border-color:var(--brand);color:#fff;cursor:default}
+.pzh-pg.nav{font-weight:700}
+.pzh-pg.nav.off{opacity:.35;cursor:not-allowed}
+.pzh-pg.gap{border:0;background:transparent;min-width:18px;padding:0;opacity:.6}
+@media(max-width:640px){
+  .pzh-pager{justify-content:center;text-align:center}
+  .pzh-pager-info{width:100%}
+  .pzh-pg{min-width:38px;height:38px;font-size:14px}   /* لمس راحت روی گوشی */
+}
+@media print{.pzh-pager{display:none}}
+
+/* 🔄 دکمه‌های چرخاندن مدرک در نمای مدیر — نسخه ۳.۴۴.۰ */
+.pzh-doc-rot{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.pzh-doc-rot .pz-hr-minibtn{min-width:40px;height:34px;display:grid;
+  place-items:center;font-size:17px;line-height:1;padding:0}
+@media(max-width:640px){
+  .pzh-doc-rot .pz-hr-minibtn{min-width:46px;height:40px}
+}
+@media print{.pzh-doc-rot{display:none}}
+
+/* ═══════════════════════════════════════════════════════════
+   📏 یک‌اندازه‌سازی کنترل‌های کارتابل — نسخه ۳.۴۵.۰
+
+   خواستهٔ کارفرما: «این کادر هارو هم درست کن اندازش هم اندازه
+   باشه مرتب تمیز پنل مدیر هست».
+
+   چه بود؟ در یک ردیف، کشویی ۳۴ پیکسل بود، کادر جستجو ۳۹ و
+   دکمه‌ها ۳۲ — نه هم‌قد بودند و نه هم‌تراز؛ ردیف شلخته می‌شد.
+
+   حالا همه از دو متغیر پیروی می‌کنند که در pz-select.css
+   تعریف شده‌اند:  --pz-ctl-h (ارتفاع)  ·  --pz-ctl-r (گردی)
+   روی گوشی خودکار بزرگ‌تر می‌شوند (۴۶ پیکسل) تا لمس راحت
+   باشد و آیفون صفحه را زوم نکند.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── نوار ابزار نظرسنجی · فیلتر کارکنان · فرم دوره‌ها ── */
+.pzh-sv-sort select:not([data-pzc-sel]),
+.pzh-sv-sort input,
+.pzh-car-find input,
+.pzh-car-find select:not([data-pzc-sel]),
+.pzh-car-find .pzc-sel-btn,
+.pz-hr-filter input,
+.pz-hr-filter select:not([data-pzc-sel]),
+.pz-hr-pdform input,
+.pz-hr-pdform select:not([data-pzc-sel]),
+.pzh-sv-sort .pzc-sel-btn,
+.pz-hr-filter .pzc-sel-btn,
+.pz-hr-pdform .pzc-sel-btn{
+  box-sizing:border-box;
+  height:var(--pz-ctl-h,42px);
+  min-height:var(--pz-ctl-h,42px);
+  padding-block:0;
+  border-radius:var(--pz-ctl-r,12px);
+  font-size:var(--pz-ctl-fs,14px);
+  line-height:1.2;
+}
+
+/* 🐛 نسخه ۳.۴۹.۰ — ورودی‌های مخفی خانهٔ گرید می‌گرفتند!
+   متن کارفرما: «کادرش هم‌اندازه نیست، زشته».
+
+   فرم‌ها چند <input type="hidden"> دارند (نشانهٔ امنیتی، شمارهٔ
+   صفحه، نام نما). اینها دیده نمی‌شوند ولی در چیدمان گرید
+   **هر کدام یک خانهٔ کامل** می‌گرفتند؛ برای همین ستون‌ها
+   جابه‌جا و نابرابر می‌شدند. حالا کاملاً از چیدمان بیرون‌اند. */
+.pzh-sv-sort input[type="hidden"],
+.pzh-car-find input[type="hidden"],
+.pz-hr-pdform input[type="hidden"],
+.pz-hr-filter input[type="hidden"]{display:none !important}
+
+/* دکمه‌های کوچک هم دقیقاً هم‌قد کشویی‌ها
+   ۳.۴۹.۰ — دکمهٔ اصلی (.pz-hr-btn) هم اضافه شد؛ قبلاً جا مانده
+   بود و در «ساخت دورهٔ جدید» بلندتر از بقیه دیده می‌شد. */
+.pzh-sv-bar .pz-hr-minibtn,
+.pzh-car-find .pz-hr-minibtn,
+.pz-hr-filter .pz-hr-minibtn,
+.pz-hr-pdform .pz-hr-minibtn,
+.pzh-car-tools .pz-hr-minibtn,
+.pzh-sv-sort .pz-hr-btn,
+.pz-hr-pdform .pz-hr-btn,
+.pz-hr-filter .pz-hr-btn{
+  box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:7px;
+  height:var(--pz-ctl-h,42px);
+  padding:0 14px;
+  border-radius:var(--pz-ctl-r,12px);
+  font-size:calc(var(--pz-ctl-fs,14px) - 0.5px);
+}
+/* دکمه‌های ریز داخل جدول‌ها از این قاعده مستثنا هستند */
+.pzh-car-acts .pz-hr-minibtn,
+.pzh-zip-group .pz-hr-minibtn.sm,
+.pzh-doc-rot .pz-hr-minibtn{height:auto}
+
+/* ── چیدمان شبکه‌ای: هر کنترل یک خانهٔ هم‌اندازه ──
+   با flex، وقتی نوار در یک سطر جا نمی‌شد، تکه‌ها نامرتب
+   می‌شکستند (دو کشویی بالا، جستجو وسط، دکمه‌ها پایین).
+   با گرید، هر کنترل یک خانهٔ هم‌عرض می‌گیرد و سطرها همیشه
+   منظم و هم‌تراز می‌مانند — هر عرضی که باشد. */
+.pzh-sv-sort,
+.pz-hr-pdform{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  align-items:end;
+  gap:10px;
+}
+.pzh-sv-sort > *,
+.pz-hr-pdform > *{min-width:0}
+
+/* دکمه خانهٔ خودش را کامل پر کند تا سه کادر دقیقاً هم‌عرض باشند */
+.pzh-sv-sort > button,
+.pzh-sv-sort > .pz-hr-minibtn,
+.pzh-sv-sort > .pz-hr-btn,
+.pz-hr-pdform > button,
+.pz-hr-pdform > .pz-hr-minibtn,
+.pz-hr-pdform > .pz-hr-btn{width:100%;justify-content:center;text-align:center}
+
+/* روی نمایشگر بزرگ، کادر جستجو دو خانه بگیرد تا متن کامل جا شود */
+@media(min-width:900px){
+  .pzh-sv-search{grid-column:span 2}
+}
+.pzh-sv-sort label,
+.pz-hr-pdform label{display:flex;flex-direction:column;gap:5px;margin:0}
+.pzh-sv-sort label > select,
+.pzh-sv-sort label > input,
+.pz-hr-pdform label > select,
+.pz-hr-pdform label > input,
+.pzh-sv-sort label > .pzc-sel,
+.pz-hr-pdform label > .pzc-sel{margin-top:0}
+
+/* عرض یکسان و معقول برای کشویی‌ها */
+.pzh-sv-sort .pzc-sel,
+.pzh-sv-sort select:not([data-pzc-sel]){min-width:140px}
+.pz-hr-pdform .pzc-sel,
+.pz-hr-pdform select:not([data-pzc-sel]){min-width:210px}
+.pz-hr-filter .pzc-sel,
+.pz-hr-filter select:not([data-pzc-sel]){min-width:160px}
+/* 🐛 نسخه ۳.۴۵.۰ — یک تلهٔ ظریف:
+   برچسب‌ها ستونی (flex-direction:column) شده‌اند، پس اگر روی
+   خودِ input بنویسیم flex:1 1 230px، عدد ۲۳۰ به‌جای عرض روی
+   **ارتفاع** می‌نشیند و کادر ۲۳۰ پیکسل بلند می‌شود (در آزمون
+   مرورگر دیده شد). کشسانی باید روی برچسب باشد نه کادر. */
+/* پایهٔ کشسانی کوچک نگه داشته شد تا نوار در عرض معمول لپ‌تاپ
+   در **یک سطر** جا شود؛ در عرض‌های کم خودش می‌شکند. */
+.pzh-sv-search{flex:1 1 150px;min-width:130px}
+.pzh-sv-search input{width:100%;min-width:0;flex:0 0 auto}
+/* ۳.۴۹.۰ — کادر سال هم خانهٔ خودش را کامل پر کند تا هر سه
+   کادر دقیقاً هم‌عرض دیده شوند (خواستهٔ کارفرما). */
+.pz-hr-pdform input[type="number"],
+.pz-hr-pdform input.pz-hr-year{width:100%;direction:ltr;text-align:center}
+
+/* روی گوشی: هر کنترل یک سطر کامل */
+@media(max-width:640px){
+  .pzh-sv-sort,
+  .pz-hr-pdform,
+  .pz-hr-filter{flex-direction:column;align-items:stretch}
+  .pzh-sv-sort label,
+  .pz-hr-pdform label,
+  .pzh-sv-sort .pzc-sel,
+  .pz-hr-pdform .pzc-sel,
+  .pzh-sv-search input,
+  .pzh-sv-bar .pz-hr-minibtn,
+  .pz-hr-filter .pz-hr-minibtn{width:100%}
+  .pzh-sv-bar .pz-hr-minibtn,
+  .pz-hr-filter .pz-hr-minibtn{justify-content:center}
+  .pz-hr-pdform input[type="number"],
+  .pz-hr-pdform input.pz-hr-year{width:100%}
+}
+
+
+/* ═══════════════════════════════════════════════════
+   🔍 جستجو و «تعداد در صفحه» در فهرست خرید خودرو
+   نسخه ۳.۵۱.۰
+
+   خواستهٔ کارفرما: «تو قسمت خرید خودرو قابلیت جستجو هم بزار
+   … و بتونه تعداد در صفحه رو افزایش بده، حداکثر ۵۰۰».
+
+   از همان کلاس .pzh-sv-sort استفاده می‌شود تا ظاهر دقیقاً
+   مثل نوار نظرسنجی باشد؛ این چند خط فقط فاصله و پهنا را
+   برای این صفحه تنظیم می‌کند.
+   ═══════════════════════════════════════════════════ */
+
+.pzh-car-find{margin:14px 0 4px;align-items:flex-end}
+.pzh-car-find .pzh-sv-search input{min-width:260px}
+.pzh-car-find label{display:block;font-size:11.5px;color:var(--muted)}
+.pzh-car-find select{min-width:110px;cursor:pointer}
+
+.pzh-car-findmsg{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.pzh-car-findmsg b{color:var(--ink)}
+
+@media (max-width:640px){
+  .pzh-car-find{flex-direction:column;align-items:stretch}
+  .pzh-car-find .pzh-sv-search input,
+  .pzh-car-find select,
+  .pzh-car-find .pz-hr-minibtn{width:100%;justify-content:center}
+}
+
+@media print{.pzh-car-find{display:none}}
+
+
+/* ═══════════════════════════════════════════════════
+   📐 نمای پهن — فقط صفحهٔ «ثبت‌نام‌های خرید خودرو»
+   نسخه ۳.۵۶.۰
+
+   خواستهٔ کارفرما: «عرض کادر را فقط در این صفحه که اطلاعات
+   کاربر را نمایش می‌دهد، تا جایی که کادر کامل نمایش می‌دهد
+   کامل باز کن».
+
+   چرا فقط اینجا؟ چون این جدول ۱۰ ستون دارد (نام · کد ملی ·
+   موبایل · محل خدمت · خودرو · مدارک · وضعیت · چه مانده ·
+   کارها) و در قاب ۹۰۰ پیکسلی متن‌ها می‌شکستند و نوار اسکرول
+   افقی لازم می‌شد. بقیهٔ صفحه‌های کارتابل (کارنامه · ارزیابی ·
+   دوره‌ها) عمداً باریک می‌مانند چون متن‌خوانی در عرض کم
+   راحت‌تر است.
+   ═══════════════════════════════════════════════════ */
+
+.pz-hr-wrap.pz-hr-wide{
+  max-width:min(1760px, 97vw);
+}
+
+/* روی مانیتور بزرگ، ستون‌ها بیش از حد کش نیایند */
+@media (min-width:1500px){
+  .pz-hr-wide .pzh-car-table{font-size:13.5px}
+}
+
+/* روی گوشی و تبلت هیچ فرقی نکند */
+@media (max-width:1100px){
+  .pz-hr-wrap.pz-hr-wide{max-width:100%}
+}
+
+@media print{
+  .pz-hr-wrap.pz-hr-wide{max-width:100%}
+}
+
+/* ═══════════════════════════════════════════════════
+   🆚 مقایسه اطلاعات سایت با فایل — نسخه ۳.۶۳.۰
+
+   خواستهٔ کارفرما: «تو سایت اینو هم برای مدیر اضافه کن که فایلو
+   وارد کنه و سایت با فایل مقایسه بشه خودش ببینه».
+   ═══════════════════════════════════════════════════ */
+
+.pzh-cmp-form{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.pzh-cmp-form input[type="file"]{flex:1 1 260px;min-width:220px;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  border-radius:var(--pz-ctl-r,12px);padding:9px 12px;font:inherit;font-size:13.5px}
+.pzh-cmp-form input[type="file"]::file-selector-button{
+  background:transparent;color:var(--brand);border:1px solid var(--line);
+  border-radius:9px;padding:5px 12px;margin-inline-end:10px;font:inherit;
+  font-size:12.5px;cursor:pointer}
+.pzh-cmp-form input[type="file"]::file-selector-button:hover{border-color:var(--brand)}
+
+.pzh-cmp-sum{display:flex;gap:16px;flex-wrap:wrap;align-items:center;
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:10px 14px;margin:12px 0;font-size:12.5px;color:var(--muted)}
+.pzh-cmp-sum b{color:var(--ink)}
+.pzh-cmp-sum b.bad{color:#e0564f}
+.pzh-cmp-only{margin-inline-start:auto;display:flex;gap:6px;align-items:center;cursor:pointer}
+
+/* ستون‌های رنگی — همان معنی رنگ‌های پیشخوان */
+.pzh-cmp-tbl .c-site{background:rgba(46,110,200,.10)}
+.pzh-cmp-tbl .c-file{background:rgba(200,150,40,.12)}
+.pzh-cmp-tbl .c-diff{background:rgba(140,90,200,.10);text-align:right;font-size:12px}
+.pzh-cmp-tbl tr.pzh-cmp-diff{box-shadow:inset 0 0 0 1px rgba(224,160,60,.55)}
+.pzh-cmp-tbl .pzh-cmp-nid{display:block;font-family:monospace;font-size:11.5px;opacity:.7}
+.pzh-cmp-tbl .bad{color:#e0564f}
+.pzh-cmp-tbl .pzh-fd{margin:2px 0}
+.pzh-cmp-tbl .pzh-fd i{font-style:normal;color:#5b9bff}
+.pzh-cmp-tbl .pzh-fd u{text-decoration:none;color:#d6952f;font-weight:700}
+
+/* 🖱 حالت شناور — خواستهٔ کارفرما: «موس میاد روش، دورش معلوم نیست» */
+.pzh-car-table tbody tr:hover,
+.pzh-cmp-tbl tbody tr:hover{background:rgba(46,159,139,.07);
+  box-shadow:inset 0 0 0 1px rgba(46,159,139,.45)}
+
+@media (max-width:760px){
+  .pzh-cmp-sum{font-size:12px}
+  .pzh-cmp-only{margin-inline-start:0;width:100%}
+}
+@media print{.pzh-cmp-form,.pzh-cmp-only{display:none}}
+
+/* ═══════════════════════════════════════════════════
+   📱 ریسپانسیو و لمس‌پذیری — نسخه ۳.۶۶.۰
+
+   متن کارفرما:
+     «دکمه ورود … کلش باشه بهتره تا یه تیکه ازش»
+     «تو گوشی تو کارتابل hr دکمه خروج میزنم نمیره بیرون»
+     «پنل مدیر در گوشی کادراش رفته بود تو هم — کل سامانه HR
+      رو ریسپانسیو کن به مشکلی نخوره»
+
+   اندازه‌گیری واقعی نشان داد دکمهٔ خروج فقط ۵۷×۲۹ پیکسل بود؛
+   استاندارد لمس روی گوشی حداقل ۴۴ پیکسل است. برای همین انگشت
+   می‌خورد کنارش و «هیچ اتفاقی» نمی‌افتاد.
+   ═══════════════════════════════════════════════════ */
+
+/* ───── ۱) دکمهٔ ورود تمام‌عرض (در همهٔ اندازه‌ها) ───── */
+.pz-hr-login .pz-hr-btn,
+.pz-hr-form .pz-hr-btn { width:100%; justify-content:center }
+
+/* ───── ۲) دکمهٔ خروج — هدف لمسی درست ───── */
+.pz-hr-logout{ touch-action:manipulation; -webkit-tap-highlight-color:rgba(46,159,139,.25);
+  display:inline-flex; align-items:center; justify-content:center; text-decoration:none }
+
+@media (max-width:820px){
+  .pz-hr-logout{ min-height:44px; padding-inline:18px; font-size:14px; border-radius:12px }
+  .pz-hr-user{ gap:10px; flex-wrap:wrap }
+  .pz-hr-logout-f{ margin-inline-start:auto }
+}
+
+/* ───── ۳) قاعده‌های عمومی ریسپانسیو کل سامانهٔ HR ───── */
+.pz-hr-wrap img,
+.pz-hr-wrap table { max-width:100% }
+.pz-hr-wrap { overflow-wrap:anywhere }           /* کد ملی و شبا نشکند و بیرون نزند */
+.pz-hr-card { overflow:hidden }                  /* هیچ کادری از قاب بیرون نرود */
+.pzh-car-wrap,
+.pzh-sv-tbl,
+.pz-hr-tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch }
+
+@media (max-width:820px){
+  /* هر چیزی که در دسکتاپ کنار هم بود، در گوشی زیر هم */
+  .pz-hr-top,
+  .pzh-car-tools,
+  .pzh-sv-out,
+  .pz-hr-actions,
+  .pzh-cmp-form { flex-wrap:wrap }
+
+  .pzh-car-cards { grid-template-columns:repeat(2,1fr) }
+  .pz-hr-card { padding:20px 15px }
+
+  /* همهٔ دکمه‌ها و کادرها لمس‌پذیر */
+  .pz-hr-btn,
+  .pz-hr-minibtn,
+  .pzh-cmp-form button,
+  .pz-hr-filter .pz-hr-btn { min-height:44px; display:inline-flex; align-items:center;
+    justify-content:center }
+  .pz-hr-field input,
+  .pz-hr-form input,
+  .pz-hr-filter input,
+  .pz-hr-filter select { min-height:46px; font-size:16px }   /* ۱۶px = آیفون زوم نکند */
+}
+
+@media (max-width:560px){
+  .pzh-car-cards { grid-template-columns:1fr }
+  /* ۳.۷۴.۰ — روی گوشی هم یک‌خطی بماند؛ جدول خودش افقی اسکرول می‌شود
+     و این‌طور ارتفاع همهٔ ردیف‌ها یکسان می‌ماند. */
+  .pzh-car-acts { white-space:nowrap }
+  .pzh-car-acts .pz-hr-minibtn { min-height:32px }
+  .pzh-pager { gap:8px }
+  .pzh-pager-btns { justify-content:center; width:100% }
+  .pz-hr-top h1 { font-size:20px }
+  .pzh-cmp-tbl .c-diff { font-size:11.5px }
+}
+
+/* ═══════════════════════════════════════════════════
+   ↕🗑 نسخه ۳.۷۰.۰ — سرستون‌های قابل کلیک و حذف تکیِ مدرک
+
+   متن کارفرما:
+     «در اینجا ترتیب و انتخاب هم داشته باشه … جدید و قدیم هم داشته باشه»
+     «بغل دکمه چرخش برای عکس قابلیت حذف عکس هم بزار»
+   ═══════════════════════════════════════════════════ */
+
+/* ───── سرستون‌های قابل کلیک ───── */
+.pzh-th-sort{ padding:0 }
+.pzh-th-sort a{
+  display:block; padding:11px 10px; text-decoration:none; color:inherit;
+  white-space:nowrap; transition:background .18s, color .18s;
+}
+.pzh-th-sort a:hover{ background:rgba(46,159,139,.12); color:var(--brand,#2e9f8b) }
+.pzh-th-sort.on a{ color:var(--brand,#2e9f8b); font-weight:700 }
+/* ۳.۷۶.۰ — برداشته شد: سرستون فعال نباید پس‌زمینهٔ جدا داشته باشد */
+
+/* ───── دکمهٔ حذف کنار دکمه‌های چرخش ───── */
+.pzh-doc-del{ display:inline-block; margin:6px 2px 0 }
+.pzh-doc-rot + .pzh-doc-del{ margin-inline-start:4px }
+.pz-hr-minibtn.sm.danger{ line-height:1 }
+
+/* روی گوشی هر سه دکمه (چپ · راست · حذف) لمس‌پذیر بمانند */
+@media (max-width:820px){
+  .pzh-doc-rot .pz-hr-minibtn.sm,
+  .pzh-doc-del .pz-hr-minibtn.sm{ min-height:40px; padding-inline:14px }
+  .pzh-th-sort a{ padding:12px 8px; font-size:13px }
+}
+
+/* 🚫 نسخه ۳.۹۹.۰ — قاعدهٔ .pz-hr-ver برداشته شد؛
+   شمارهٔ نسخه دیگر پای کارتابل چاپ نمی‌شود (خواستهٔ کارفرما). */
+
+/* 🚪 نسخه ۳.۷۱.۰ — کارت تأیید خروج (وقتی نشانهٔ صفحه کهنه شده) */
+.pz-hr-byecard{ border-color:rgba(46,159,139,.45) }
+.pz-hr-byecard .pz-hr-btn{ min-width:220px; justify-content:center }
+.pz-hr-byeform{ margin-top:10px }
+.pz-hr-byeform .pz-hr-minibtn{ opacity:.8 }
+@media (max-width:820px){
+  .pz-hr-byecard .pz-hr-btn{ width:100%; min-height:48px }
+  .pz-hr-byeform .pz-hr-minibtn{ width:100%; min-height:44px }
+}
+
+/* ═══════════════════════════════════════════════════
+   🎨 نسخه ۳.۷۲.۰ — سه ایراد ظاهری فهرست خودرو
+
+   متن کارفرما:
+     «آخرش نگاه، دکمه حذف معلوم نیست، کادرها بالا پایین شده آخر کار»
+     «وقتی خودرو انتخاب کردم کادر بهم خورد»
+     «وقتی انتخاب شده کادرهای دور تو لیست یکم گرادیان بهش بده و
+      مستطیل شده، درستش کن»
+   ═══════════════════════════════════════════════════ */
+
+/* ───── ۱) ستون «کارها» — هیچ دکمه‌ای نباید بریده شود ─────
+   🔴 ریشه: خودِ <td> هم .pzh-car-acts بود و قاعدهٔ عمومی td
+   می‌گفت overflow:hidden. وقتی ردیف چهار دکمه داشت
+   (مدارک · ویرایش · فشرده · حذف) دکمهٔ آخر زیر لبهٔ جدول
+   می‌رفت و فقط یک نوار قرمز از آن دیده می‌شد. */
+/* 🔴 نسخه ۳.۷۴.۰ — اصلاح «خط ردیف بالا و پایین می‌شود»
+ *
+ * متن کارفرما: «وقتی خط‌چین هست همش یک‌دسته، ولی وقتی گزینه‌ها
+ * می‌آید بالا پایین می‌شود».
+ *
+ * ریشه (اشتباه من در ۳.۷۲.۰ و قبل‌تر): روی خودِ <td> نوشته بودم
+ * display:flex. خانه‌ای که flex می‌شود، دیگر «خانهٔ جدول» نیست؛
+ * پس با بقیهٔ خانه‌های همان ردیف هم‌قد نمی‌شود و خط پایینش چند
+ * پیکسل بالاتر می‌افتد. در ردیف‌هایی که فقط «—» دارند این اتفاق
+ * نمی‌افتاد، برای همین بعضی خط‌ها مرتب بودند و بعضی نه.
+ *
+ * ✅ راه درست: خانه، خانهٔ جدول بماند؛ چیدمان دکمه‌ها با
+ * inline-flex روی خودِ دکمه‌ها انجام شود.
+ */
+/* 🔴 ۳.۷۴.۰ — نکتهٔ حیاتی: این جدول table-layout:fixed است، یعنی پهنای
+   ستون‌ها از **ردیف سر جدول** خوانده می‌شود، نه از خانه‌های بدنه.
+   تا وقتی فقط روی <td> پهنا می‌دادم، روی گوشی ستون کارها ۲۰۲px
+   می‌شد و دکمهٔ «حذف» بیرون می‌ماند. پهنا باید روی <th> هم باشد. */
+.pzh-car-table thead th:last-child{ width:252px }
+.pzh-car-table td.pzh-car-acts{
+  display:table-cell;                /* ← دوباره خانهٔ واقعی جدول */
+  vertical-align:middle;
+  overflow:visible;
+  white-space:nowrap;
+  text-align:start;
+  width:252px; min-width:252px;      /* جا برای هر چهار دکمه */
+  padding-inline:8px;
+  line-height:1;                     /* ارتفاع خانه از دکمه‌ها تأثیر نگیرد */
+}
+.pzh-car-acts > a.pz-hr-minibtn,
+.pzh-car-acts > form,
+.pzh-car-acts > .pz-hr-inline{
+  display:inline-flex; align-items:center; vertical-align:middle;
+  margin:0 0 0 5px;                  /* فاصلهٔ افقی به‌جای gap */
+}
+.pzh-car-acts > *:last-child{ margin-inline-start:0 }
+.pzh-car-acts .pz-hr-minibtn{
+  padding:4px 8px; font-size:10.8px; white-space:nowrap;
+  line-height:1.6;
+}
+/* ستون «چه مانده؟» اجازه دارد کوتاه شود تا کارها جا بگیرد */
+/* ۳.۷۴.۰ — ستون «چه مانده؟» یک‌خطی بماند تا همهٔ ردیف‌ها دقیقاً هم‌ارتفاع باشند
+   (قبلاً بعضی ردیف‌ها دو خطی می‌شدند و جدول پله‌پله دیده می‌شد).
+   متن کامل با نگه‌داشتن موس روی همان خانه دیده می‌شود (title). */
+.pzh-car-table td.pzh-miss{ max-width:270px }
+.pzh-car-table td.pzh-miss > span{
+  display:flex; align-items:center; gap:6px; min-width:0;
+  white-space:nowrap; overflow:hidden;
+}
+.pzh-car-table td.pzh-miss > span.pzh-miss-list{ display:flex }
+.pzh-car-table td.pzh-miss .pzh-miss-list b{ flex:0 0 auto }
+
+/* ───── ۲) سرستون فعال — گرادیان به‌جای مستطیل تخت ───── */
+.pzh-car-table thead th.pzh-th-sort{ padding:0; border-radius:0 }
+.pzh-th-sort a{
+  display:block; margin:5px 4px; padding:8px 14px;
+  /* ۳.۷۴.۰ — کارفرما: «این کادر مستطیل نباشه بهتره»
+     قرص کاملاً گرد، هم‌خانوادهٔ زبانه‌های بالای همین صفحه */
+  border-radius:999px; text-decoration:none; color:inherit;
+  white-space:nowrap; transition:background .2s, color .2s, box-shadow .2s;
+}
+/* 🎨 ۵.۵.۰ — خواستهٔ کارفرما: «دکمه‌ها گرادیان نداشته باشند و یک‌شکل باشند» */
+.pzh-th-sort a:hover{
+  background:color-mix(in srgb, var(--brand,#2e9f8b) 12%, transparent);
+  color:var(--brand,#2e9f8b);
+}
+/* 🔴 ۳.۷۶.۰ — کارفرما: «این کادر مستطیل کم‌رنگ رو کلا حذف کن».
+   اشتباه من: نوشته بودم background:transparent. ولی سرستون‌های
+   عادی پس‌زمینهٔ var(--bg) دارند؛ با transparent، پس‌زمینهٔ تیره‌ترِ
+   کارت از پشت سرستونِ فعال بیرون می‌زد و یک مستطیل تیره می‌ساخت.
+   حالا دقیقاً همان پس‌زمینهٔ بقیهٔ سرستون‌ها را دارد — فقط قرص سبز
+   دیده می‌شود، بدون هیچ کادر پشتش. */
+.pzh-th-sort.on{ background:var(--bg) }
+.pzh-th-sort.on a{
+  background:var(--brand,#2e9f8b);
+  color:#f2fffb; font-weight:700;
+  box-shadow:0 4px 14px color-mix(in srgb, var(--brand,#2e9f8b) 30%, transparent);
+}
+html[data-theme="dark"] .pzh-th-sort.on a{ color:#eafff9 }
+
+/* ───── ۳) نوار ابزار — همهٔ کادرها هم‌اندازه و مرتب ─────
+   قبلاً flex بود و هر کادر به‌اندازهٔ متن داخلش پهن می‌شد؛
+   با عوض شدن برچسب‌ها («نوع خودرو» کوتاه، «صعودی — …» بلند)
+   کل ردیف به‌هم می‌ریخت. حالا شبکهٔ مساوی است. */
+.pzh-sv-sort.pzh-car-find{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(185px, 1fr));
+  align-items:end; gap:10px 12px;
+}
+.pzh-sv-sort.pzh-car-find > label{ min-width:0 }
+.pzh-sv-sort.pzh-car-find > label select,
+.pzh-sv-sort.pzh-car-find > label input,
+.pzh-sv-sort.pzh-car-find .pzc-sel,
+.pzh-sv-sort.pzh-car-find .pzc-sel-btn{ width:100%; min-width:0 }
+.pzh-sv-sort.pzh-car-find .pzc-sel-btn > span{
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.pzh-sv-sort.pzh-car-find > .pz-hr-minibtn,
+.pzh-sv-sort.pzh-car-find > a.pz-hr-minibtn{ justify-content:center }
+
+/* نوار «فیلتر خودرو روشن است» */
+.pzh-car-carmsg{ display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.pzh-car-carmsg .pz-hr-minibtn{ padding:3px 10px; font-size:11.5px }
+
+/* ───── ۴) روی گوشی ───── */
+@media (max-width:820px){
+  .pzh-sv-sort.pzh-car-find{ grid-template-columns:1fr }
+  /* ۳.۷۴.۰ — پهنای ستون کارها روی گوشی هم حفظ می‌شود تا دکمه‌ها
+     نه بریده شوند و نه به خط بعد بیفتند (جدول افقی اسکرول دارد).
+     و چون روی گوشی دکمه‌ها برای لمس بلندترند (۴۲px)، ارتفاع همهٔ
+     ردیف‌ها با هم ۵۸px می‌شود تا جدول پله‌پله دیده نشود. */
+  .pzh-car-table td{ height:60px; padding-block:6px }
+  .pzh-car-acts .pz-hr-minibtn{ height:40px; min-height:40px; line-height:1; padding-block:0 }
+  .pzh-th-sort a{ padding:10px 8px; font-size:13px }
+}
+
+/* ۳.۷۴.۰ — ستون وضعیت: قرصِ وضعیت و درصد دقیقاً هم‌قد شوند
+   وگرنه ردیف‌های «در حال تکمیل» ۱ پیکسل بلندتر می‌شدند و جدول
+   نامرتب به نظر می‌رسید. */
+.pzh-car-table td .pz-hr-pill,
+.pzh-car-table td .pzh-pct{
+  display:inline-flex; align-items:center; vertical-align:middle;
+  height:26px; line-height:1;
+}
+.pzh-car-table td .pzh-pct{ height:26px; margin-inline-start:5px }
+/* ۳.۷۴.۰ — ستون وضعیت جا داشته باشد (وگرنه «۳۳٪» با … بریده می‌شود)
+   در جدولِ خودکار، min-width روی خانه تضمینی نیست؛ پس فاصلهٔ داخلی
+   کم می‌شود تا محتوا در همان پهنا جا شود. */
+.pzh-car-table td.pzh-st{ padding-inline:4px }
+.pzh-car-table td.pzh-st .pzh-pct{ margin-inline-start:3px }
+
+/* 📤 نسخه ۳.۷۸.۰ — بارگذاری مدرک به‌جای کارمند (کارتابل) */
+.pzh-doc-up{ display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;
+  margin:6px 2px 0; vertical-align:middle }
+.pzh-doc-up input[type="file"]{ position:absolute; width:1px; height:1px;
+  opacity:0; pointer-events:none }          /* ورودی خام پنهان، برچسب دکمه است */
+.pzh-up-pick{ cursor:pointer }
+.pzh-up-name{ font-size:11px; color:var(--muted,#7fa3b0); max-width:150px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; direction:ltr }
+.pzh-up-go{ border-color:rgba(46,159,139,.55); color:var(--brand,#2e9f8b) }
+/* 🔴 ۳.۷۸.۰ — بدون این خط، دکمهٔ «ارسال» همیشه دیده می‌شد:
+   قاعدهٔ display روی کلاس .pz-hr-minibtn بر ویژگی hidden مرورگر
+   غالب است. (در آزمون تصویری دیده شد.) */
+.pzh-doc-up [hidden]{ display:none !important }
+@media (max-width:820px){
+  .pzh-doc-up .pz-hr-minibtn.sm{ min-height:40px; padding-inline:14px }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   📋 جدول «همهٔ کارکنان» — نسخه ۳.۸۲.۰
+
+   چرا کلاس جدا؟ چون .pzh-car-table با table-layout:fixed
+   عرض هر ستون را با nth-child تعیین می‌کند و آن عددها برای
+   ۱۰ ستونِ فهرست خودرو نوشته شده‌اند. این جدول ۱۲ ستون دارد
+   و ترتیبش فرق می‌کند، پس عرض‌ها اینجا بازنویسی می‌شوند.
+
+   🔴 درس ۳۶ — گزینندهٔ `.pzh-car-table thead th:last-child`
+   (۰-۲-۲) از `.pzh-sl-table th:nth-child(12)` (۰-۲-۱) قوی‌تر بود
+   و ستون آخر را ۲۵۲ پیکسل نگه می‌داشت (در مرورگر واقعی دیده شد).
+   پس اینجا همه با thead/tbody نوشته شده‌اند تا وزن برابر شود و
+   چون بعد از آن قاعده می‌آیند، برنده‌اند.
+   (درس ۲۷: در table-layout:fixed پهنا از <th> خوانده می‌شود.)
+   ═══════════════════════════════════════════════════ */
+.pzh-sl-table{min-width:1395px}
+.pzh-sl-table thead th:nth-child(1), .pzh-sl-table tbody td:nth-child(1){width:44px}   /* #              */
+.pzh-sl-table thead th:nth-child(2), .pzh-sl-table tbody td:nth-child(2){width:145px}  /* نام            */
+.pzh-sl-table thead th:nth-child(3), .pzh-sl-table tbody td:nth-child(3){width:100px}  /* کد ملی         */
+.pzh-sl-table thead th:nth-child(4), .pzh-sl-table tbody td:nth-child(4){width:105px}  /* واحد           */
+.pzh-sl-table thead th:nth-child(5), .pzh-sl-table tbody td:nth-child(5){width:135px}  /* پست سازمانی    */
+.pzh-sl-table thead th:nth-child(6), .pzh-sl-table tbody td:nth-child(6){width:125px}  /* سرپرست         */
+.pzh-sl-table thead th:nth-child(7), .pzh-sl-table tbody td:nth-child(7){width:95px}  /* خودارزیابی     */
+.pzh-sl-table thead th:nth-child(8), .pzh-sl-table tbody td:nth-child(8){width:110px}  /* ارزیابی سرپرست */
+.pzh-sl-table thead th:nth-child(9), .pzh-sl-table tbody td:nth-child(9){width:75px}   /* نمره           */
+.pzh-sl-table thead th:nth-child(10),.pzh-sl-table tbody td:nth-child(10){width:135px} /* وضعیت          */
+.pzh-sl-table thead th:nth-child(11),.pzh-sl-table tbody td:nth-child(11){width:90px}  /* آخرین تغییر    */
+.pzh-sl-table thead th:nth-child(12),.pzh-sl-table tbody td:nth-child(12){width:235px} /* کارها — ۳.۹۴.۰ */
+.pzh-car-table.pzh-sl-table thead th:last-child{width:235px}
+
+/* دو خطی‌ها (نمره + سطح · وضعیت + چه مانده) نباید بریده شوند */
+.pzh-sl-table tbody td{height:auto;min-height:48px;padding-top:7px;padding-bottom:7px;
+  line-height:1.75}
+.pzh-sl-table tbody td b{display:inline}
+.pzh-sl-table .pz-hr-badge{font-size:11px;padding:3px 9px;display:inline-block}
+.pzh-sl-table .pz-hr-srole{opacity:.7;margin-inline-start:3px}
+.pzh-sl-table .pz-hr-minibtn.sm{padding:4px 10px;font-size:11px}
+
+/* 🐛 نسخه ۳.۸۲.۱ — «هر خانه باید کادر داشته باشد»
+   کارفرما: «بعضی‌ها کادر ندارد، اگر دقت کنی نیست».
+   «نداده» کادر داشت ولی «ندارد» متن ساده بود، پس ردیف‌ها ناهماهنگ
+   دیده می‌شدند. حالا «ندارد» هم همان کادر را دارد؛ برای اینکه با
+   «نداده» اشتباه نشود، قاب آن **خط‌چین** است (نه بی‌قاب). */
+.pz-hr-badge.na{ border-style:dashed; font-weight:600; opacity:.9 }
+
+/* ═══════════════════════════════════════════════════
+ *  👁 نسخه ۳.۹۰.۰ — مشاهدهٔ کامل کارنامه (/hr/?result=…)
+ *
+ *  خواستهٔ کارفرما: «خانم ابروتن و آقای یزدی بتونن ببینن
+ *  همش رو … چی نوشته، چی زده»
+ * ═══════════════════════════════════════════════════ */
+
+.pz-hr-crumb{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;
+  padding:8px 15px;border:1px solid var(--line);border-radius:12px;
+  font-size:13px;text-decoration:none;color:var(--ink)}
+.pz-hr-crumb:hover{border-color:var(--brand);color:var(--brand)}
+
+.pz-hr-rv-head{display:flex;align-items:flex-start;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.pz-hr-rv-head h2{margin:0 0 4px}
+.pz-hr-rv-nid{font-family:Consolas,monospace;font-size:13px;color:var(--muted);
+  border:1px dashed var(--line);border-radius:9px;padding:4px 11px}
+
+.pz-hr-rv-empty{padding:26px;text-align:center;color:var(--muted);font-size:14px;
+  border:1px dashed var(--line);border-radius:14px}
+
+/* کارت‌های خلاصه */
+.pz-hr-rv-cards{display:grid;gap:12px;margin:6px 0 22px;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.pz-hr-rv-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  background:color-mix(in srgb,var(--brand) 5%,transparent)}
+.pz-hr-rv-card b{display:block;font-size:14.5px}
+.pz-hr-rv-card small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.pz-hr-rv-pc{font-size:27px;font-weight:800;color:var(--brand);margin:8px 0 4px;
+  line-height:1.1}
+.pz-hr-rv-meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.pz-hr-rv-when{margin-top:7px;font-size:11.5px;color:var(--muted)}
+
+.pz-hr-rv-st{display:inline-block;padding:2px 11px;border-radius:999px;
+  font-size:11.5px;font-weight:700;border:1px solid currentColor}
+.pz-hr-rv-st.draft{color:#c98a1f;background:color-mix(in srgb,#c98a1f 12%,transparent)}
+.pz-hr-rv-st.sub{color:#2f80c9;background:color-mix(in srgb,#2f80c9 12%,transparent)}
+.pz-hr-rv-st.appr{color:#16ad76;background:color-mix(in srgb,#16ad76 12%,transparent)}
+.pz-hr-rv-st.ret{color:#e0564f;background:color-mix(in srgb,#e0564f 12%,transparent)}
+.pz-hr-rv-gr{font-size:12px;color:var(--muted)}
+
+/* جدول شاخص‌به‌شاخص */
+.pz-hr-rv-h{font-size:16px;margin:26px 0 10px}
+.pz-hr-rv-tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.pz-hr-rv-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+.pz-hr-rv-table th,.pz-hr-rv-table td{padding:10px 13px;text-align:right;
+  border-bottom:1px solid var(--line)}
+.pz-hr-rv-table thead th{background:color-mix(in srgb,var(--brand) 9%,transparent);
+  font-size:12.5px;white-space:nowrap}
+.pz-hr-rv-table tbody tr:last-child td{border-bottom:0}
+.pz-hr-rv-grp td{background:color-mix(in srgb,var(--ink) 5%,transparent);
+  font-weight:700;font-size:12.5px;color:var(--muted)}
+.pz-hr-rv-t{max-width:330px}
+.pz-hr-rv-stars{white-space:nowrap;letter-spacing:1px}
+.pz-hr-rv-stars i{font-style:normal;color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.pz-hr-rv-stars i.on{color:#f0a63a}
+.pz-hr-rv-d .same{color:var(--muted)}
+.pz-hr-rv-d .up{color:#e0564f;font-weight:700}
+.pz-hr-rv-d .down{color:#16ad76;font-weight:700}
+
+/* متن‌های نوشته‌شده */
+.pz-hr-rv-notes{border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  margin-bottom:12px}
+.pz-hr-rv-nh{display:flex;align-items:center;gap:10px;margin-bottom:10px;
+  padding-bottom:9px;border-bottom:1px solid var(--line)}
+.pz-hr-rv-note{margin:11px 0}
+.pz-hr-rv-note span{display:flex;align-items:center;gap:6px;font-size:12.5px;
+  color:var(--muted);margin-bottom:4px}
+.pz-hr-rv-note p{margin:0;font-size:14px;line-height:2.1;white-space:pre-wrap}
+.pz-hr-rv-note.empty{color:var(--muted);font-size:13px}
+
+/* 🔴 ۳.۹۰.۰ — شاخص بی‌نمره بعد از خطا */
+.pz-hr-kpi-miss{outline:2px solid #e0564f;outline-offset:2px;border-radius:12px;
+  background:color-mix(in srgb,#e0564f 7%,transparent)}
+textarea.pz-hr-miss{border-color:#e0564f!important;
+  background:color-mix(in srgb,#e0564f 6%,transparent)}
+
+/* دکمهٔ مشاهده در کارتابل */
+.pz-hr-go.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.pz-hr-go.ghost:hover{border-color:var(--brand);color:var(--brand)}
+.pz-hr-sl-acts{white-space:nowrap}
+.pz-hr-sl-acts .pz-hr-minibtn+.pz-hr-minibtn{margin-right:5px}
+.pz-hr-rv-sub{font-size:14px;margin:18px 0 8px;color:var(--muted)}
+
+/* 👁 ۳.۹۱.۰ — سربرگ کارت «نتیجهٔ من» با دکمهٔ مشاهدهٔ جزئیات */
+.pz-hr-res-head{display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.pz-hr-res-head h2{margin:0}
+
+/* ═══ 🔄 نسخه ۳.۹۲.۰ — کارت هر نفر در زبانهٔ «تحلیل» ═══ */
+.pz-dash-pcards{display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.pz-dash-pcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:var(--surface)}
+.pz-dash-pc-head{display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:12px 15px;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--brand) 6%,transparent)}
+.pz-dash-pc-who b{display:block;font-size:14.5px}
+.pz-dash-pc-who small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.pz-dash-pc-act{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.pz-dash-pc-pct{font-weight:800;color:var(--brand);font-size:15px}
+.pz-dash-pc-body{padding:6px 15px 13px}
+.pz-dash-pc-item{margin-top:11px;border-right:3px solid var(--c);padding-right:11px}
+.pz-dash-pc-item span{display:flex;align-items:center;gap:5px;font-size:11.5px;
+  color:var(--c);font-weight:700;margin-bottom:3px}
+.pz-dash-pc-item p{margin:0;font-size:13px;line-height:2;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* 🗑 دکمهٔ حذف ارزیابی */
+.pz-hr-rv-del{margin-top:10px}
+.pz-hr-minibtn.danger{border-color:rgba(224,86,79,.62);color:#e0564f;background:linear-gradient(135deg,rgba(224,86,79,.28),rgba(224,86,79,.14))}
+.pz-hr-minibtn.danger:hover{background:rgba(224,86,79,.36);border-color:#e0564f}
+
+/* ═══ 🎓 ۳.۹۳.۰ — کارت تصمیم: فقط عدد + دکمهٔ جزئیات ═══ */
+.pz-dash-dfoot{display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.pz-dash-dsum{font-size:13px;color:var(--muted)}
+.pz-dash-decbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pz-dash-decbar .pz-hr-minibtn.on{border-color:var(--brand);color:var(--brand);
+  background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.pz-dash-decbar .pz-hr-minibtn b{font-weight:800;margin-right:3px}
+
+/* ═══ 🐛 ۳.۹۴.۰ — ستون «کارها» دکمه‌ها را می‌برید ═══
+   گزارش کارفرما: «دکمه حذف هنوز اضافه نشده، من نمیبینم».
+   🔴 ریشه: ستون ۱۲ عرض ۷۰ پیکسل داشت و .pzh-car-table td هم
+   overflow:hidden + text-overflow:ellipsis دارد، پس دکمه‌های تازه
+   بیرون کادر می‌افتادند و فقط «…» دیده می‌شد.
+   درمان: عرض همان قاعدهٔ اصلی بالا به ۲۳۵ رسید (قاعدهٔ تازه اضافه
+   نشد تا شمارش ۱۲ ستون به‌هم نخورد) + بریدگی همین خانه خاموش شد. */
+.pzh-sl-table tbody td.pz-hr-sl-acts{white-space:normal;overflow:visible;
+  text-overflow:clip;line-height:2.2}
+.pz-hr-sl-acts .pz-hr-minibtn{margin:2px 0 2px 4px}
+.pz-hr-sl-acts form{display:inline-block}
+
+/* ═══════════════════════════════════════════════════
+   📜 نوار فیلتر و جستجوی «گزارش فعالیت خودرو» — ۳.۹۸.۰
+
+   خواستهٔ کارفرما: «این کادراش هم درست کن همش هم اندازه باشه»
+
+   🐛 چه بود؟ قاعدهٔ .pzh-car-find یک grid با
+   repeat(auto-fit, minmax(185px,1fr)) است. آن فرم پنج کشویی
+   دارد پس خوب پر می‌شود؛ ولی فرم گزارش فعالیت فقط دو عضو دارد
+   (کادر جستجو و دکمه) و هر کدام نصف عرض صفحه کش می‌آمدند.
+   اینجا همان فرم به flex با عرض ثابت برمی‌گردد.
+   ═══════════════════════════════════════════════════ */
+.pzh-log-tabs .pzh-car-tab{min-width:120px;text-align:center}
+
+.pzh-sv-sort.pzh-car-find.pzh-log-find{
+  display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px}
+.pzh-log-find > label{flex:0 0 200px;min-width:0}
+.pzh-log-find .pzh-sv-search input{width:100%;min-width:0}
+.pzh-log-find > .pz-hr-minibtn,
+.pzh-log-find > a.pz-hr-minibtn{flex:0 0 200px;justify-content:center}
+
+@media (max-width:640px){
+  .pzh-log-tabs .pzh-car-tab{flex:1 1 44%}
+  .pzh-log-find > label,
+  .pzh-log-find > .pz-hr-minibtn,
+  .pzh-log-find > a.pz-hr-minibtn{flex:1 1 100%}
+}
+
+/* 🏨 ۴.۰.۰ — کارت «نظرسنجی اماکن» در کارتابل (هم‌شکل کارت خودرو) */
+.pz-hr-repbanner.fac .ic{ background:rgba(120,110,220,.14); color:#9b92f0 }
+
+/* 🛡️ همایش بیمه — همان کارت و کلاس‌های گزارش نظرسنجی اماکن/المپیاد */
+.pz-hr-repbanner.insconf .ic{background:rgba(55,151,136,.14);color:#45c7ae}
+.pzi-hr-report .pzh-sv-q{margin:12px 0}
+.pzi-hr-report .pzi-hr-open-counts{margin-top:18px}
+.pzi-hr-report .pzi-hr-open-counts .pz-hr-sub{margin-bottom:0}
+.pzi-hr-report .pzh-sv-tbl td{overflow-wrap:anywhere}
+.pzi-insconf-actions{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.pzi-insconf-actions form{display:inline-flex;align-items:center;margin:0}
+.pzh-sv-tbl .pz-hr-minibtn.sm:not(.danger){
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+  height:28px;min-width:62px;padding:0 13px;font-size:12px;border-radius:9px;vertical-align:middle;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--brand,#2e9f8b) 14%,var(--surface)),color-mix(in srgb,var(--brand,#2e9f8b) 5%,var(--surface)));
+  border:1px solid color-mix(in srgb,var(--brand,#2e9f8b) 42%,transparent);color:var(--brand,#2e9f8b)
+}
+.pzh-sv-tbl .pz-hr-minibtn.sm:not(.danger):hover{background:color-mix(in srgb,var(--brand,#2e9f8b) 22%,var(--surface));border-color:var(--brand,#2e9f8b)}
+.pzh-sv-tbl .pz-hr-minibtn.sm.danger{height:28px;min-width:62px;padding:0 13px;font-size:12px;border-radius:9px;vertical-align:middle;background:linear-gradient(135deg,rgba(224,86,79,.28),rgba(224,86,79,.14));border-color:rgba(224,86,79,.62);color:#d9534f}
+.pzh-sv-tbl .pz-hr-minibtn.sm.danger:hover{background:rgba(224,86,79,.36);border-color:#d9534f}
+/* Grid واضح در جزئیات پاسخ بیمه؛ خطوط پایدار حتی اگر استایل جدول‌های عمومی بازنویسی شود. */
+.pzi-hr-report .pzh-sv-tbl.inner > table th,
+.pzi-hr-report .pzh-sv-tbl.inner > table td{
+  border:1px solid color-mix(in srgb,var(--line) 65%,var(--ink) 35%) !important;
+}
+
+/* ستاره‌های خلاصه در جدول نظرسنجی اماکن
+   🐛 ۴.۱.۰ — اسم اولیه .pzh-st بود که از قبل مال ستون «وضعیت» جدول
+   خودرو است؛ آزمون چیدمان (test-v3740) همان لحظه گرفتش. */
+.pzh-facst{ display:inline-flex; align-items:center; gap:2px; font-size:13px; white-space:nowrap }
+.pzh-facst b{ margin-inline-start:5px; font-weight:700 }
+
+
+/* ═══════════════════════════════════════════════════
+   🏨 جدول‌های «نظرسنجی اماکن» — نسخه ۴.۴.۰
+
+   🐛 گزارش کارفرما: «دکمه‌های روی جدول باز هم پس‌زمینهٔ یک
+   کادر مستطیل کم‌رنگ دارند».
+   ریشه: در جدول خودرو هر ستون عرض ثابت دارد، پس قرصِ سرستون
+   کوچک می‌ماند؛ در این جدول ستون‌ها پهن‌اند و همان قرص به اندازهٔ
+   کل خانه کش می‌آمد و شبیه مستطیل می‌شد.
+   درمان: قرص فقط به‌اندازهٔ متنِ خودش.
+   ═══════════════════════════════════════════════════ */
+.pzh-fac-tbl thead th.pzh-th-sort{ text-align:right }
+.pzh-fac-tbl .pzh-th-sort a{
+  display:inline-block; width:auto; margin:5px 2px; padding:7px 12px;
+}
+.pzh-fac-tbl .pzh-th-sort.on a{ box-shadow:none }
+
+/* ═══════════════════════════════════════════════════
+   🩺 وضعیت سامانه — نسخه ۴.۵.۰
+   کارت کارتابل + صفحهٔ /hr/?view=status
+   (کلاس‌ها با pzhh- شروع می‌شوند — درس ۱۰۰: قبلش grep شد)
+   ═══════════════════════════════════════════════════ */
+
+.pz-hr-repbanner.health .ic{ background:rgba(46,158,91,.14) }
+.pz-hr-repbanner.health .ic .pz-ico{ color:#2e9e5b }
+html[data-theme="dark"] .pz-hr-repbanner.health .ic .pz-ico{ color:#5ec98b }
+
+.pzhh-top{display:flex;align-items:center;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.pzhh-badge{flex:0 0 auto;border-radius:20px;padding:5px 16px;font-size:13px;
+  font-weight:700;color:#fff;background:var(--c,#8a98a8)}
+
+.pzhh-grid{display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
+.pzhh-item{display:flex;align-items:flex-start;gap:10px;
+  border:1px solid var(--line);border-radius:13px;padding:12px 14px;
+  border-inline-start:4px solid var(--c,#8a98a8);background:var(--surface)}
+.pzhh-dot{flex:0 0 auto;color:var(--c,#8a98a8);font-size:15px;line-height:1.9}
+.pzhh-tx{min-width:0}
+.pzhh-tx b{display:block;font-size:13.5px;font-weight:700;line-height:1.9}
+.pzhh-tx em{display:block;font-style:normal;font-size:12.5px;
+  color:var(--muted);line-height:1.8;word-break:break-word}
+
+.pzhh-h3{font-size:15px;margin:26px 0 10px}
+
+.pzhh-counts{display:grid;gap:10px;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.pzhh-cnt{border:1px solid var(--line);border-radius:13px;padding:12px;
+  text-align:center;background:var(--surface)}
+.pzhh-cnt b{display:block;font-size:20px;font-weight:800;line-height:1.7;
+  color:var(--brand)}
+.pzhh-cnt em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+
+.pzhh-url{width:100%;direction:ltr;text-align:left;font-family:monospace;
+  font-size:12.5px;border:1px solid var(--line);border-radius:11px;
+  padding:11px 13px;background:color-mix(in srgb,var(--brand) 6%,var(--surface));
+  color:var(--ink);cursor:text}
+.pzhh-warn{font-size:12px;margin-top:8px}
+.pzhh-btns{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.pzhh-kw{display:inline-block;direction:ltr;font-family:monospace;font-size:14px;
+  font-weight:700;letter-spacing:.5px;border:1px dashed var(--brand);
+  border-radius:10px;padding:8px 16px;margin-top:4px;
+  background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--brand)}
+
+/* ═══════════════════════════════════════════════════
+   🧰 سامانه خدمات کارکنان در کارتابل — نسخه ۵.۶.۰
+   ═══════════════════════════════════════════════════ */
+
+.pz-hr-repbanner.svc .ic{ background:color-mix(in srgb,#7a5cd6 16%,transparent) }
+.pz-hr-repbanner.svc .ic .pz-ico{ color:#7a5cd6 }
+html[data-theme="dark"] .pz-hr-repbanner.svc .ic .pz-ico{ color:#a996f0 }
+
+.pzh-svc-grid{display:grid;gap:13px;margin-top:16px;
+  grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
+.pzh-svc-item{display:flex;flex-direction:column;gap:5px;text-decoration:none;
+  border:1px solid var(--line);border-radius:15px;padding:17px 19px;
+  background:var(--surface);color:var(--ink);transition:border-color .2s,transform .2s}
+.pzh-svc-item:hover{border-color:var(--brand);transform:translateY(-2px)}
+.pzh-svc-item .ic{line-height:0;margin-bottom:4px}
+.pzh-svc-item .ic .pz-ico{color:var(--brand);stroke-width:1.7}
+.pzh-svc-item b{font-size:14.5px;font-weight:700}
+.pzh-svc-item em{font-style:normal;font-size:12.5px;color:var(--muted);line-height:1.8}
+.pzh-svc-item.main{border-color:color-mix(in srgb,var(--brand) 45%,transparent);
+  background:color-mix(in srgb,var(--brand) 6%,var(--surface))}
+
+.pzh-svc-add{border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+  margin:14px 0;background:color-mix(in srgb,var(--brand) 4%,var(--surface))}
+.pzh-svc-addgrid{display:grid;gap:11px;margin-bottom:12px;
+  grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.pzh-svc-addgrid label{display:flex;flex-direction:column;gap:5px;
+  font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+.pzh-svc-addgrid label > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pzh-svc-addgrid input{width:100%;height:36px;border-radius:9px;
+  border:1px solid var(--line);padding:0 11px;background:var(--bg);color:var(--ink)}
+.pzh-svc-addgrid input:focus{outline:none;border-color:var(--brand);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+
+/* ═══════════════════════════════════════════════════
+   🐛 ۵.۸.۰ — دو ایراد چیدمان که کارفرما دید
+   ═══════════════════════════════════════════════════ */
+
+/* ۱) ستون‌های لاتین (کد ملی · موبایل) با dir=ltr چپ‌چین می‌شدند و
+      زیر سرستونِ خودشان دیده نمی‌شدند. حالا عدد درست می‌ماند ولی
+      سلول راست‌چین است — دقیقاً زیر عنوانش. */
+.pzh-car-table td[dir="ltr"],
+.pzh-car-tbl   td[dir="ltr"],
+.pzh-fac-tbl   td[dir="ltr"]{ text-align:right }
+
+/* ۲) دکمه‌های «جزئیات» و «حذف» یک‌شکل و هم‌اندازه
+      (قبلاً یکی داخل فرم بود و قد و حاشیه‌اش فرق داشت) */
+.pzh-car-table .pz-hr-minibtn.sm,
+.pzh-car-tbl   .pz-hr-minibtn.sm{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:28px; min-width:62px; padding:0 13px; font-size:12px;
+  border-radius:9px; vertical-align:middle;
+  background:linear-gradient(135deg,
+    color-mix(in srgb,var(--brand,#2e9f8b) 14%,var(--surface)),
+    color-mix(in srgb,var(--brand,#2e9f8b) 5%,var(--surface)));
+  border:1px solid color-mix(in srgb,var(--brand,#2e9f8b) 42%,transparent);
+  color:var(--brand,#2e9f8b)}
+.pzh-car-table .pz-hr-minibtn.sm:hover,
+.pzh-car-tbl   .pz-hr-minibtn.sm:hover{
+  background:color-mix(in srgb,var(--brand,#2e9f8b) 22%,var(--surface));
+  border-color:var(--brand,#2e9f8b)}
+.pzh-car-table .pz-hr-minibtn.sm.danger,
+.pzh-car-tbl   .pz-hr-minibtn.sm.danger{
+  background:linear-gradient(135deg,rgba(224,86,79,.28),rgba(224,86,79,.14));
+  border-color:rgba(224,86,79,.62); color:#d9534f}
+.pzh-car-table .pz-hr-minibtn.sm.danger:hover,
+.pzh-car-tbl   .pz-hr-minibtn.sm.danger:hover{
+  background:rgba(224,86,79,.36); border-color:#d9534f}
+.pzh-car-table .pz-hr-inline,
+.pzh-car-tbl   .pz-hr-inline{ display:inline-flex; margin:0; vertical-align:middle }
+.pzh-car-acts{ white-space:nowrap }
+.pzh-car-acts > *{ margin-inline-start:4px }
+
+/* 🔑 ۵.۸.۰ — کلیدهای روشن/خاموش دسترسی هر کارت در فهرست کارکنان */
+.pzh-svc-chk{ text-align:center }
+.pzh-svc-chk.ok{  background:color-mix(in srgb,#2e9e5b 16%,transparent); transition:background .4s }
+.pzh-svc-chk.bad{ background:color-mix(in srgb,#d93025 16%,transparent); transition:background .4s }
+.pzh-sw{ display:inline-flex; align-items:center; cursor:pointer }
+.pzh-sw input{ position:absolute; opacity:0; width:1px; height:1px }
+.pzh-sw i{ width:38px; height:21px; border-radius:999px; background:var(--line);
+  position:relative; transition:background .2s }
+.pzh-sw i::after{ content:''; position:absolute; inset-inline-start:3px; top:3px;
+  width:15px; height:15px; border-radius:50%; background:var(--surface);
+  transition:inset-inline-start .2s, background .2s; box-shadow:0 1px 3px rgba(0,0,0,.3) }
+.pzh-sw input:checked + i{ background:var(--brand,#2e9f8b) }
+.pzh-sw input:checked + i::after{ inset-inline-start:20px; background:#fff }
+.pzh-sw input:focus-visible + i{ outline:2px solid var(--brand); outline-offset:2px }
+.pzh-sw input:disabled + i{ opacity:.5 }
+
+/* جدول فهرست کارکنان کمی جمع‌وجورتر */
+.pzh-fac-tbl th, .pzh-fac-tbl td{ padding:9px 8px; font-size:12.5px }
+.pzh-fac-tbl td b{ font-weight:700 }
+
+/* 👥 ۵.۸.۰ — رنگ کارت «مدیریت کارکنان مجاز» */
+.pz-hr-repbanner.people .ic{ background:color-mix(in srgb,#c9873f 16%,transparent) }
+.pz-hr-repbanner.people .ic .pz-ico{ color:#c9873f }
+html[data-theme="dark"] .pz-hr-repbanner.people .ic .pz-ico{ color:#e8ab6a }
+
+/* ═══════════════════════════════════════════════════
+   📏 ۵.۹.۰ — عرض ستون‌های جدول «نظرسنجی اماکن»
+   ───────────────────────────────────────────────────
+   کارفرما: «جدول اینو مثل بقیه درست کن خیلی بده اینجوری».
+   ریشه (اندازه‌گیری‌شده در مرورگر): این جدول کلاس .pzh-car-table
+   داشت و عرض‌های nth-child جدول خودرو روی آن می‌افتاد؛ نتیجه:
+     میانگین ۲۱۳px (خالی) · ورود ۷۹px (تاریخ بریده: 1405/06/…)
+     خروج ۱۱۹px · شب ۶۸px · کارها ۱۹۲px
+   حالا هر ستون عرض خودش را دارد؛ ورود و خروج هم‌اندازه.
+   🔴 درس ۳۶ — چون .pzh-car-table thead th:last-child{width:252px}
+      هم هست، گزینندهٔ ما یک کلاس بیشتر دارد تا برنده شود.
+   ═══════════════════════════════════════════════════ */
+.pzh-car-table.pzh-fac-list th:nth-child(1),.pzh-car-table.pzh-fac-list td:nth-child(1){width:44px}   /* #        */
+.pzh-car-table.pzh-fac-list th:nth-child(2),.pzh-car-table.pzh-fac-list td:nth-child(2){width:150px}  /* نام      */
+.pzh-car-table.pzh-fac-list th:nth-child(3),.pzh-car-table.pzh-fac-list td:nth-child(3){width:108px}  /* کد ملی   */
+.pzh-car-table.pzh-fac-list th:nth-child(4),.pzh-car-table.pzh-fac-list td:nth-child(4){width:130px}  /* محل خدمت */
+.pzh-car-table.pzh-fac-list th:nth-child(5),.pzh-car-table.pzh-fac-list td:nth-child(5){width:110px}  /* استان    */
+.pzh-car-table.pzh-fac-list th:nth-child(6),.pzh-car-table.pzh-fac-list td:nth-child(6){width:210px}  /* اقامتگاه */
+.pzh-car-table.pzh-fac-list th:nth-child(7),.pzh-car-table.pzh-fac-list td:nth-child(7){width:100px}  /* ورود     */
+.pzh-car-table.pzh-fac-list th:nth-child(8),.pzh-car-table.pzh-fac-list td:nth-child(8){width:100px}  /* خروج     */
+.pzh-car-table.pzh-fac-list th:nth-child(9),.pzh-car-table.pzh-fac-list td:nth-child(9){width:58px}   /* شب       */
+.pzh-car-table.pzh-fac-list th:nth-child(10),.pzh-car-table.pzh-fac-list td:nth-child(10){width:135px}/* میانگین  */
+.pzh-car-table.pzh-fac-list thead th:nth-child(11),
+.pzh-car-table.pzh-fac-list td:nth-child(11){width:150px}                                             /* کارها    */
+.pzh-car-table.pzh-fac-list{min-width:1240px}
+
+/* فهرست اماکن (۶ ستون) — همان‌جا همین ایراد را داشت */
+.pzh-car-table.pzh-fac-places th:nth-child(1),.pzh-car-table.pzh-fac-places td:nth-child(1){width:44px}
+.pzh-car-table.pzh-fac-places th:nth-child(2),.pzh-car-table.pzh-fac-places td:nth-child(2){width:340px}
+.pzh-car-table.pzh-fac-places th:nth-child(3),.pzh-car-table.pzh-fac-places td:nth-child(3){width:150px}
+.pzh-car-table.pzh-fac-places th:nth-child(4),.pzh-car-table.pzh-fac-places td:nth-child(4){width:130px}
+.pzh-car-table.pzh-fac-places th:nth-child(5),.pzh-car-table.pzh-fac-places td:nth-child(5){width:170px}
+.pzh-car-table.pzh-fac-places thead th:nth-child(6),
+.pzh-car-table.pzh-fac-places td:nth-child(6){width:150px}
+.pzh-car-table.pzh-fac-places{min-width:900px}
+
+/* ═══════════════════════════════════════════════════
+   📏 ۶.۰.۰ — دستگیرهٔ تغییر عرض ستون‌ها
+   کارفرما: «قابلیت کوچیک و بزرگ کردن هر ستون برای تمام لیست‌ها».
+   دستگیره باریک است و فقط وقتی ماوس روی سرستون می‌آید دیده می‌شود.
+   ═══════════════════════════════════════════════════ */
+.pz-rsz-th{ position:relative }
+.pz-rsz-h{
+  position:absolute; inset-block:0; inset-inline-end:-3px; width:9px;
+  cursor:col-resize; z-index:3; touch-action:none;
+  background:transparent; transition:background .15s }
+.pz-rsz-h::after{
+  content:''; position:absolute; inset-block:6px; inset-inline-end:3px; width:2px;
+  border-radius:2px; background:transparent; transition:background .15s }
+.pz-rsz thead tr:hover .pz-rsz-h::after{
+  background:color-mix(in srgb,var(--brand,#2e9f8b) 45%,transparent) }
+.pz-rsz-h:hover::after{ background:var(--brand,#2e9f8b) }
+.pz-rsz thead th:last-child .pz-rsz-h{ inset-inline-end:0 }
+body.pz-rsz-busy{ cursor:col-resize; user-select:none }
+body.pz-rsz-busy .pz-rsz-h::after{ background:var(--brand,#2e9f8b) }
+@media (max-width:782px){ .pz-rsz-h{ display:none } }   /* روی موبایل لازم نیست */
+
+/* ═══════════════════════════════════════════════════
+   📐 ۶.۱.۰ — جدول «مدیریت کارکنان مجاز» دقیقاً مثل جدول خودرو
+   کارفرما: «چرا ستون‌های مدیریت کارکنان رو درست انجام نمیدی؟
+             بیا مثل خودرو ستون‌ها و ردیف‌ها رو سطربندی کن، چرا
+             الان خط‌ها مشخص نیست؟»
+   ریشه: این جدول کلاس .pzh-car-tbl داشت که هیچ خط و سطربندی‌ای
+   نداشت (فقط چند قاعدهٔ دکمه). حالا .pzh-car-table می‌گیرد
+   (خط زیر هر ردیف · سرستون رنگی · ارتفاع یکسان) و عرض ستون‌هایش
+   را از همین‌جا می‌گیرد.
+   ستون‌ها: # · کد ملی · نام · موبایل · کد پرسنلی · محل خدمت ·
+            استان · [هر کارت] · وضعیت · کارها
+   ═══════════════════════════════════════════════════ */
+.pzh-car-table.pzh-svc-tbl{min-width:1380px}
+.pzh-car-table.pzh-svc-tbl th:nth-child(1),.pzh-car-table.pzh-svc-tbl td:nth-child(1){width:46px}
+.pzh-car-table.pzh-svc-tbl th:nth-child(2),.pzh-car-table.pzh-svc-tbl td:nth-child(2){width:110px}
+.pzh-car-table.pzh-svc-tbl th:nth-child(3),.pzh-car-table.pzh-svc-tbl td:nth-child(3){width:185px}
+.pzh-car-table.pzh-svc-tbl th:nth-child(4),.pzh-car-table.pzh-svc-tbl td:nth-child(4){width:115px}
+.pzh-car-table.pzh-svc-tbl th:nth-child(5),.pzh-car-table.pzh-svc-tbl td:nth-child(5){width:95px}
+.pzh-car-table.pzh-svc-tbl th:nth-child(6),.pzh-car-table.pzh-svc-tbl td:nth-child(6){width:135px}
+.pzh-car-table.pzh-svc-tbl th:nth-child(7),.pzh-car-table.pzh-svc-tbl td:nth-child(7){width:135px}
+.pzh-car-table.pzh-svc-tbl th:nth-child(8),.pzh-car-table.pzh-svc-tbl td:nth-child(8){width:100px}
+.pzh-car-table.pzh-svc-tbl th:nth-child(9),.pzh-car-table.pzh-svc-tbl td:nth-child(9){width:100px}
+.pzh-car-table.pzh-svc-tbl th:nth-child(10),.pzh-car-table.pzh-svc-tbl td:nth-child(10){width:110px}
+.pzh-car-table.pzh-svc-tbl th:nth-child(11),.pzh-car-table.pzh-svc-tbl td:nth-child(11){width:110px}
+.pzh-car-table.pzh-svc-tbl thead th:nth-child(12),
+.pzh-car-table.pzh-svc-tbl td:nth-child(12){width:95px}
+.pzh-car-table.pzh-svc-tbl thead th:nth-child(13),
+.pzh-car-table.pzh-svc-tbl td:nth-child(13),
+.pzh-car-table.pzh-svc-tbl thead th:last-child,
+.pzh-car-table.pzh-svc-tbl td:last-child{width:145px}
+/* سرستون‌های دو کلمه‌ای (نظرسنجی اماکن · خرید خودرو) دو خط شوند، نه بریده */
+.pzh-car-table.pzh-svc-tbl thead th{white-space:normal;line-height:1.6}
+
+/* سطل بازیافت کارکنان — ۷ ستون */
+.pzh-car-table.pzh-svc-trash{min-width:900px}
+.pzh-car-table.pzh-svc-trash th:nth-child(1),.pzh-car-table.pzh-svc-trash td:nth-child(1){width:46px}
+.pzh-car-table.pzh-svc-trash th:nth-child(2),.pzh-car-table.pzh-svc-trash td:nth-child(2){width:120px}
+.pzh-car-table.pzh-svc-trash th:nth-child(3),.pzh-car-table.pzh-svc-trash td:nth-child(3){width:200px}
+.pzh-car-table.pzh-svc-trash th:nth-child(4),.pzh-car-table.pzh-svc-trash td:nth-child(4){width:160px}
+.pzh-car-table.pzh-svc-trash th:nth-child(5),.pzh-car-table.pzh-svc-trash td:nth-child(5){width:150px}
+.pzh-car-table.pzh-svc-trash th:nth-child(6),.pzh-car-table.pzh-svc-trash td:nth-child(6){width:120px}
+.pzh-car-table.pzh-svc-trash thead th:nth-child(7),
+.pzh-car-table.pzh-svc-trash td:nth-child(7){width:120px}
+
+/* ردیف‌ها یک‌درمیان کم‌رنگ — خواندن فهرست بلند آسان‌تر (مثل خودرو) */
+.pzh-car-table tbody tr:nth-child(even){
+  background:color-mix(in srgb,var(--ink,#dbe7ea) 3%,transparent)}
+
+/* ♻️ ۶.۳.۰ — جدول سطل بازیافت ارزیابی‌ها (۱۰ ستون) */
+.pzh-car-table.pzh-evt-tbl{min-width:1120px}
+.pzh-car-table.pzh-evt-tbl th:nth-child(1),.pzh-car-table.pzh-evt-tbl td:nth-child(1){width:46px}
+.pzh-car-table.pzh-evt-tbl th:nth-child(2),.pzh-car-table.pzh-evt-tbl td:nth-child(2){width:170px}
+.pzh-car-table.pzh-evt-tbl th:nth-child(3),.pzh-car-table.pzh-evt-tbl td:nth-child(3){width:110px}
+.pzh-car-table.pzh-evt-tbl th:nth-child(4),.pzh-car-table.pzh-evt-tbl td:nth-child(4){width:160px}
+.pzh-car-table.pzh-evt-tbl th:nth-child(5),.pzh-car-table.pzh-evt-tbl td:nth-child(5){width:90px}
+.pzh-car-table.pzh-evt-tbl th:nth-child(6),.pzh-car-table.pzh-evt-tbl td:nth-child(6){width:72px}
+.pzh-car-table.pzh-evt-tbl th:nth-child(7),.pzh-car-table.pzh-evt-tbl td:nth-child(7){width:150px}
+.pzh-car-table.pzh-evt-tbl th:nth-child(8),.pzh-car-table.pzh-evt-tbl td:nth-child(8){width:150px}
+.pzh-car-table.pzh-evt-tbl th:nth-child(9),.pzh-car-table.pzh-evt-tbl td:nth-child(9){width:92px}
+.pzh-car-table.pzh-evt-tbl thead th:nth-child(10),
+.pzh-car-table.pzh-evt-tbl td:nth-child(10){width:120px}
+
+/* ═══════════════════════════════════════════════════
+   🛡 ۶.۴.۱ — ضامن دوم: جدول همیشه تمام کادر را پر کند
+   ───────────────────────────────────────────────────
+   کارفرما پنج بار گفت «باز که آخر کادر خالیه».
+   ضامن اول در جاوااسکریپت بود (تابع fill) ولی اگر فایل
+   جاوااسکریپت در مرورگر کش شده باشد یا خاموش باشد، باز
+   هم خالی می‌ماند. این قاعده بدون هیچ جاوااسکریپتی کار می‌کند:
+
+   کادر flex می‌شود و جدول «کش می‌آید» تا پهنای کادر؛
+   ولی اگر خودِ جدول پهن‌تر بود (ستون‌های کشیده‌شدهٔ کاربر)
+   کوچک نمی‌شود و نوار اسکرول افقی سر جایش می‌ماند.
+   ═══════════════════════════════════════════════════ */
+.pzh-car-wrap{ display:flex }
+.pzh-car-wrap > table{ flex:1 0 auto; min-width:100% }
+.pz-hr-rv-tw{ display:flex }
+.pz-hr-rv-tw > table{ flex:1 0 auto; min-width:100% }
+.pzh-sv-tbl{ display:flex }
+.pzh-sv-tbl > table{ flex:1 0 auto; min-width:100% }
+
+/* ═══════════════════════════════════════════════════
+   ☀️ ۶.۱۶.۸ — وضوح کامل کادرها، فیلدها و دکمه‌ها در پس‌زمینه سفید (حالت روز) در کل سامانه
+   ═══════════════════════════════════════════════════ */
+html[data-theme="light"] .pz-hr-card,
+html[data-theme="light"] .pz-hr-user,
+html[data-theme="light"] .pz-hr-back,
+html[data-theme="light"] .pz-hr-task,
+html[data-theme="light"] .pz-hr-srow,
+html[data-theme="light"] .pz-hr-res,
+html[data-theme="light"] .pz-hr-kpi,
+html[data-theme="light"] .pz-hr-support,
+html[data-theme="light"] .pz-hr-newpd,
+html[data-theme="light"] .pz-hr-pdtable,
+html[data-theme="light"] .pz-hr-repbanner,
+html[data-theme="light"] .pz-dash-kpi,
+html[data-theme="light"] .pz-dash-sec,
+html[data-theme="light"] .pz-dash-dcard,
+html[data-theme="light"] .pz-dash-chip,
+html[data-theme="light"] .pz-dash-person,
+html[data-theme="light"] .pz-dash-pcard,
+html[data-theme="light"] .pzh-car-card,
+html[data-theme="light"] .pzh-car-wrap,
+html[data-theme="light"] .pzh-sv-box,
+html[data-theme="light"] .pzh-sv-sort,
+html[data-theme="light"] .pzh-sv-tbl,
+html[data-theme="light"] .pzh-sv-q,
+html[data-theme="light"] .pzh-doc,
+html[data-theme="light"] .pzh-doc img,
+html[data-theme="light"] .pzh-doc-no,
+html[data-theme="light"] .pzh-doc-pdf,
+html[data-theme="light"] .pz-hr-rv-card,
+html[data-theme="light"] .pz-hr-rv-tw,
+html[data-theme="light"] .pz-hr-rv-notes,
+html[data-theme="light"] .pzhh-item,
+html[data-theme="light"] .pzhh-cnt,
+html[data-theme="light"] .pzhh-url,
+html[data-theme="light"] .pzh-svc-item,
+html[data-theme="light"] .pzh-svc-add,
+html[data-theme="light"] .pzc-serv,
+html[data-theme="light"] .pzc-stepsbox,
+html[data-theme="light"] .pzc-doc,
+html[data-theme="light"] .pzc-doc-box,
+html[data-theme="light"] .pzc-rev,
+html[data-theme="light"] .pzc-revdoc img,
+html[data-theme="light"] .pzc-copyrow code{
+  border-color:rgba(19,92,125,.34);
+}
+html[data-theme="light"] .pz-back,
+html[data-theme="light"] .pzh-back,
+html[data-theme="light"] .pz-hr-back a:not(.pz-back),
+html[data-theme="light"] .pz-hr-back-link,
+html[data-theme="light"] .pz-hr-minibtn:not(.danger),
+html[data-theme="light"] .pz-hr-btn.ghost,
+html[data-theme="light"] .pz-hr-go.ghost,
+html[data-theme="light"] .pz-hr-crumb,
+html[data-theme="light"] .pzh-car-tab:not(.on),
+html[data-theme="light"] .pz-dash-tab:not(.on),
+html[data-theme="light"] .pzh-pg:not(.on):not(.gap),
+html[data-theme="light"] .pzh-sv-pg:not(.on),
+html[data-theme="light"] .pz-hr-logout,
+html[data-theme="light"] .pzc-crumb,
+html[data-theme="light"] .pzc-link,
+html[data-theme="light"] .pzc-btn.ghost,
+html[data-theme="light"] .pzc-edit{
+  border:1.5px solid rgba(19,92,125,.42);
+  background:#f4fafb;
+  box-shadow:0 1px 4px rgba(19,92,125,.08);
+}
+html[data-theme="light"] .pzh-sv-sort input,
+html[data-theme="light"] .pzh-sv-sort select:not([data-pzc-sel]),
+html[data-theme="light"] .pzh-car-find input,
+html[data-theme="light"] .pzh-car-find select:not([data-pzc-sel]),
+html[data-theme="light"] .pz-hr-filter input,
+html[data-theme="light"] .pz-hr-filter select:not([data-pzc-sel]),
+html[data-theme="light"] .pz-dash-filter select:not([data-pzc-sel]),
+html[data-theme="light"] .pz-hr-pdform input,
+html[data-theme="light"] .pz-hr-pdform select:not([data-pzc-sel]),
+html[data-theme="light"] .pz-hr-field input,
+html[data-theme="light"] .pz-hr-field textarea,
+html[data-theme="light"] .pzh-cmp-form input[type="file"],
+html[data-theme="light"] .pzh-svc-addgrid input,
+html[data-theme="light"] .pzh-svc-addgrid select,
+html[data-theme="light"] .pzc-wrap input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+html[data-theme="light"] .pzc-wrap textarea,
+html[data-theme="light"] .pzc-wrap select:not([data-pzc-sel]){
+  border:1.5px solid rgba(19,92,125,.42);
+  background-color:#f6fbfc;
+  box-shadow:inset 0 1px 2px rgba(19,92,125,.06);
+}
+html[data-theme="light"] .pzh-sv-sort input:focus,
+html[data-theme="light"] .pzh-car-find input:focus,
+html[data-theme="light"] .pz-hr-filter input:focus,
+html[data-theme="light"] .pz-hr-field input:focus,
+html[data-theme="light"] .pz-hr-field textarea:focus,
+html[data-theme="light"] .pzh-svc-addgrid input:focus,
+html[data-theme="light"] .pzc-wrap input:focus,
+html[data-theme="light"] .pzc-wrap textarea:focus{
+  background-color:#ffffff;
+  border-color:var(--brand);
+}
+.pzh-svc-editrow td{
+  background:color-mix(in srgb,var(--brand) 6%,var(--surface)) !important;
+  padding:12px 14px !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   یکدست‌سازی فهرست‌های تعاملی HR با جدول وام رفاهی
+   - خطوط جداکننده، سرستون سبزآبی، ردیف‌های راه‌راه و hover یکسان
+   - در دسکتاپ فیت کامل داخل کارت؛ در صفحهٔ باریک، اسکرول داخل کادر
+   - اگر کاربر عرض ستونی را با دستگیره ذخیره کرده باشد، عرض او محفوظ می‌ماند
+   ═══════════════════════════════════════════════════ */
+.pzh-car-wrap > .pzh-car-table:not(.pzh-cmp-tbl){
+  border-collapse:separate;
+  border-spacing:0;
+  color:var(--ink);
+}
+.pzh-car-wrap > .pzh-car-table:not(.pzh-cmp-tbl) thead th:not(.pzh-th-sort.on){
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--brand) 16%,var(--surface)),
+    color-mix(in srgb,var(--brand) 7%,var(--surface)));
+  font-weight:800;
+}
+.pzh-car-wrap > .pzh-car-table:not(.pzh-cmp-tbl) th,
+.pzh-car-wrap > .pzh-car-table:not(.pzh-cmp-tbl) td{
+  border-inline-end:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.pzh-car-wrap > .pzh-car-table:not(.pzh-cmp-tbl) th:last-child,
+.pzh-car-wrap > .pzh-car-table:not(.pzh-cmp-tbl) td:last-child{border-inline-end:0}
+.pzh-car-wrap > .pzh-car-table:not(.pzh-cmp-tbl) tbody tr:nth-child(even){
+  background:color-mix(in srgb,var(--brand) 4%,var(--surface));
+}
+.pzh-car-wrap > .pzh-car-table:not(.pzh-cmp-tbl) tbody tr:hover{
+  background:color-mix(in srgb,var(--brand) 9%,var(--surface));
+}
+.pzh-car-wrap > .pzh-car-table:not(.pzh-cmp-tbl) .pzh-local-sort{cursor:pointer;user-select:none}
+.pzh-local-sort-mark{display:inline-block;margin-inline-start:5px;font-size:10px;opacity:.62;white-space:nowrap}
+.pzh-local-sort:hover .pzh-local-sort-mark,
+.pzh-local-sort[aria-sort] .pzh-local-sort-mark{color:var(--brand);opacity:1}
+.pzh-local-sort:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+
+/* ≥1400px: فیت کامل در قاب، به‌جای مینی‌موم‌ویدث‌های قدیمیِ سطربندی.
+   بین تبلت/لپ‌تاپ و نمایشگر عریض، اسکرول داخلی برای خوانایی حفظ می‌شود.
+   اگر کاربر ستون را کشیده باشد، اندازهٔ ذخیره‌شدهٔ او نیز محفوظ است. */
+@media (min-width:1400px){
+  .pzh-car-wrap > table.pzh-car-table:not(.pzh-cmp-tbl):not([style*="width"]){
+    flex:1 1 0 !important;
+    width:100% !important;
+    min-width:100% !important;
+    max-width:100% !important;
+    table-layout:auto !important;
+  }
+  .pzh-car-wrap > table.pzh-car-table:not(.pzh-cmp-tbl):not([style*="width"]) th,
+  .pzh-car-wrap > table.pzh-car-table:not(.pzh-cmp-tbl):not([style*="width"]) td{
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
+  .pzh-car-wrap > table.pzh-car-table:not(.pzh-cmp-tbl):not([style*="width"]) .pzh-th-sort a{
+    white-space:normal !important;
+    line-height:1.55;
+  }
+  .pzh-car-wrap > table.pzh-car-table:not(.pzh-cmp-tbl):not([style*="width"]) td.pzh-car-acts{
+    text-align:right;
+    white-space:normal !important;
+  }
+  .pzh-car-wrap > table.pzh-car-table:not(.pzh-cmp-tbl):not([style*="width"]) td.pzh-car-acts .pz-hr-minibtn{
+    white-space:normal;
+  }
+}
+
+/* فهرست پاسخ‌های نظرسنجی: همان سرستون و سطربندی فهرست‌های HR */
+.pzh-sv-tbl > table.pzh-sv-list{
+  border-collapse:separate;
+  border-spacing:0;
+}
+.pzh-sv-tbl > table.pzh-sv-list thead th:not(.pzh-th-sort.on){
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--brand) 16%,var(--surface)),
+    color-mix(in srgb,var(--brand) 7%,var(--surface)));
+  font-weight:800;
+}
+.pzh-sv-tbl > table.pzh-sv-list th,
+.pzh-sv-tbl > table.pzh-sv-list td{
+  border-inline-end:0;
+  border-bottom:1px solid var(--line);
+}
+.pzh-sv-tbl > table.pzh-sv-list tbody tr:nth-child(even){
+  background:color-mix(in srgb,var(--brand) 4%,var(--surface));
+}
+.pzh-sv-tbl > table.pzh-sv-list tbody tr:hover{
+  background:color-mix(in srgb,var(--brand) 9%,var(--surface));
+}
+@media (min-width:1400px){
+  .pzh-sv-tbl > table.pzh-sv-list:not([style*="width"]){
+    flex:1 1 0 !important;
+    width:100% !important;
+    min-width:100% !important;
+    max-width:100% !important;
+    table-layout:auto !important;
+  }
+  .pzh-sv-tbl > table.pzh-sv-list:not([style*="width"]) th,
+  .pzh-sv-tbl > table.pzh-sv-list:not([style*="width"]) td{
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere;
+  }
+  .pzh-sv-tbl > table.pzh-sv-list:not([style*="width"]) .pzh-th-sort a{
+    white-space:normal !important;
+  }
+}
+
+/* گزارش فعالیت خودرو یک فهرست تعاملی است (نه جدول جزئیات چاپی) */
+.pz-hr-rv-tw > table.pz-hr-log-list thead th:not(.pzh-th-sort.on){
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--brand) 16%,var(--surface)),
+    color-mix(in srgb,var(--brand) 7%,var(--surface)));
+  font-weight:800;
+}
+.pz-hr-rv-tw > table.pz-hr-log-list th,
+.pz-hr-rv-tw > table.pz-hr-log-list td{
+  border-inline-end:1px solid var(--line);
+}
+.pz-hr-rv-tw > table.pz-hr-log-list th:last-child,
+.pz-hr-rv-tw > table.pz-hr-log-list td:last-child{border-inline-end:0}
+.pz-hr-rv-tw > table.pz-hr-log-list tbody tr:nth-child(even){
+  background:color-mix(in srgb,var(--brand) 4%,var(--surface));
+}
+.pz-hr-rv-tw > table.pz-hr-log-list tbody tr:hover{
+  background:color-mix(in srgb,var(--brand) 9%,var(--surface));
+}
+@media (min-width:1400px){
+  .pz-hr-rv-tw > table.pz-hr-log-list{
+    flex:1 1 0 !important;
+    width:100% !important;
+    min-width:100% !important;
+    max-width:100% !important;
+    table-layout:auto !important;
+  }
+  .pz-hr-rv-tw > table.pz-hr-log-list th,
+  .pz-hr-rv-tw > table.pz-hr-log-list td{
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere;
+  }
+  .pz-hr-rv-tw > table.pz-hr-log-list .pzh-th-sort a{white-space:normal}
+}
+
+/* سرستون مرتب‌سازی کارکنان مجاز فعال است، اما ظاهر قرصیِ پررنگ
+   نباید حسِ قفل/غیرفعال بدهد؛ فلشِ جهت همچنان مرتب‌سازی فعلی را نشان می‌دهد.
+   پس‌زمینهٔ خود خانه عین بقیهٔ سرستون‌ها می‌ماند. */
+.pzh-car-wrap > .pzh-car-table.pzh-svc-tbl thead th.pzh-th-sort.on{
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--brand) 16%,var(--surface)),
+    color-mix(in srgb,var(--brand) 7%,var(--surface))) !important;
+}
+.pzh-car-table.pzh-svc-tbl .pzh-th-sort.on a{
+  background:transparent !important;
+  color:var(--brand,#2e9f8b) !important;
+  box-shadow:none !important;
+  border-radius:0;
+}
+
+/* مرز واقعیِ ستون امتیاز با IP؛ این دو جدول RTL هستند و ستون امتیاز
+   در سمت inline-startِ خانهٔ امتیاز قرار دارد. فقط همان دو فهرست را هدف بگیر. */
+.pzh-car-table.pzh-fac-list thead th:nth-child(11),
+.pzh-car-table.pzh-fac-list tbody td:nth-child(11),
+.pzh-car-table.pzh-oly-list thead th:nth-child(9),
+.pzh-car-table.pzh-oly-list tbody td:nth-child(9){
+  border-inline-start:1px solid var(--line) !important;
+}
+
+/* دستگیرهٔ تغییر عرض ستون‌ها کار می‌کند؛ فقط خط فیروزه‌ایِ راهنمای hover
+   پنهان می‌شود تا سرستون‌ها تمیز بمانند. فقط جدول‌های فهرست HR، نه وام. */
+.pzh-car-wrap .pz-rsz-h::after,
+.pz-hr-rv-tw .pz-rsz-h::after,
+.pzh-sv-tbl .pz-rsz-h::after{
+  background:transparent !important;
+}
+
+/* در جدول‌های فهرستی RTL، بعضی خانه‌ها dir="ltr" هستند. border-inline-end
+   روی آن‌ها به سمت راست می‌رود؛ مرز چپِ خانهٔ LTR را فقط وقتی خانهٔ بعدی
+   در DOM RTL است اضافه می‌کنیم. اگر دو خانهٔ LTR پشت‌سرهم باشند، خط مضاعف نمی‌شود.
+   این قاعده فهرست‌های HR را می‌گیرد، نه جدول مقایسه و نه وام. */
+.pzh-car-wrap > .pzh-car-table:not(.pzh-cmp-tbl) tbody td[dir="ltr"]:not(:last-child):not(:has(+ td[dir="ltr"])){
+  border-left:1px solid var(--line) !important;
+}
+
+/* فهرست کارکنان خدمات: در نمایشگر عریض و لپ‌تاپِ بزرگ‌نمایی‌شده، همهٔ ستون‌ها داخل قاب بمانند.
+   ستون‌های پایه سهم درصدی دارند؛ فضای باقیمانده بین ستون‌های سرویسِ پویا تقسیم می‌شود.
+   در موبایل min-width قبلی و اسکرول افقی حفظ می‌شود. */
+@media (min-width:1000px){
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]){
+    display:table !important;
+    flex:1 1 0 !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    table-layout:fixed !important;
+  }
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) th,
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) td{
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) tr:not(.pzh-svc-editrow) > :nth-child(1){
+    width:4.5% !important;
+    padding-inline:8px !important;
+    text-align:center;
+  }
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) tr:not(.pzh-svc-editrow) > :nth-child(2){width:9% !important}
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) tr:not(.pzh-svc-editrow) > :nth-child(3){width:14% !important}
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) tr:not(.pzh-svc-editrow) > :nth-child(4){width:9% !important}
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) tr:not(.pzh-svc-editrow) > :nth-child(5){width:7% !important}
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) tr:not(.pzh-svc-editrow) > :nth-child(6){width:9% !important}
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) tr:not(.pzh-svc-editrow) > :nth-child(7){width:9% !important}
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) tr:not(.pzh-svc-editrow) > :nth-last-child(2){width:7% !important}
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) tr:not(.pzh-svc-editrow) > :last-child{width:12% !important}
+}
+@media (min-width:1000px) and (max-width:1399px){
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) th,
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) td{padding-inline:2px}
+  .pzh-car-wrap > table.pzh-car-table.pzh-svc-tbl:not([style*="width"]) td.pzh-car-acts{
+    height:auto !important;
+    white-space:normal !important;
+    line-height:1.6;
+  }
+}
+
+/* خانهٔ شمارهٔ ردیف را در فهرست‌های HR هم‌اندازه و خوانا کن.
+   جدول وام و جدول مقایسه مستثنا هستند؛ جدول کارکنان خدمات قاعدهٔ درصدی خودش را دارد.
+   فقط حداقل عرض را می‌دهیم تا عرض‌های ذخیره‌شده و کشیدنِ دستگیره همچنان کار کنند. */
+.pzh-car-wrap > table.pzh-car-table:not(.pzh-cmp-tbl):not(.pzh-svc-tbl) thead th:first-child,
+.pzh-car-wrap > table.pzh-car-table:not(.pzh-cmp-tbl):not(.pzh-svc-tbl) tbody td:first-child,
+.pzh-sv-tbl > table.pzh-sv-list thead th:first-child,
+.pzh-sv-tbl > table.pzh-sv-list tbody td:first-child,
+.pzh-sv-tbl.inner > table thead th:first-child,
+.pzh-sv-tbl.inner > table tbody td:first-child,
+.pz-hr-rv-table:has(> thead > tr > th:first-child[style*="width:40px"]) thead th:first-child,
+.pz-hr-rv-table:has(> thead > tr > th:first-child[style*="width:40px"]) tbody td:first-child,
+.pz-hr-rv-table:has(> thead > tr > th:first-child[style*="width:42px"]) thead th:first-child,
+.pz-hr-rv-table:has(> thead > tr > th:first-child[style*="width:42px"]) tbody td:first-child,
+.pz-hr-rv-table:has(> thead > tr > th:first-child[style*="width:46px"]) thead th:first-child,
+.pz-hr-rv-table:has(> thead > tr > th:first-child[style*="width:46px"]) tbody td:first-child,
+.pz-hr-rv-table:has(> thead > tr > th:first-child[style*="width:52px"]) thead th:first-child,
+.pz-hr-rv-table:has(> thead > tr > th:first-child[style*="width:52px"]) tbody td:first-child{
+  min-width:58px !important;
+  padding-inline:9px !important;
+  text-align:center;
+}
+
+/* نتایج و جزئیات نظرسنجی: ترتیب مرتب‌سازی باقی می‌ماند، اما فلش/هایلایتِ ستون
+   فعال نمایش داده نمی‌شود. موبایل و کد ملی هرکدام با جهت عددی و جایگاه ثابت خود. */
+.pzh-sv-list .pzh-sv-sort-arrow{display:none !important}
+.pzh-sv-list thead th.pzh-th-sort.on{
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--brand) 16%,var(--surface)),
+    color-mix(in srgb,var(--brand) 7%,var(--surface)));
+}
+.pzh-sv-list .pzh-th-sort.on a{
+  background:transparent !important;
+  color:inherit !important;
+  font-weight:800 !important;
+  box-shadow:none !important;
+}
+.pzh-sv-list thead th:nth-child(3),
+.pzh-sv-list tbody td:nth-child(3),
+.pzh-sv-list thead th:nth-child(4),
+.pzh-sv-list tbody td:nth-child(4),
+.pzh-sv-people .pzh-sv-mobile,
+.pzh-sv-people .pzh-sv-nid{
+  direction:ltr;
+  unicode-bidi:isolate;
+  text-align:center;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.pzh-sv-list tbody td:nth-child(3),
+.pzh-sv-list tbody td:nth-child(4),
+.pzh-sv-list thead th:nth-child(3),
+.pzh-sv-list thead th:nth-child(4){min-width:132px}
+.pzh-sv-tbl.inner > table.pzh-sv-people{
+  width:100%;
+  min-width:620px;
+  table-layout:fixed;
+}
+.pzh-sv-tbl.inner > table.pzh-sv-people th,
+.pzh-sv-tbl.inner > table.pzh-sv-people td{box-sizing:border-box}
+.pzh-sv-tbl.inner > table.pzh-sv-people th:nth-child(1),
+.pzh-sv-tbl.inner > table.pzh-sv-people td:nth-child(1){width:6%}
+.pzh-sv-tbl.inner > table.pzh-sv-people th:nth-child(2),
+.pzh-sv-tbl.inner > table.pzh-sv-people td:nth-child(2){width:30%}
+.pzh-sv-tbl.inner > table.pzh-sv-people th:nth-child(3),
+.pzh-sv-tbl.inner > table.pzh-sv-people td:nth-child(3),
+.pzh-sv-tbl.inner > table.pzh-sv-people th:nth-child(4),
+.pzh-sv-tbl.inner > table.pzh-sv-people td:nth-child(4){width:22%}
+.pzh-sv-tbl.inner > table.pzh-sv-people th:nth-child(5),
+.pzh-sv-tbl.inner > table.pzh-sv-people td:nth-child(5){width:20%}
+.pzh-sv-list thead th:nth-child(6),
+.pzh-sv-list tbody td:nth-child(6),
+.pzh-sv-people .pzh-sv-date-col{
+  direction:ltr;
+  unicode-bidi:isolate;
+  text-align:center;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+/* درخواست کاربر: شبکهٔ پیوستهٔ جداکننده‌ها در تمام جدول‌های همین بخش نظرسنجی.
+   inset shadow مستقل از dir هر سلول است؛ خط‌های افقی قبلی حفظ می‌شوند. */
+.pzh-sv-tbl table tr > :not(:last-child){
+  border-left:0 !important;
+  box-shadow:inset 1px 0 0 var(--line) !important;
+}
+.pzh-sv-tbl table tr > :last-child{
+  border-left:0 !important;
+  box-shadow:none !important;
+}
+/* فاصله فقط بین pager بالایی و جدول بعد از آن زیاد می‌شود. */
+.pzh-sv-pager + .pzh-sv-tbl{margin-top:20px}
+
+
+/* ═══════════════════════════════════════════════════
+   🧭 داشبورد دسته‌بندی‌شده و کارتابل مرحله‌ای · 6.19.81
+   همهٔ دسته‌ها فقط وقتی چاپ می‌شوند که کاربر دسترسی داشته باشد.
+   ═══════════════════════════════════════════════════ */
+.pz-hr-dashboard{position:relative;margin:4px 0 24px}
+.pz-hr-dash-switcher{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 15px;padding:13px 16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(120deg,color-mix(in srgb,var(--brand) 8%,var(--surface)),var(--surface));box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.pz-hr-dash-current{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pz-hr-dash-current>span{color:var(--muted);font-size:10px}
+.pz-hr-dash-current>strong{color:var(--ink);font-size:15px;line-height:1.55}
+.pz-hr-dash-menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:0 0 auto;min-height:39px;padding:8px 13px;border:1px solid color-mix(in srgb,var(--brand) 42%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--brand) 11%,var(--surface));color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.pz-hr-dash-menu-btn:hover{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 18%,var(--surface));transform:translateY(-1px)}
+.pz-hr-hamb{display:flex;flex-direction:column;gap:4px;width:17px}
+.pz-hr-hamb i{display:block;width:100%;height:2px;border-radius:3px;background:var(--brand-2,#36c4a2)}
+.pz-hr-dash-panel[hidden]{display:none!important}
+.pz-hr-dash-panel-head{margin:0 0 13px;padding:0 2px 12px;border-bottom:1px solid var(--line)}
+.pz-hr-dash-panel-head h2{margin:0;color:var(--ink);font-size:18px;font-weight:800;line-height:1.6}
+.pz-hr-dash-panel-head p{margin:3px 0 0;color:var(--muted);font-size:11.5px}
+.pz-hr-dash-panel-body>.pz-hr-pdbar{margin-bottom:12px}
+.pz-hr-dash-panel-body>.pz-hr-repbanner{margin-bottom:11px;padding:15px 18px;border-radius:14px}
+.pz-hr-dash-panel-body>.pz-hr-repbanner:last-child{margin-bottom:0}
+.pz-hr-dash-panel-body>.pz-hr-repbanner .ic{width:42px;height:42px}
+.pz-hr-dash-panel-body>.pz-hr-repbanner .tx b{font-size:14.5px}
+.pz-hr-dash-panel-body>.pz-hr-repbanner .tx em{font-size:11.5px}
+.pz-hr-dash-panel-body>.pz-hr-repbanner .go{padding:7px 14px;font-size:11.5px}
+.pz-hr-dash-scrim{position:fixed;inset:0;z-index:999998;background:rgba(3,10,14,.62);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+.pz-hr-dash-scrim.is-open{opacity:1;visibility:visible}
+.pz-hr-dash-drawer{position:fixed;inset-block:0;right:0;z-index:999999;display:flex;flex-direction:column;width:min(360px,88vw);height:100vh;height:100dvh;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top)) 17px calc(18px + env(safe-area-inset-bottom));border-left:1px solid var(--line);background:var(--surface);box-shadow:-18px 0 48px rgba(0,0,0,.3);transform:translateX(105%);visibility:hidden;transition:transform .24s ease,visibility .24s ease}
+.pz-hr-dash-drawer.is-open{transform:translateX(0);visibility:visible}
+.pz-hr-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:1px 2px 15px;border-bottom:1px solid var(--line)}
+.pz-hr-drawer-head b{display:block;color:var(--ink);font-size:16px}
+.pz-hr-drawer-head small{display:block;margin-top:2px;color:var(--muted);font-size:10px}
+.pz-hr-drawer-close{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:400 23px/1 Arial,sans-serif;cursor:pointer}
+.pz-hr-drawer-close:hover{border-color:var(--brand);color:var(--brand)}
+.pz-hr-drawer-nav{display:grid;gap:6px;margin-top:15px}
+.pz-hr-drawer-item{display:flex;align-items:center;gap:11px;width:100%;min-height:48px;padding:8px 10px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--ink);text-align:right;font:inherit;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.pz-hr-drawer-item:hover{background:color-mix(in srgb,var(--brand) 7%,var(--surface));border-color:color-mix(in srgb,var(--brand) 20%,var(--line))}
+.pz-hr-drawer-item.is-active{background:color-mix(in srgb,var(--brand) 13%,var(--surface));border-color:color-mix(in srgb,var(--brand) 36%,var(--line));color:var(--brand)}
+.pz-hr-drawer-ico{display:grid;place-items:center;flex:0 0 auto;width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,var(--brand) 10%,var(--surface-2));color:var(--brand)}
+.pz-hr-drawer-ico .pz-ico{display:block}
+.pz-hr-drawer-label{flex:1;min-width:0;font-size:12px;font-weight:700;line-height:1.6}
+.pz-hr-drawer-count{display:grid;place-items:center;min-width:25px;height:23px;padding:0 6px;border-radius:20px;background:color-mix(in srgb,var(--brand) 12%,var(--surface-2));color:var(--muted);font-size:10px}
+.pz-hr-drawer-item.is-active .pz-hr-drawer-count{color:var(--brand)}
+.pz-hr-drawer-foot{margin-top:auto;padding:13px 4px 0;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.9}
+.pz-hr-news-entry{display:flex;align-items:center;gap:14px;max-width:720px;min-height:82px;margin:0;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(115deg,color-mix(in srgb,var(--brand) 9%,var(--surface)),var(--surface));box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.pz-hr-news-entry:hover,.pz-hr-news-entry:focus-visible{transform:translateY(-2px);border-color:var(--brand);box-shadow:0 9px 25px color-mix(in srgb,var(--brand) 16%,transparent);text-decoration:none}
+.pz-hr-news-entry:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.pz-hr-news-icon{display:grid;place-items:center;flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--brand) 14%,var(--surface));color:var(--brand)}
+.pz-hr-news-entry-copy{display:flex;flex:1;flex-direction:column;min-width:0;gap:3px}
+.pz-hr-news-entry-copy b{color:var(--ink);font-size:13.5px}
+.pz-hr-news-entry-copy small{color:var(--muted);font-size:10.5px;line-height:1.8}
+.pz-hr-news-entry-action{flex:0 0 auto;padding:8px 12px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#eafff9;font-size:10.5px;font-weight:700;white-space:nowrap}
+.pz-hr-work-card{padding:23px 23px 20px}
+.pz-hr-work-card>h2{font-size:16px;margin-bottom:5px}
+.pz-hr-work-card>.pz-hr-sub{margin-bottom:13px;font-size:12px;line-height:1.8}
+.pz-hr-task-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 11px}
+.pz-hr-task-filters{display:flex;align-items:center;gap:6px;max-width:100%;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:thin}
+.pz-hr-task-filter{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-height:32px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2,var(--bg));color:var(--muted);font:inherit;font-size:10.5px;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.pz-hr-task-filter:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));color:var(--ink)}
+.pz-hr-task-filter.is-active{border-color:color-mix(in srgb,var(--brand) 50%,var(--line));background:color-mix(in srgb,var(--brand) 13%,var(--surface));color:var(--brand);font-weight:700}
+.pz-hr-task-filter span{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:color-mix(in srgb,var(--ink) 7%,transparent);font-size:9px}
+.pz-hr-task-list-meta{flex:0 0 auto;color:var(--muted);font-size:9.5px;white-space:nowrap}
+.pz-hr-work-card .pz-hr-tasks{gap:7px}
+.pz-hr-work-card .pz-hr-task{gap:11px;padding:11px 13px;border-radius:11px}
+.pz-hr-work-card .pz-hr-tname{font-size:12.5px;line-height:1.7}
+.pz-hr-work-card .pz-hr-tmeta{font-size:10.5px}
+.pz-hr-work-card .pz-hr-badge{padding:4px 8px;font-size:10px;white-space:nowrap}
+.pz-hr-work-card .pz-hr-go{padding:6px 13px;font-size:11px;white-space:nowrap}
+.pz-hr-work-card .pz-hr-lock{font-size:10.5px;white-space:nowrap}
+.pz-hr-task[hidden],.pz-hr-task-more[hidden]{display:none!important}
+.pz-hr-task-more-wrap{display:flex;justify-content:center;margin-top:11px}
+.pz-hr-task-more{min-height:34px;padding:7px 14px;border:1px solid color-mix(in srgb,var(--brand) 32%,var(--line));border-radius:9px;background:color-mix(in srgb,var(--brand) 9%,var(--surface));color:var(--brand);font:inherit;font-size:10.5px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s}
+.pz-hr-task-more:hover{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 16%,var(--surface))}
+.pz-hr-task-filter:focus-visible,.pz-hr-task-more:focus-visible,.pz-hr-dash-menu-btn:focus-visible,.pz-hr-drawer-item:focus-visible,.pz-hr-drawer-close:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media(max-width:760px){.pz-hr-dash-switcher{padding:11px 13px;margin-bottom:12px}.pz-hr-dash-current>strong{font-size:13px}.pz-hr-dash-panel-head h2{font-size:16px}.pz-hr-dash-panel-body>.pz-hr-repbanner{padding:13px}.pz-hr-dash-panel-body>.pz-hr-repbanner .go{width:auto}.pz-hr-news-entry{gap:10px;padding:13px}.pz-hr-news-icon{width:37px;height:37px}.pz-hr-news-entry-action{padding:7px 9px;font-size:9.5px}.pz-hr-work-card{padding:19px 14px}.pz-hr-task-toolbar{display:block}.pz-hr-task-list-meta{display:block;margin:1px 2px 0}.pz-hr-work-card .pz-hr-task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}.pz-hr-work-card .pz-hr-tinfo{grid-column:1/-1;min-width:0}.pz-hr-work-card .pz-hr-badge{grid-column:1;justify-self:start}.pz-hr-work-card .pz-hr-go,.pz-hr-work-card .pz-hr-lock{grid-column:2;justify-self:end}.pz-hr-work-card .pz-hr-go{text-align:center}.pz-hr-work-card .pz-hr-tname{font-size:12px}.pz-hr-drawer-item{min-height:46px}}
+@media(max-width:440px){.pz-hr-news-entry{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center}.pz-hr-news-entry-action{grid-column:1/-1;justify-self:start;margin-inline-start:48px}.pz-hr-task-filters{margin-inline:-2px}.pz-hr-task-filter{padding-inline:8px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.pz-hr-dash-scrim,.pz-hr-dash-drawer,.pz-hr-dash-menu-btn,.pz-hr-drawer-item,.pz-hr-news-entry,.pz-hr-task-more{transition:none}}
+
+/* 6.19.82 — پیوست هدر سامانه با منوی داشبورد و تیتر کارتابل */
+.pz-hr-wrap:not(.is-login){display:flow-root;padding-bottom:120px}
+.pz-hr-top-dashboard{margin-bottom:0;padding:14px 16px 12px;border:1px solid var(--line);border-bottom:0;border-radius:15px 15px 0 0;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.pz-hr-dashboard{margin:0 0 30px;isolation:isolate}
+.pz-hr-dash-switcher{margin:0 0 18px;padding:10px 15px;border:1px solid var(--line);border-top:1px solid color-mix(in srgb,var(--brand) 18%,var(--line));border-radius:0 0 15px 15px;background:linear-gradient(120deg,color-mix(in srgb,var(--brand) 7%,var(--surface)),var(--surface));box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.pz-hr-dash-current>strong{font-size:13px;color:var(--muted);font-weight:700}
+.pz-hr-dash-menu-btn{width:40px;height:40px;min-height:40px;padding:0;gap:0;border-radius:10px}
+.pz-hr-hamb{width:18px;gap:4px}
+.pz-hr-dash-panel[data-pz-dashboard-panel="work"] .pz-hr-dash-panel-head{display:none}
+.pz-hr-work-intro{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.pz-hr-work-intro h2{margin:0;color:var(--ink);font-size:18px;font-weight:800;line-height:1.6}
+.pz-hr-work-intro p{margin:3px 0 0;color:var(--muted);font-size:11.5px;line-height:1.9}
+.pz-hr-work-card>.pz-hr-work-title{margin:0 0 5px;font-size:16px}
+.site-footer{clear:both}
+@media(max-width:760px){.pz-hr-top-dashboard{padding:11px 13px 10px}.pz-hr-dashboard{margin-bottom:24px}.pz-hr-dash-switcher{padding:9px 12px;margin-bottom:14px}.pz-hr-work-intro h2{font-size:16px}}
+
+/* 6.19.83 — کارت مستقل برای عنوان داشبورد و دکمهٔ منو؛ بدون تغییر قاب هدر اصلی */
+.pz-hr-dashboard{margin:4px 0 30px;isolation:auto}
+.pz-hr-dash-switcher{display:flex;align-items:stretch;gap:10px;margin:0 0 18px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.pz-hr-dash-current{flex:1;justify-content:center;min-height:48px;padding:10px 15px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(120deg,color-mix(in srgb,var(--brand) 8%,var(--surface)),var(--surface));box-shadow:0 7px 20px rgba(0,0,0,.07)}
+.pz-hr-dash-current>strong{font-size:13px;color:var(--ink);font-weight:700}
+.pz-hr-dash-menu-btn{align-self:stretch;width:48px;height:auto;min-height:48px;padding:0;border:1px solid color-mix(in srgb,var(--brand) 42%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--brand) 11%,var(--surface));box-shadow:0 7px 20px rgba(0,0,0,.07)}
+.pz-hr-dash-menu-btn:hover{transform:translateY(-1px)}
+.pz-hr-dash-panel[data-pz-dashboard-panel="work"] .pz-hr-dash-panel-head{display:none}
+@media(max-width:760px){.pz-hr-dash-switcher{gap:8px;margin-bottom:14px}.pz-hr-dash-current{min-height:44px;padding:9px 12px}.pz-hr-dash-menu-btn{width:44px;min-height:44px}}
+
+/* 6.19.83 — قاب مستقل برای هر دسته؛ منوی کشویی به body منتقل می‌شود تا بالای هدر و فوتر بماند */
+.pz-hr-category-card{padding:23px 23px 20px}
+.pz-hr-category-card>.pz-hr-work-intro{margin-bottom:16px}
+.pz-hr-category-card>.pz-hr-pdbar{margin-bottom:12px}
+.pz-hr-dash-panel-body>.pz-hr-category-card{margin-bottom:0}
+@media(max-width:760px){.pz-hr-category-card{padding:19px 14px}}
+
+/* 6.19.84 — هم‌اندازه‌سازی قاب دسته‌ها و فشرده‌سازی نوار داشبورد */
+.pz-hr-dash-current{flex:0 0 auto;width:max-content;max-width:calc(100% - 58px)}
+.pz-hr-category-card{width:100%;min-height:232px;box-sizing:border-box}
+.pz-hr-category-card .pz-hr-news-entry,.pz-hr-category-card .pz-hr-repbanner{width:100%;max-width:none;min-height:82px;box-sizing:border-box}
+.pz-hr-drawer-head{padding-bottom:10px}
+.pz-hr-drawer-nav{margin-top:10px}
+
+/* 6.19.86 — تکراری نبودن دوره در مدیریت و فهرست اخبار */
+.pz-hr-wrap.pz-hr-period-in-panel>.pz-hr-top .pz-hr-period{display:none!important}
+
+/* 6.19.86 — کنترل نمایش تدریجی کارها */
+.pz-hr-task-more[aria-expanded="true"]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--surface))}
+
+/* 1.0.0 — بازگرداندن کارت خدمات به ظاهر قبلی و همسان‌سازی کارت مدیریت با آن */
+.pz-hr-category-card>.pz-hr-news-entry{display:flex;align-items:center;gap:16px;width:100%;max-width:none;min-height:82px;margin:0 0 18px;padding:18px 22px;border:1px solid color-mix(in srgb,var(--brand) 35%,transparent);border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 14%,var(--surface)),color-mix(in srgb,var(--brand-2) 8%,var(--surface)));box-shadow:none;color:var(--ink);text-decoration:none;box-sizing:border-box;transition:.3s}
+.pz-hr-category-card>.pz-hr-news-entry:hover,.pz-hr-category-card>.pz-hr-news-entry:focus-visible{transform:translateY(-2px);border-color:var(--brand);box-shadow:0 10px 30px color-mix(in srgb,var(--brand) 22%,transparent);text-decoration:none}
+.pz-hr-category-card>.pz-hr-news-entry .pz-hr-news-icon{width:46px;height:46px;border-radius:13px;background:color-mix(in srgb,var(--brand) 15%,transparent);color:var(--brand)}
+.pz-hr-category-card>.pz-hr-news-entry .pz-hr-news-entry-copy b{font-size:15.5px;line-height:1.8}
+.pz-hr-category-card>.pz-hr-news-entry .pz-hr-news-entry-copy small{font-size:12.5px;line-height:1.7}
+.pz-hr-category-card>.pz-hr-news-entry .pz-hr-news-entry-action{flex:0 0 auto;padding:8px 18px;border-radius:10px;background:var(--brand);color:#eafff9;font-size:13px;font-weight:700;white-space:nowrap}
+@media(max-width:760px){.pz-hr-category-card>.pz-hr-news-entry{flex-direction:column;gap:11px;padding:13px;text-align:center}}

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درباره ما | رفاه‌یار</title><style>
+:root{--bg:#f5f8f7;--surface:#fff;--surface2:#eef4f1;--ink:#0a2a25;--ink2:#29443e;--muted:#5f7a73;--line:#dce9e3;--brand:#0c7a63;--brand2:#0a5c4b;--brand-dark:#063b32;--mint:#5fd8bc;--gold:#e5b54a;--shadow:0 18px 45px rgba(6,59,50,.12);--shadow-sm:0 6px 22px rgba(6,59,50,.08);--radius:18px}
+body.dark{--bg:#06120f;--surface:#0c1f1b;--surface2:#102822;--ink:#e9f4f0;--ink2:#c6ddd6;--muted:#8fb3a9;--line:#1c3a34;--shadow:0 18px 45px rgba(0,0,0,.45);--shadow-sm:0 6px 22px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.9;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit} .wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.util{background:var(--brand-dark);color:#bfe6da;font-size:12.5px}.util .wrap{display:flex;gap:18px;align-items:center;padding:7px 0;flex-wrap:wrap}
+.util .demo{background:#e5b54a;color:#3d2c05;border-radius:999px;padding:1px 10px;font-weight:700;font-size:11.5px}
+.util .sp{margin-inline-start:auto;display:flex;gap:16px}
+header{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+header.scrolled{box-shadow:var(--shadow-sm)}
+.hrow{display:flex;align-items:center;gap:22px;padding:13px 0}
+.brand{display:flex;align-items:center;gap:12px}.brand .mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(140deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px}
+.brand .name{font-weight:900;font-size:19px;line-height:1.25}.brand .tag{font-size:11.5px;color:var(--muted);line-height:1.3}
+nav.main{display:flex;gap:24px;margin-inline-start:auto;font-size:14.5px;font-weight:600;color:var(--ink2)}
+nav.main a{padding:6px 2px;border-bottom:2px solid transparent}nav.main a:hover,nav.main a.on{color:var(--brand);border-color:var(--gold)}
+.hact{display:flex;gap:10px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);display:grid;place-items:center;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff!important;border-radius:12px;padding:10px 20px;font-weight:700;font-size:14.5px;border:1px solid var(--brand);cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--brand2)} .btn.ghost{background:transparent;color:var(--brand)!important} .btn.light{background:#fff;color:var(--brand-dark)!important;border-color:#fff}
+.burger{display:none}
+.pagehero{background:radial-gradient(640px 340px at 88% -10%,rgba(95,216,188,.35),transparent 60%),linear-gradient(150deg,var(--brand-dark),var(--brand2) 60%,var(--brand));color:#fff;padding:44px 0 54px}
+.crumbs{font-size:12.5px;color:#bfe6da;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.crumbs a:hover{color:#fff}
+.pagehero h1{margin:0 0 8px;font-size:clamp(24px,3.4vw,36px);font-weight:900;line-height:1.5}
+.pagehero p{margin:0;color:#cdeee4;max-width:680px;font-size:15px}
+section.block{padding:56px 0 8px}
+.sec-head{margin-bottom:26px}.sec-head .kicker{color:var(--brand);font-weight:800;font-size:13px}
+.sec-head h2{margin:2px 0 4px;font-size:clamp(21px,3vw,28px);font-weight:900}.sec-head p{margin:0;color:var(--muted);max-width:620px;font-size:14.5px}
+.cardc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;transition:.22s}
+.cardc:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand)}
+.sic{width:54px;height:54px;border-radius:15px;background:var(--surface2);color:var(--brand);display:grid;place-items:center;margin-bottom:16px}
+.cardc:hover .sic{background:var(--brand);color:#fff}
+.cardc h3{margin:0 0 6px;font-size:17px}.cardc p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tagchip{display:inline-block;background:var(--surface2);color:var(--brand2);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800;margin-bottom:10px}
+body.dark .tagchip{color:var(--mint)}
+.feats{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px;font-size:14.5px}
+.feats li{display:flex;gap:9px}.feats svg{color:var(--brand);width:19px;height:19px;margin-top:5px}
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px 18px}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.step b{display:block}.step span{color:var(--muted);font-size:13.5px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq summary{cursor:pointer;padding:15px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq .ans{padding:0 20px 17px;color:var(--muted);font-size:14px}
+table.cmp{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13.5px;display:block;overflow-x:auto}
+table.cmp th{background:var(--brand-dark);color:#fff;padding:13px 16px;text-align:right;white-space:nowrap}
+table.cmp td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:top;min-width:150px}
+table.cmp td:first-child{font-weight:800;white-space:nowrap}
+.dash{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.dgrid{display:grid;grid-template-columns:215px 1fr;min-height:520px}
+.dside{background:var(--brand-dark);color:#bfe6da;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.dside .who{display:flex;gap:10px;align-items:center;padding:4px 8px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.dside .who .av{width:38px;height:38px;border-radius:12px;background:var(--mint);color:var(--brand-dark);display:grid;place-items:center;font-weight:900}
+.dside .who b{color:#fff;font-size:13.5px;display:block;line-height:1.4}.dside .who span{font-size:11px;opacity:.75}
+.dside a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;font-size:13.5px;color:#bfe6da}
+.dside a svg{width:18px;height:18px}.dside a.on{background:rgba(255,255,255,.13);color:#fff;font-weight:700}
+.dmain{padding:24px;background:var(--bg)}
+.dhead{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.dhead h3{margin:0;font-size:18px}
+.dtools{display:flex;gap:10px;margin-inline-start:auto;flex-wrap:wrap}
+.dtools input,.dtools select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-family:inherit;font-size:13px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px}
+.kpi label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.kpi .delta{font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px}
+.up{background:#e2f6ef;color:var(--brand)} .warn{background:#fdf0d3;color:#8a6410}
+.kpi b{font-size:24px;display:block;line-height:1.5}
+.panels{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px}
+.panel h4{margin:0 0 12px;font-size:14.5px}
+.task{display:flex;align-items:center;gap:10px;font-size:13px;padding:8px 0;border-top:1px dashed var(--line)}
+.task:first-of-type{border-top:0}
+.bar{flex:1;height:7px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+table.dt{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden;font-size:13px;display:block;overflow-x:auto}
+table.dt th{background:var(--surface2);color:var(--ink2);text-align:right;padding:11px 14px;font-size:12px;white-space:nowrap}
+table.dt td{padding:10px 14px;border-top:1px solid var(--line);white-space:nowrap}
+.pill{border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700}
+.pill.ok{background:#e2f6ef;color:var(--brand)} .pill.wait{background:#fdf0d3;color:#8a6410} .pill.rev{background:#e3edfd;color:#2b5cab}
+.mini-btn{border:1px solid var(--line);background:var(--surface);color:var(--brand);border-radius:8px;padding:4px 11px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.mini-btn:hover{background:var(--brand);color:#fff}
+.newsimg{height:130px;border-radius:13px;background:linear-gradient(140deg,var(--brand),var(--brand2));display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:800;font-size:14px;margin-bottom:14px;position:relative;overflow:hidden}
+.newsimg::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.13);top:-90px;inset-inline-end:-70px}
+.loginwrap{display:grid;grid-template-columns:1fr 1fr;min-height:560px;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--surface)}
+.login-side{background:linear-gradient(160deg,var(--brand-dark),var(--brand));color:#fff;padding:44px;display:flex;flex-direction:column}
+.login-side h2{font-size:26px;line-height:1.6;margin:18px 0 10px}
+.login-side p{color:#cdeee4;font-size:14px}
+.login-form{padding:44px;display:flex;flex-direction:column;justify-content:center}
+.login-form h2{margin:0 0 6px;font-size:22px}.login-form .sub{color:var(--muted);font-size:13.5px;margin:0 0 24px}
+.field{margin-bottom:16px}.field label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+.field input{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14.5px;color:var(--ink);text-align:center;letter-spacing:.5px}
+.field input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.field .err{display:none;color:#b3261e;font-size:12.5px;margin-top:5px}
+.field.bad input{border-color:#b3261e}.field.bad .err{display:block}
+.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,80px);background:var(--brand-dark);color:#fff;border-radius:14px;padding:13px 22px;font-size:14px;font-weight:700;box-shadow:var(--shadow);opacity:0;transition:.3s;z-index:99}
+.toast.show{transform:translate(50%,0);opacity:1}
+.tl{display:grid}.tl .ev{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:17px 0;border-bottom:1px dashed var(--line)}
+.tl .yr{color:var(--brand);font-weight:900}.tl b{display:block}.tl span{color:var(--muted);font-size:13.5px}
+footer{margin-top:70px;background:var(--brand-dark);color:#a9cbc2;font-size:13.5px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;padding:48px 0 30px}
+footer h4{color:#fff;margin:0 0 14px;font-size:15px}footer a{display:block;padding:4px 0}footer a:hover{color:var(--mint)}
+.fbot{border-top:1px solid rgba(255,255,255,.12);padding:16px 0;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}.fbot .sp{margin-inline-start:auto}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s,transform .55s}.reveal.in{opacity:1;transform:none}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:980px){.grid3,.kpis{grid-template-columns:repeat(2,1fr)}.dgrid{grid-template-columns:1fr}.dside{display:none}.panels,.grid2,.loginwrap{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}nav.main{display:none}nav.main.open{display:flex;position:absolute;top:100%;inset-inline:0;background:var(--surface);flex-direction:column;padding:14px 22px;border-bottom:1px solid var(--line)}.burger{display:grid}}
+@media(max-width:560px){.grid3,.kpis,.fgrid{grid-template-columns:1fr}}
+</style></head>
+<body><div class="util"><div class="wrap"><span class="demo">نسخه نمایشی — داده‌ها ساختگی</span><span>قالب اختصاصی وردپرس سامانه خدمات رفاهی سازمانی</span><span class="sp"><span dir="ltr">info@refahyar.example.ir</span><span dir="ltr">021-00000000</span></span></div></div>
+<header id="hdr"><div class="wrap hrow">
+<a class="brand" href="index.html"><span class="mark">R</span><span><span class="name">رفاه‌یار</span><br><span class="tag">سامانه خدمات رفاهی سازمانی</span></span></a>
+<nav class="main" id="mainNav"><a href="index.html" class="">صفحه اصلی</a><a href="services.html" class="">خدمات</a><a href="plans.html" class="">طرح‌های ویژه</a><a href="dashboard.html" class="">داشبورد کارکنان</a><a href="news.html" class="">اخبار</a><a href="about.html" class="on">درباره ما</a></nav>
+<div class="hact">
+<button class="icon-btn" id="themeBtn" aria-label="حالت تیره/روشن"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+<a class="btn" href="login.html">ورود کارکنان</a>
+<button class="icon-btn burger" id="burgerBtn" aria-label="منو"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div></div></header><section class="pagehero"><div class="wrap"><div class="crumbs"><a href="index.html">صفحه اصلی</a> ‹ <span>درباره رفاه‌یار</span></div><h1>درباره رفاه‌یار</h1><p>متولی امکانات رفاهی و ورزشی سازمان؛ سامانه‌ای یکپارچه برای خدمات اعضا.</p></div></section><section class="block"><div class="wrap">
+<div class="grid2">
+<div class="reveal">
+<p style="color:var(--ink2);margin-top:0">شرکت رفاه‌یار در سال ۱۴۰۲ با هدف ساماندهی و ارتقای خدمات رفاهی کارکنان، بازنشستگان و خانواده‌های محترم سازمان تأسیس شد.</p>
+<p style="color:var(--muted)">ما به‌عنوان متولی امکانات رفاهی و ورزشی سازمان، مجموعه‌ای از خدمات متنوع شامل خرید اقساطی، تورهای گردشگری، بیمه تکمیلی، اقامتگاه و تسهیلات مالی را در اختیار اعضا قرار می‌دهیم.</p>
+<p style="color:var(--muted)">این سامانه روی قالب اختصاصی وردپرس «رفاه‌یار» اجرا می‌شود: فرانت تعاملی با حالت روشن و تیره، پنل مدیریت اختصاصی، داشبورد منابع انسانی و ماژول‌های خدماتی یکپارچه — با فونت‌های محلی و بدون نیاز به اینترنت بین‌الملل.</p>
+<div class="stats" style="box-shadow:none;margin-top:22px;border:1px solid var(--line)">
+<div class="stat"><b><span class="count" data-to="1402">۰</span></b><span>سال شروع</span></div>
+<div class="stat"><b><span class="count" data-to="120">۰</span>+</b><span>خدمت فعال</span></div>
+<div class="stat"><b><span class="count" data-to="6">۰</span></b><span>حوزه رفاهی</span></div>
+<div class="stat"><b>سراسری</b><span>پوشش خدمات</span></div></div>
+</div>
+<div class="reveal"><h3 style="margin-top:0">خط زمانی ما</h3><div class="tl">
+<div class="ev"><span class="yr">۱۴۰۲</span><span><b>شروع مسیر</b><span>تأسیس با هدف ساماندهی خدمات رفاهی کارکنان و شکل‌گیری تیم اولیه.</span></span></div>
+<div class="ev"><span class="yr">۱۴۰۳ – ۱۴۰۴</span><span><b>گسترش خدمات</b><span>راه‌اندازی خرید اقساطی، قرارداد با مراکز درمانی و آغاز خدمات اقامتگاه.</span></span></div>
+<div class="ev"><span class="yr">۱۴۰۴ – ۱۴۰۵</span><span><b>تنوع و توسعه</b><span>افزودن تورهای گردشگری، فروشگاه رفاهی، تسهیلات مالی و امکانات ورزشی.</span></span></div>
+<div class="ev"><span class="yr">امروز</span><span><b>پوشش سراسری</b><span>راه‌اندازی سامانه آنلاین خدمات رفاهی و ارتقای کیفیت بر پایه بازخورد اعضا.</span></span></div>
+</div></div></div>
+
+<div class="grid3" style="margin-top:36px">
+<div class="cardc reveal"><span class="sic"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><h3>مأموریت ما</h3><p>متولی امکانات رفاهی و ورزشی سازمان هستیم و با خدمات متنوع و باکیفیت، سطح رفاه کارکنان و خانواده‌ها را ارتقا می‌دهیم.</p></div>
+<div class="cardc reveal"><span class="sic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>چشم‌انداز ما</h3><p>تبدیل شدن به مرجع اصلی خدمات رفاهی سازمان با گسترش پوشش به تمام استان‌ها و بهره‌گیری از سامانه‌های هوشمند.</p></div>
+<div class="cardc reveal"><span class="sic"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><h3>ارزش‌های ما</h3><p>شفافیت در فرایندها، عدالت در دسترسی به خدمات و احترام به حریم خصوصی اعضا در همه مراحل.</p></div>
+</div></div></section><footer><div class="wrap">
+<div class="fgrid">
+<div><h4>رفاه‌یار</h4><p style="margin:0">سامانه خدمات رفاهی سازمانی بر پایه قالب اختصاصی وردپرس؛ خرید اقساطی، تور، بیمه، اقامتگاه و تسهیلات مالی برای خانواده بزرگ سازمان.</p></div>
+<div><h4>دسترسی سریع</h4><a href="index.html">صفحه اصلی</a><a href="about.html">درباره ما</a><a href="services.html">خدمات</a><a href="dashboard.html">داشبورد کارکنان</a></div>
+<div><h4>خدمات ما</h4><a href="service-installment.html">خرید اقساطی</a><a href="service-tours.html">تور و سفر</a><a href="service-insurance.html">بیمه تکمیلی</a><a href="service-accommodation.html">اقامتگاه</a></div>
+<div><h4>راه‌های ارتباطی</h4><p style="margin:0">تهران، خیابان نمونه، پلاک ۰۰<br><span dir="ltr">info@refahyar.example.ir</span><br><span dir="ltr">021-00000000</span><br>شنبه تا چهارشنبه، ساعت کاری اداری</p></div>
+</div>
+<div class="fbot"><span>© رفاه‌یار — نسخه نمایشی پورتفولیو</span><span class="sp">همه داده‌ها و اطلاعات تماس ساختگی‌اند.</span></div>
+</div></footer><div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  var hdr=document.getElementById('hdr'); if(hdr){addEventListener('scroll',function(){hdr.classList.toggle('scrolled',scrollY>8)},{passive:true});}
+  var tb=document.getElementById('themeBtn'); if(tb) tb.addEventListener('click',function(){document.body.classList.toggle('dark')});
+  var bb=document.getElementById('burgerBtn'); if(bb) bb.addEventListener('click',function(){document.getElementById('mainNav').classList.toggle('open')});
+  var toast=document.getElementById('toast');
+  window.RYToast=function(msg){ if(!toast) return; toast.textContent=msg; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show')},3200); };
+  function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); })},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  // counters (index stats)
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){ if(!e.isIntersecting||e.target.dataset.done) return; e.target.dataset.done=1;
+    var to=+e.target.dataset.to,t0=null; function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1300,1); e.target.textContent=fa(Math.round(to*(1-Math.pow(1-p,3)))); if(p<1)requestAnimationFrame(step);} requestAnimationFrame(step);
+  })},{threshold:.4});
+  document.querySelectorAll('.count').forEach(function(c){cio.observe(c)});
+  // service filter (services.html)
+  var chips=document.querySelectorAll('.chip[data-filter]');
+  chips.forEach(function(ch){ ch.addEventListener('click',function(){
+    chips.forEach(function(x){x.classList.remove('active')}); ch.classList.add('active');
+    var f=ch.dataset.filter;
+    document.querySelectorAll('[data-cat]').forEach(function(card){ card.style.display=(f==='all'||card.dataset.cat.split(' ').indexOf(f)>-1)?'':'none'; });
+  })});
+  // dashboard chart + filters
+  var cv=document.getElementById('ryChart');
+  if(cv){ var ctx=cv.getContext('2d'); var data=[12,18,15,22,19,26,24]; var labels=['مهر','آبان','آذر','دی','بهمن','اسفند','فروردین'];
+    function draw(){ var W=cv.width=cv.offsetWidth*2, H=cv.height=340; ctx.clearRect(0,0,W,H);
+      var max=30, pad=70, cw=(W-pad*2)/data.length;
+      ctx.strokeStyle='rgba(120,150,140,.25)'; ctx.lineWidth=1; ctx.font=(22)+'px Tahoma'; ctx.fillStyle='#7d988f';
+      for(var g=0;g<=3;g++){ var y=40+g*((H-110)/3); ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(W-pad,y); ctx.stroke(); }
+      data.forEach(function(v,i){ var h=((H-110)/max)*v, x=pad+i*cw+cw*0.22, y=H-70-h;
+        ctx.fillStyle= i===5 ? '#e5b54a' : '#0c7a63'; ctx.beginPath(); ctx.roundRect(x,y,cw*0.56,h,[10,10,0,0]); ctx.fill();
+        ctx.fillStyle='#5f7a73'; ctx.textAlign='center'; ctx.fillText(labels[i], x+cw*0.28, H-28);
+        ctx.fillStyle='#0a2a25'; ctx.font='bold 22px Tahoma'; ctx.fillText(v, x+cw*0.28, y-12); ctx.font='22px Tahoma';
+      });
+    }
+    draw(); addEventListener('resize',draw);
+  }
+  var rq=document.getElementById('rqSearch'), rs=document.getElementById('rqStatus');
+  function filterRows(){ var q=(rq?rq.value:'').trim(), s=(rs?rs.value:'all');
+    document.querySelectorAll('#rqTable tbody tr').forEach(function(tr){ var okQ=!q||tr.textContent.indexOf(q)>-1; var okS=s==='all'||tr.dataset.status===s; tr.style.display=(okQ&&okS)?'':'none'; });
+  }
+  if(rq) rq.addEventListener('input',filterRows); if(rs) rs.addEventListener('change',filterRows);
+  document.querySelectorAll('.mini-btn').forEach(function(b){ b.addEventListener('click',function(){ RYToast('این نما نمایشی است؛ در نسخه زنده، عملیات روی سامانه واقعی (وردپرس) اجرا می‌شود.'); }); });
+  // login validation
+  var form=document.getElementById('loginForm');
+  if(form){ form.addEventListener('submit',function(ev){ ev.preventDefault();
+    var nid=document.getElementById('nid').value.trim().replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[^0-9]/g,'');
+    var fld=document.getElementById('nidField'); var valid=false;
+    if(/^\d{10}$/.test(nid) && !/^([0-9])\1+$/.test(nid)){ var sum=0; for(var i=0;i<9;i++) sum+= (+nid[i])*(10-i); var r=sum%11; var chk=(r<2)?r:11-r; valid=(+nid[9]===chk); }
+    fld.classList.toggle('bad',!valid);
+    if(valid) RYToast('کد ملی معتبر تشخیص داده شد — این فرم نمایشی است و به سامانه واقعی وصل نیست.');
+    else RYToast('کد ملی معتبر نیست؛ یک کد ملی ۱۰ رقمی درست وارد کنید.');
+  });}
+})();
+</script>
+</body></html>

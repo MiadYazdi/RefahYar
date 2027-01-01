@@ -1,0 +1,40 @@
+/* ═══════════════════════════════════════════════════
+   فونت وزیرمتن — از هاست خودمان (نسخه ۳.۶۹.۰)
+
+   چرا؟ تا امروز فونت از cdn.jsdelivr.net (سرور خارجی) می‌آمد و
+   چون فایل CSS در <head> «مسدودکنندهٔ نمایش» است، روی اینترنت
+   موبایل ایران صفحه تا رسیدنِ آن سفید می‌ماند.
+
+   حالا همین فایل‌ها کنار خود قالب هستند:
+     wp-content/themes/refahyar/assets/fonts/*.woff2
+   هیچ درخواستی به بیرون از refahyar.example.ir فرستاده نمی‌شود.
+
+   نسخهٔ فونت: Vazirmatn v33.003 — پروانهٔ SIL OFL 1.1
+   طراح: صابر راستی‌کردار — https://github.com/rastikerdar/vazirmatn
+   ═══════════════════════════════════════════════════ */
+
+@font-face{
+  font-family:Vazirmatn;
+  src:url('../fonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:Vazirmatn;
+  src:url('../fonts/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight:500; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:Vazirmatn;
+  src:url('../fonts/Vazirmatn-SemiBold.woff2') format('woff2');
+  font-weight:600; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:Vazirmatn;
+  src:url('../fonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight:700; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:Vazirmatn;
+  src:url('../fonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+  font-weight:800; font-style:normal; font-display:swap;
+}

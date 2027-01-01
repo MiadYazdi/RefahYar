@@ -1,0 +1,15 @@
+/* فقط جزئیات اختصاصی فرم همایش بیمه؛ فرم و کنترل‌های مشترک از fac.css می‌آیند. */
+.pzi-card{padding:clamp(16px,3vw,28px)}
+.pzi-card h2{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.pzi-error{margin:12px 0;padding:12px 14px;border:1px solid #d76c6c;border-radius:10px;background:rgba(215,108,108,.09);color:#a13c3c}
+.pzi-form .pz-hr-ktext em{margin-inline-start:4px;color:#c94d4d;font-style:normal}
+/* گزینه‌های کوتاه «بله/خیر» هم‌عرض کادر انتخاب‌های نظرسنجی المپیاد دیده شوند. */
+.pzi-form .pzfac-yesno label{min-width:140px}
+@media(max-width:420px){.pzi-form .pzfac-yesno label{min-width:120px}}
+.pzi-optional{font-size:.9em;font-weight:400;color:var(--muted)}
+/* Match the inner answer field to the Olympic survey; .pz-hr-kpi supplies the rounded outer card. */
+.pzi-text-question .pzoly-open-answer{display:block;width:100%;min-height:86px;margin-top:10px;resize:vertical;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;line-height:1.8;box-sizing:border-box}
+.pzi-text-question .pzoly-open-answer:focus{outline:2px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:1px}
+.pzi-submit-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.pzi-submit-row>span{font-size:.86em;opacity:.7}
+

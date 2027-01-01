@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رفاه‌یار — قالب سامانه خدمات رفاهی سازمانی</title>
+<meta name="description" content="قالب اختصاصی وردپرس سامانه خدمات رفاهی سازمانی؛ داشبورد منابع انسانی، خرید اقساطی، تور، بیمه، اقامتگاه و تسهیلات.">
+<style>
+:root{
+  --bg:#f5f8f7; --surface:#ffffff; --surface2:#eef4f1; --ink:#0a2a25; --ink2:#29443e; --muted:#5f7a73;
+  --line:#dce9e3; --brand:#0c7a63; --brand2:#0a5c4b; --brand-dark:#063b32; --mint:#5fd8bc; --gold:#e5b54a;
+  --shadow:0 18px 45px rgba(6,59,50,.12); --shadow-sm:0 6px 22px rgba(6,59,50,.08); --radius:18px;
+}
+body.dark{
+  --bg:#06120f; --surface:#0c1f1b; --surface2:#102822; --ink:#e9f4f0; --ink2:#c6ddd6; --muted:#8fb3a9;
+  --line:#1c3a34; --shadow:0 18px 45px rgba(0,0,0,.45); --shadow-sm:0 6px 22px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.9;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* utility bar */
+.util{background:var(--brand-dark);color:#bfe6da;font-size:12.5px}
+.util .wrap{display:flex;gap:18px;align-items:center;padding:7px 0;flex-wrap:wrap}
+.util .demo{background:#e5b54a;color:#3d2c05;border-radius:999px;padding:1px 10px;font-weight:700;font-size:11.5px}
+.util .sp{margin-inline-start:auto;display:flex;gap:16px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+header.scrolled{box-shadow:var(--shadow-sm)}
+.hrow{display:flex;align-items:center;gap:22px;padding:13px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(140deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;box-shadow:var(--shadow-sm)}
+.brand .name{font-weight:900;font-size:19px;line-height:1.25}
+.brand .tag{font-size:11.5px;color:var(--muted);line-height:1.3}
+nav.main{display:flex;gap:24px;margin-inline-start:auto;font-size:14.5px;font-weight:600;color:var(--ink2)}
+nav.main a{padding:6px 2px;border-bottom:2px solid transparent}
+nav.main a:hover{color:var(--brand);border-color:var(--gold)}
+.hact{display:flex;gap:10px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff!important;border-radius:12px;padding:10px 20px;font-weight:700;font-size:14.5px;border:1px solid var(--brand);transition:.2s}
+.btn:hover{background:var(--brand2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--brand)!important}
+.btn.ghost:hover{background:var(--surface2)}
+.btn.light{background:#fff;color:var(--brand-dark)!important;border-color:#fff}
+.burger{display:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(720px 420px at 88% -10%,rgba(95,216,188,.35),transparent 60%),radial-gradient(560px 380px at 8% 110%,rgba(229,181,74,.28),transparent 60%),linear-gradient(150deg,var(--brand-dark),var(--brand2) 55%,var(--brand))}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;padding:70px 0 96px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#d9f6ec;border-radius:999px;padding:4px 14px;font-size:12.5px;font-weight:700}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--mint);display:inline-block}
+.hero h1{color:#fff;font-size:clamp(28px,4vw,44px);line-height:1.45;margin:18px 0 12px;font-weight:900}
+.hero h1 .gold{color:var(--gold)}
+.hero p.lead{color:#cdeee4;font-size:16.5px;margin:0 0 26px;max-width:560px}
+.trust{display:flex;align-items:center;gap:12px;margin-top:26px;color:#cdeee4;font-size:13px}
+.avatars{display:flex}
+.avatars span{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;margin-inline-start:-9px;background:var(--brand)}
+.avatars span:first-child{margin-inline-start:0;background:#b07d2a}
+.avatars span:nth-child(3){background:#2b6cb0}.avatars span:nth-child(4){background:#7a4a9e}
+
+/* browser mock */
+.browser{position:relative;background:var(--surface);border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);overflow:hidden;animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.bbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.bbar i{width:10px;height:10px;border-radius:50%}
+.burl{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:11px;color:var(--muted);padding:3px 12px;direction:ltr;text-align:left}
+.bbody{padding:18px}
+.bhero{background:linear-gradient(135deg,var(--brand),var(--brand2));border-radius:14px;padding:18px;color:#fff}
+.bhero b{font-size:16px;display:block}
+.bhero span{font-size:11.5px;color:#cdeee4}
+.bhero .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.25);margin-top:12px}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.bcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}
+.bcard .sq{width:26px;height:26px;border-radius:8px;background:var(--surface2);color:var(--brand);display:grid;place-items:center;margin-bottom:8px}
+.bcard .sq svg{width:15px;height:15px}
+.bcard b{font-size:11.5px;display:block;line-height:1.5}
+.bcard .ln{height:6px;border-radius:99px;background:var(--line);margin-top:8px}
+.float-card{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:12.5px;font-weight:700;animation:floaty 6s ease-in-out infinite}
+.float-card small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.float-card .ok{width:32px;height:32px;border-radius:50%;background:#e2f6ef;color:var(--brand);display:grid;place-items:center;flex:none}
+.fc1{bottom:-18px;inset-inline-start:-14px}
+.fc2{top:-24px;inset-inline-end:26px;animation-delay:1.4s}
+
+/* stats */
+.stats{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);margin-top:-46px;position:relative;z-index:3;overflow:hidden}
+.stat{padding:24px 14px;text-align:center;border-inline-start:1px solid var(--line)}
+.stat:first-child{border-inline-start:0}
+.stat b{font-size:27px;color:var(--brand);display:block;line-height:1.4}
+.stat b .count{font-size:27px;color:var(--brand)}
+.stat span{color:var(--muted);font-size:13px}
+
+section.block{padding:76px 0 8px}
+.sec-head{display:flex;align-items:flex-end;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+.sec-head .kicker{color:var(--brand);font-weight:800;font-size:13px;letter-spacing:.02em}
+.sec-head h2{margin:2px 0 4px;font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.5}
+.sec-head p{margin:0;color:var(--muted);max-width:560px;font-size:14.5px}
+.sec-head .more{margin-inline-start:auto;font-weight:700;color:var(--brand);font-size:14px}
+
+/* services */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;transition:.25s;position:relative}
+.scard:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand)}
+.scard .sic{width:54px;height:54px;border-radius:15px;background:var(--surface2);color:var(--brand);display:grid;place-items:center;margin-bottom:16px}
+.scard:hover .sic{background:var(--brand);color:#fff}
+.scard h3{margin:0 0 6px;font-size:17.5px}
+.scard p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.scard .lnk{color:var(--brand);font-weight:700;font-size:13.5px;display:inline-flex;gap:6px;align-items:center}
+.scard .lnk svg{width:16px;height:16px;transition:.2s}
+.scard:hover .lnk svg{transform:translateX(-4px)}
+
+/* tabs */
+.tabs{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm);overflow:hidden}
+.tablist{display:flex;gap:6px;padding:14px 16px 0;flex-wrap:wrap}
+.tablist button{border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:999px;padding:8px 18px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.tablist button.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.tabpanel{display:none;padding:30px;grid-template-columns:1.05fr .95fr;gap:36px}
+.tabpanel.active{display:grid}
+.tabpanel h3{margin:0 0 8px;font-size:21px}
+.tabpanel .desc{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+.feats{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;font-size:14px}
+.feats li{display:flex;gap:9px;align-items:flex-start}
+.feats svg{color:var(--brand);width:19px;height:19px;margin-top:4px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:12px 16px;font-size:13.5px}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;margin-top:2px}
+.step b{display:block;font-size:14px}
+.step span{color:var(--muted)}
+.viz{border-radius:16px;background:linear-gradient(150deg,var(--brand-dark),var(--brand));color:#fff;padding:26px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.viz::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(95,216,188,.18);top:-140px;inset-inline-end:-120px}
+.viz .big{font-size:44px;font-weight:900;line-height:1.3}
+.viz small{color:#cdeee4;position:relative;z-index:1}
+.viz .chip{align-self:flex-start;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;margin-bottom:auto;position:relative;z-index:1}
+
+/* dashboard showcase */
+.dash{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.dashbar{display:flex;align-items:center;gap:10px;background:var(--surface2);border-bottom:1px solid var(--line);padding:10px 16px;font-size:12px;color:var(--muted)}
+.dashbar i{width:10px;height:10px;border-radius:50%}
+.dgrid{display:grid;grid-template-columns:210px 1fr;min-height:430px}
+.dside{background:var(--brand-dark);color:#bfe6da;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.dside .who{display:flex;gap:10px;align-items:center;padding:4px 8px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.dside .who .av{width:38px;height:38px;border-radius:12px;background:var(--mint);color:var(--brand-dark);display:grid;place-items:center;font-weight:900}
+.dside .who b{color:#fff;font-size:13.5px;display:block;line-height:1.4}
+.dside .who span{font-size:11px;opacity:.75}
+.dside a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;font-size:13.5px;color:#bfe6da}
+.dside a svg{width:18px;height:18px}
+.dside a.on{background:rgba(255,255,255,.12);color:#fff;font-weight:700}
+.dside a:hover{background:rgba(255,255,255,.09)}
+.dmain{padding:22px;background:var(--bg)}
+.dmain .dhead{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.dmain .dhead h3{margin:0;font-size:18px}
+.dmain .dhead .search{margin-inline-start:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--muted);font-size:12.5px;display:flex;gap:8px;align-items:center;min-width:210px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px}
+.kpi label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.kpi .delta{font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px}
+.up{background:#e2f6ef;color:var(--brand)} .warn{background:#fdf0d3;color:#8a6410}
+.kpi b{font-size:24px;display:block;line-height:1.5}
+.kpi svg.spark{width:100%;height:30px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden;font-size:13px}
+th{background:var(--surface2);color:var(--ink2);text-align:right;padding:11px 14px;font-size:12px}
+td{padding:11px 14px;border-top:1px solid var(--line)}
+.pill{border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700}
+.pill.ok{background:#e2f6ef;color:var(--brand)} .pill.wait{background:#fdf0d3;color:#8a6410} .pill.rev{background:#e3edfd;color:#2b5cab}
+.dnote{font-size:11.5px;color:var(--muted);margin-top:10px}
+
+/* about + timeline */
+.about{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.about p{color:var(--ink2);font-size:15px;margin:0 0 14px}
+.tl{display:grid;gap:0}
+.tl .ev{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.tl .ev:last-child{border-bottom:0}
+.tl .yr{color:var(--brand);font-weight:900;font-size:15px}
+.tl b{display:block;font-size:15px}
+.tl span{color:var(--muted);font-size:13.5px}
+
+/* cta */
+.cta{margin:70px 0 0;border-radius:24px;background:linear-gradient(135deg,var(--brand-dark),var(--brand));color:#fff;padding:44px;display:flex;gap:26px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(229,181,74,.18);bottom:-220px;inset-inline-end:-120px}
+.cta h2{margin:0 0 6px;font-size:24px}
+.cta p{margin:0;color:#cdeee4;font-size:14.5px;max-width:560px;position:relative;z-index:1}
+.cta .btn{margin-inline-start:auto;position:relative;z-index:1}
+
+footer{margin-top:70px;background:var(--brand-dark);color:#a9cbc2;font-size:13.5px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;padding:48px 0 30px}
+footer h4{color:#fff;margin:0 0 14px;font-size:15px}
+footer a{display:block;padding:4px 0}
+footer a:hover{color:var(--mint)}
+.fbot{border-top:1px solid rgba(255,255,255,.12);padding:16px 0;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
+.fbot .sp{margin-inline-start:auto}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px}
+  .sgrid{grid-template-columns:repeat(2,1fr)} .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-top:1px solid var(--line)} .tabpanel{grid-template-columns:1fr}
+  .dgrid{grid-template-columns:1fr} .dside{display:none}
+  .kpis{grid-template-columns:repeat(2,1fr)} .about{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr} nav.main{display:none}
+  nav.main.open{display:flex;position:absolute;top:100%;inset-inline:0;background:var(--surface);flex-direction:column;padding:14px 22px;border-bottom:1px solid var(--line)}
+  .burger{display:grid}
+}
+@media(max-width:560px){.sgrid,.kpis,.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="util"><div class="wrap">
+  <span class="demo">نسخه نمایشی — داده‌ها ساختگی</span>
+  <span>قالب اختصاصی وردپرس سامانه خدمات رفاهی سازمانی</span>
+  <span class="sp"><span dir="ltr">info@refahyar.example.ir</span><span dir="ltr">021-00000000</span></span>
+</div></div>
+
+<header id="hdr"><div class="wrap hrow">
+  <a class="brand" href="index.html">
+    <span class="mark">R</span>
+    <span><span class="name">رفاه‌یار</span><br><span class="tag">سامانه خدمات رفاهی سازمانی</span></span>
+  </a>
+  <nav class="main" id="mainNav">
+    <a href="index.html">صفحه اصلی</a><a href="services.html">خدمات</a><a href="plans.html">طرح‌های ویژه</a><a href="dashboard.html">داشبورد کارکنان</a><a href="news.html">اخبار</a><a href="about.html">درباره ما</a>
+  </nav>
+  <div class="hact">
+    <button class="icon-btn" id="themeBtn" aria-label="حالت تیره/روشن" title="حالت تیره/روشن">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a class="btn" href="login.html">ورود کارکنان</a>
+    <button class="icon-btn burger" id="burgerBtn" aria-label="منو"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow"><i></i> سامانه یکپارچه خدمات رفاهی اعضا</span>
+    <h1>رفاه شما، مأموریت ماست؛<br>همه خدمات رفاهی، <span class="gold">در یک سامانه</span></h1>
+    <p class="lead">ارائه‌دهنده خدمات متنوع رفاهی شامل خرید اقساطی، تورهای گردشگری، بیمه تکمیلی، اقامتگاه و تسهیلات مالی برای کارکنان، بازنشستگان و خانواده‌های محترم سازمان.</p>
+    <div class="rowbtns" style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn light" href="services.html">مشاهده خدمات
+        <svg class="ic" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      <a class="btn" href="plans.html" style="background:transparent;border-color:rgba(255,255,255,.6)">طرح‌های ویژه</a>
+    </div>
+    <div class="trust">
+      <span class="avatars"><span>ع</span><span>س</span><span>م</span><span>ن</span></span>
+      <span><b style="color:#fff">۱۲۰+ خدمت فعال</b> برای هزاران عضو سازمان در سراسر کشور</span>
+    </div>
+  </div>
+
+  <div style="position:relative">
+    <div class="browser">
+      <div class="bbar"><i style="background:#e0655f"></i><i style="background:#e5b54a"></i><i style="background:#3fae7a"></i><span class="burl">refahyar.example.ir</span></div>
+      <div class="bbody">
+        <div class="bhero"><b>خدمات رفاهی، ساده و در دسترس</b><span>خرید اقساطی · تور · بیمه · اقامتگاه · تسهیلات</span><span class="bar" style="width:72%"></span><span class="bar" style="width:48%"></span></div>
+        <div class="bgrid">
+          <div class="bcard"><span class="sq"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><b>خرید اقساطی</b><span class="ln" style="width:85%"></span><span class="ln" style="width:60%"></span></div>
+          <div class="bcard"><span class="sq"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><b>تور و سفر</b><span class="ln" style="width:80%"></span><span class="ln" style="width:55%"></span></div>
+          <div class="bcard"><span class="sq"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><b>بیمه تکمیلی</b><span class="ln" style="width:88%"></span><span class="ln" style="width:62%"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="float-card fc1"><span class="ok"><svg class="ic" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>درخواست خرید اقساطی تأیید شد<small>۲ دقیقه پیش · قسط اول ثبت شد</small></span></div>
+    <div class="float-card fc2"><span class="ok"><svg class="ic" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><span>رزرو اقامتگاه ثبت شد<small>مهمانسرای مرکزی · ۳ شب</small></span></div>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="stats reveal">
+  <div class="stat"><b><span class="count" data-to="1402">۰</span></b><span>سال شروع نسخه نمونه</span></div>
+  <div class="stat"><b><span class="count" data-to="120">۰</span>+</b><span>خدمت فعال برای اعضا</span></div>
+  <div class="stat"><b><span class="count" data-to="6">۰</span></b><span>حوزه خدمات رفاهی</span></div>
+  <div class="stat"><b>سراسری</b><span>پوشش خدمات در کشور</span></div>
+</div></div>
+
+<section class="block" id="services"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><span class="kicker">— خدمات ما</span><h2>مجموعه‌ای کامل از خدمات رفاهی</h2>
+    <p>شرایط ویژه اعضا، فرایند آنلاین و پیگیری لحظه‌ای هر درخواست از پنل کاربری.</p></div>
+    <a class="more" href="services.html">همه طرح‌ها ←</a>
+  </div>
+  <div class="sgrid">
+    <article class="scard reveal"><span class="sic"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><h3>خرید اقساطی</h3><p>خرید کالای دیجیتال، لوازم خانگی و سایر اقلام با اقساط بلندمدت و بدون بهره.</p><a class="lnk" href="service-installment.html">جزئیات بیشتر <svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a></article>
+    <article class="scard reveal"><span class="sic"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><h3>تور و سفر</h3><p>تورهای داخلی و خارجی، سفرهای زیارتی با تخفیف ویژه اعضا.</p><a class="lnk" href="service-tours.html">جزئیات بیشتر <svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a></article>
+    <article class="scard reveal"><span class="sic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>بیمه تکمیلی</h3><p>پوشش کامل درمانی برای شما و خانواده با شبکه گسترده مراکز درمانی طرف قرارداد.</p><a class="lnk" href="service-insurance.html">جزئیات بیشتر <svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a></article>
+    <article class="scard reveal"><span class="sic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01M12 7h.01"/></svg></span><h3>اقامتگاه</h3><p>رزرو مهمانسراها و ویلاهای سازمانی در سراسر کشور با تعرفه ترجیحی اعضا.</p><a class="lnk" href="service-accommodation.html">جزئیات بیشتر <svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a></article>
+    <article class="scard reveal"><span class="sic"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span><h3>فروشگاه رفاهی</h3><p>خرید کالاهای اساسی با قیمت مناسب و پرداخت اقساطی از فروشگاه سازمان.</p><a class="lnk" href="service-shop.html">جزئیات بیشتر <svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a></article>
+    <article class="scard reveal"><span class="sic"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg></span><h3>تسهیلات و وام</h3><p>وام‌های قرض‌الحسنه با کمترین کارمزد و بازپرداخت آسان و شفاف.</p><a class="lnk" href="service-loans.html">جزئیات بیشتر <svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a></article>
+  </div>
+</div></section>
+
+<section class="block" id="plans"><div class="wrap">
+  <div class="sec-head reveal"><div><span class="kicker">— طرح‌های ویژه</span><h2>فرایند هر خدمت، شفاف و مرحله‌ای</h2>
+  <p>یکی از طرح‌ها را انتخاب کنید؛ مراحل، مزایا و نحوه پیگیری هر خدمت را ببینید.</p></div></div>
+
+  <div class="tabs reveal">
+    <div class="tablist" role="tablist">
+      <button class="active" data-tab="0">خرید اقساطی</button>
+      <button data-tab="1">تور و سفر</button>
+      <button data-tab="2">بیمه تکمیلی</button>
+      <button data-tab="3">اقامتگاه</button>
+    </div>
+
+    <div class="tabpanel active">
+      <div><h3>خرید اقساطی کالا</h3><p class="desc">با طرح خرید اقساطی رفاه‌یار، می‌توانید کالاهای مورد نیاز خود را بدون پرداخت نقدی تهیه کنید و هزینه آن را در اقساط ماهانه پرداخت نمایید.</p>
+      <ul class="feats">
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>بدون بهره و با اقساط تا ۲۴ ماه</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تنوع کالا؛ از لوازم خانگی تا دیجیتال و طلا</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>پیگیری وضعیت درخواست از پنل کاربری</li>
+      </ul><a class="btn" href="service-installment.html">ثبت درخواست خرید</a></div>
+      <div><div class="steps">
+        <div class="step"><span class="n">۱</span><span><b>ثبت درخواست</b><span>فرم درخواست را در سامانه تکمیل کنید.</span></span></div>
+        <div class="step"><span class="n">۲</span><span><b>بررسی و تأیید</b><span>درخواست ظرف ۴۸ ساعت بررسی می‌شود.</span></span></div>
+        <div class="step"><span class="n">۳</span><span><b>تحویل کالا</b><span>پس از تأیید، کالا ارسال می‌گردد.</span></span></div>
+      </div><div class="viz" style="margin-top:14px;min-height:120px"><span class="chip">بدون بهره</span><span class="big">۲۴ ماه</span><small>بازپرداخت بلندمدت اقساط</small></div></div>
+    </div>
+
+    <div class="tabpanel">
+      <div><h3>تورهای گردشگری</h3><p class="desc">تورهای داخلی و خارجی با کیفیت بالا و قیمت ویژه اعضا؛ از سفرهای زیارتی تا تورهای تفریحی داخلی و خارجی.</p>
+      <ul class="feats">
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>بیش از ۳۰ مقصد داخلی و خارجی</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>امکان همراهی خانواده در تور خانوادگی</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>رزرو و پرداخت آنلاین نقدی یا اقساطی</li>
+      </ul><a class="btn" href="service-tours.html">مشاهده تورها</a></div>
+      <div><div class="steps">
+        <div class="step"><span class="n">۱</span><span><b>انتخاب تور</b><span>از لیست تورهای فعال انتخاب کنید.</span></span></div>
+        <div class="step"><span class="n">۲</span><span><b>رزرو و پرداخت</b><span>با پرداخت اقساطی یا نقدی رزرو کنید.</span></span></div>
+        <div class="step"><span class="n">۳</span><span><b>دریافت بلیط</b><span>مدارک سفر برای شما ارسال می‌شود.</span></span></div>
+      </div><div class="viz" style="margin-top:14px;min-height:120px"><span class="chip">ویژه اعضا</span><span class="big">۳۰+</span><small>مقصد داخلی و خارجی</small></div></div>
+    </div>
+
+    <div class="tabpanel">
+      <div><h3>بیمه درمان تکمیلی</h3><p class="desc">پوشش کامل هزینه‌های درمانی شما و خانواده با گسترده‌ترین شبکه بیمارستان‌ها و مراکز درمانی طرف قرارداد.</p>
+      <ul class="feats">
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>بیش از ۵۰۰ مرکز درمانی طرف قرارداد</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>پوشش دندانپزشکی، عینک و سمعک</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>صدور آنلاین بیمه‌نامه و کارت بیمه</li>
+      </ul><a class="btn" href="service-insurance.html">ثبت‌نام بیمه</a></div>
+      <div><div class="steps">
+        <div class="step"><span class="n">۱</span><span><b>ثبت‌نام</b><span>فرم عضویت را تکمیل و ارسال کنید.</span></span></div>
+        <div class="step"><span class="n">۲</span><span><b>صدور بیمه‌نامه</b><span>کارت بیمه شما صادر می‌شود.</span></span></div>
+        <div class="step"><span class="n">۳</span><span><b>استفاده از خدمات</b><span>به مراکز طرف قرارداد مراجعه کنید.</span></span></div>
+      </div><div class="viz" style="margin-top:14px;min-height:120px"><span class="chip">پوشش کامل</span><span class="big">۵۰۰+</span><small>مرکز درمانی طرف قرارداد</small></div></div>
+    </div>
+
+    <div class="tabpanel">
+      <div><h3>مهمانسرا و اقامتگاه</h3><p class="desc">رزرو مهمانسراهای سازمانی و ویلاهای تفریحی در شهرهای مختلف کشور با نرخ ترجیحی و امکانات کامل.</p>
+      <ul class="feats">
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>مهمانسرا در بیش از ۲۰ استان</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>رزرو آنلاین با انتخاب تاریخ و پرداخت</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>اتاق‌های مجهز با امکانات کامل رفاهی</li>
+      </ul><a class="btn" href="service-accommodation.html">رزرو اقامتگاه</a></div>
+      <div><div class="steps">
+        <div class="step"><span class="n">۱</span><span><b>انتخاب مقصد</b><span>شهر و تاریخ اقامت را مشخص کنید.</span></span></div>
+        <div class="step"><span class="n">۲</span><span><b>رزرو و پرداخت</b><span>از طریق سامانه رزرو آنلاین کنید.</span></span></div>
+        <div class="step"><span class="n">۳</span><span><b>تحویل اتاق</b><span>با کارت شناسایی مراجعه فرمایید.</span></span></div>
+      </div><div class="viz" style="margin-top:14px;min-height:120px"><span class="chip">تعرفه اعضا</span><span class="big">۲۰+</span><small>استان تحت پوشش</small></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="dashboard"><div class="wrap">
+  <div class="sec-head reveal"><div><span class="kicker">— داشبورد کارکنان</span><h2>پنل مدیریت منابع انسانی، یکجا</h2>
+  <p>داشبورد اختصاصی قالب با منوی دسترسی‌محور، شاخص‌های کلیدی، گزارش‌گیری و مدیریت عملیات سازمان.</p></div></div>
+
+  <div class="dash reveal">
+    <div class="dashbar"><i style="background:#e0655f"></i><i style="background:#e5b54a"></i><i style="background:#3fae7a"></i><span style="margin-inline-start:8px" dir="ltr">refahyar.example.ir/hr/</span><span class="pill ok" style="margin-inline-start:auto">نمای نمایشی — داده نمونه</span></div>
+    <div class="dgrid">
+      <aside class="dside">
+        <div class="who"><span class="av">م</span><span><b>مدیر سامانه</b><span>دسترسی کامل مدیریتی</span></span></div>
+        <a class="on" href="dashboard.html"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>داشبورد</a>
+        <a href="dashboard.html"><svg class="ic" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>کارکنان و اعضا</a>
+        <a href="dashboard.html"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>تسهیلات و اقساط</a>
+        <a href="dashboard.html"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>اقامتگاه و تور</a>
+        <a href="dashboard.html"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>گزارش‌ها</a>
+        <a href="dashboard.html"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>نظرسنجی و پیامک</a>
+        <a href="dashboard.html" style="margin-top:auto"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>تنظیمات قالب</a>
+      </aside>
+      <div class="dmain">
+        <div class="dhead"><h3>کارتابل سامانه خدمات کارکنان</h3>
+          <span class="search"><svg class="ic" style="width:16px;height:16px" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>جست‌وجوی عضو، درخواست یا گزارش…</span></div>
+        <div class="kpis">
+          <div class="kpi"><label>درخواست‌های امروز <span class="delta up">+۱۲٪</span></label><b>۲۴</b><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,24 18,19 36,21 54,14 72,16 90,8 100,10" fill="none" stroke="#0c7a63" stroke-width="2.5"/></svg></div>
+          <div class="kpi"><label>اقساط فعال <span class="delta up">+۸٪</span></label><b>۱۸۴</b><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,20 18,22 36,16 54,18 72,12 90,13 100,7" fill="none" stroke="#0c7a63" stroke-width="2.5"/></svg></div>
+          <div class="kpi"><label>اعضای سامانه <span class="delta warn">نمونه</span></label><b>۱٬۲۴۰</b><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,25 18,22 36,23 54,17 72,18 90,13 100,12" fill="none" stroke="#b07d2a" stroke-width="2.5"/></svg></div>
+          <div class="kpi"><label>رضایت اعضا <span class="delta up">+۳٪</span></label><b>۹۴٪</b><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,18 18,16 36,18 54,12 72,13 90,8 100,9" fill="none" stroke="#0c7a63" stroke-width="2.5"/></svg></div>
+        </div>
+        <table>
+          <tr><th>عضو</th><th>نوع درخواست</th><th>وضعیت</th><th>تاریخ</th></tr>
+          <tr><td>علی رضایی</td><td>خرید اقساطی — لوازم خانگی</td><td><span class="pill ok">تأیید شده</span></td><td>۱۴۰۵/۰۹/۱۲</td></tr>
+          <tr><td>سارا محمدی</td><td>رزرو اقامتگاه — ۳ شب</td><td><span class="pill rev">در حال بررسی</span></td><td>۱۴۰۵/۰۹/۱۱</td></tr>
+          <tr><td>محمد کریمی</td><td>ثبت‌نام بیمه تکمیلی خانواده</td><td><span class="pill ok">تأیید شده</span></td><td>۱۴۰۵/۰۹/۱۰</td></tr>
+          <tr><td>فاطمه حسینی</td><td>تور گردشگری — خانواده</td><td><span class="pill wait">در انتظار پرداخت</span></td><td>۱۴۰۵/۰۹/۰۹</td></tr>
+        </table>
+        <p class="dnote">نمای نمایشی داشبورد کارکنان قالب رفاه‌یار — همه نام‌ها و اعداد ساختگی‌اند. کنترل دسترسی هر بخش سمت سرور انجام می‌شود.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="about"><div class="wrap">
+  <div class="sec-head reveal"><div><span class="kicker">— درباره ما</span><h2>ما که هستیم؟</h2></div></div>
+  <div class="about">
+    <div class="reveal">
+      <p>شرکت رفاه‌یار در سال ۱۴۰۲ با هدف ساماندهی و ارتقای خدمات رفاهی کارکنان، بازنشستگان و خانواده‌های محترم سازمان تأسیس شد.</p>
+      <p>ما به‌عنوان متولی امکانات رفاهی و ورزشی سازمان، مجموعه‌ای از خدمات متنوع شامل خرید اقساطی، تورهای گردشگری، بیمه تکمیلی، اقامتگاه و تسهیلات مالی را در اختیار اعضا قرار می‌دهیم.</p>
+      <p>این سامانه روی قالب اختصاصی وردپرس «رفاه‌یار» اجرا می‌شود: فرانت تعاملی با حالت روشن و تیره، پنل مدیریت اختصاصی، داشبورد منابع انسانی و ماژول‌های خدماتی یکپارچه — با فونت‌های محلی و بدون نیاز به اینترنت بین‌الملل.</p>
+      <a class="btn" href="services.html" style="margin-top:8px">آشنایی با خدمات</a>
+    </div>
+    <div class="tl reveal">
+      <div class="ev"><span class="yr">۱۴۰۲</span><span><b>شروع مسیر</b><span>تأسیس و تدوین برنامه راهبردی خدمات رفاهی</span></span></div>
+      <div class="ev"><span class="yr">۱۴۰۳ – ۱۴۰۴</span><span><b>گسترش خدمات</b><span>راه‌اندازی خرید اقساطی، بیمه تکمیلی و اقامتگاه</span></span></div>
+      <div class="ev"><span class="yr">۱۴۰۴ – ۱۴۰۵</span><span><b>تنوع و توسعه</b><span>افزودن تورها، فروشگاه رفاهی و تسهیلات مالی</span></span></div>
+      <div class="ev"><span class="yr">امروز</span><span><b>پوشش سراسری</b><span>راه‌اندازی سامانه آنلاین و ارتقای کیفیت بر پایه بازخورد اعضا</span></span></div>
+    </div>
+  </div>
+
+  <div class="cta reveal">
+    <div><h2>خدمات رفاهی، ساده و در دسترس</h2><p>همه طرح‌ها، درخواست‌ها و پیگیری‌ها در یک سامانه یکپارچه؛ برای اعضا، کارکنان و مدیران سازمان.</p></div>
+    <a class="btn light" href="dashboard.html">مشاهده داشبورد کارکنان</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><h4>رفاه‌یار</h4><p style="margin:0">سامانه خدمات رفاهی سازمانی بر پایه قالب اختصاصی وردپرس؛ خرید اقساطی، تور، بیمه، اقامتگاه و تسهیلات مالی برای خانواده بزرگ سازمان.</p></div>
+    <div><h4>دسترسی سریع</h4><a href="index.html">صفحه اصلی</a><a href="about.html">درباره ما</a><a href="services.html">خدمات</a><a href="dashboard.html">داشبورد کارکنان</a></div>
+    <div><h4>خدمات ما</h4><a href="service-installment.html">خرید اقساطی</a><a href="service-tours.html">تور و سفر</a><a href="service-insurance.html">بیمه تکمیلی</a><a href="service-accommodation.html">اقامتگاه</a></div>
+    <div><h4>راه‌های ارتباطی</h4><p style="margin:0">تهران، خیابان نمونه، پلاک ۰۰<br><span dir="ltr">info@refahyar.example.ir</span><br><span dir="ltr">021-00000000</span><br>شنبه تا چهارشنبه، ساعت کاری اداری</p></div>
+  </div>
+  <div class="fbot"><span>© رفاه‌یار — نسخه نمایشی پورتفولیو</span><span class="sp">همه داده‌ها و اطلاعات تماس ساختگی‌اند.</span></div>
+</div></footer>
+
+<script>
+(function(){
+  var hdr=document.getElementById('hdr');
+  addEventListener('scroll',function(){hdr.classList.toggle('scrolled',scrollY>8)},{passive:true});
+  document.getElementById('themeBtn').addEventListener('click',function(){document.body.classList.toggle('dark')});
+  document.getElementById('burgerBtn').addEventListener('click',function(){document.getElementById('mainNav').classList.toggle('open')});
+
+  var tabs=[].slice.call(document.querySelectorAll('.tablist button'));
+  var panels=[].slice.call(document.querySelectorAll('.tabpanel'));
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.remove('active')}); panels.forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active'); panels[+b.dataset.tab].classList.add('active');
+  })});
+
+  function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+  function animateCount(el){
+    var to=+el.dataset.to, t0=null;
+    function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1400,1); var eased=1-Math.pow(1-p,3);
+      el.textContent=fa(Math.round(to*eased)); if(p<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in');
+      e.target.querySelectorAll('.count').forEach(function(c){ if(!c.dataset.done){c.dataset.done=1;animateCount(c)} });
+    }})},{threshold:.18});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

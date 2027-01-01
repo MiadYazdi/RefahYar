@@ -1,0 +1,102 @@
+/* ═══════════════════════════════════════════════════════════
+   🖨 چاپ تمیز و بدون هدررفت کاغذ — نسخه ۳.۴۶.۰
+
+   خواستهٔ کارفرما:
+     «پرینتش رو یک صفحه — الان فقط یه متن کوچیک رفته صفحه دوم
+      الکی شده، اینم درست کن»
+
+   چه چیزی کاغذ را هدر می‌داد؟ اندازه‌گیری واقعی روی برگهٔ
+   «نتایج نظرسنجی» (۱۳ سؤال + ۱۲ نفر) نشان داد:
+
+     .page   padding-top : 116px  ← جای هدر ثابتِ سایت که در
+                                     چاپ اصلاً دیده نمی‌شود!
+     .container padding  : 40px بالا + 80px پایین
+     هر ردیف جدول        : 53px (برای کاغذ خیلی بلند)
+     فاصلهٔ تیترها        : 24px بالا
+     مجموع هدررفت        : حدود ۵۰۰ پیکسل = نزدیک نصف یک صفحهٔ A4
+
+   نتیجه: محتوایی که راحت در یک صفحه جا می‌شد، دو صفحه می‌شد و
+   صفحهٔ دوم فقط چند خط داشت.
+
+   این پرونده فقط داخل @media print اثر دارد؛ ظاهر سایت
+   دست‌نخورده می‌ماند.
+   ═══════════════════════════════════════════════════════════ */
+
+@media print {
+
+	/* ── ۱) حاشیهٔ کاغذ ── */
+	@page { size: A4; margin: 10mm; }
+
+	/* ── ۲) دور ریختن فضاهای بی‌مصرف ── */
+	html, body { height: auto !important; background: #fff !important; }
+
+	.page {
+		padding-top: 0 !important;      /* جای هدر ثابت — در چاپ لازم نیست */
+		padding-bottom: 0 !important;
+		margin: 0 !important;
+	}
+	.container,
+	.pz-hr-wrap {
+		padding: 0 !important;
+		margin: 0 auto !important;
+		max-width: none !important;
+		width: auto !important;
+	}
+	.pz-hr-card,
+	.pzc-wrap .pz-hr-card {
+		margin: 0 0 8px !important;
+		padding: 0 !important;
+		border: 0 !important;
+		box-shadow: none !important;
+		background: #fff !important;
+	}
+	.aurora, .to-top, .pz-cw, .pz-scrim, .hdr-nav { display: none !important; }
+
+	/* ── ۳) فشرده‌سازی محتوا ── */
+	body { font-size: 10pt; line-height: 1.55; color: #000 !important; }
+
+	h2 { font-size: 13pt !important; margin: 0 0 6px !important; }
+	h3, .pzh-sv-h3 { font-size: 11pt !important; margin: 10px 0 6px !important;
+		padding-bottom: 4px !important; }
+
+	.pzh-sv-head { margin-bottom: 8px !important; padding-bottom: 6px !important; }
+	.pzh-sv-foot { margin-top: 10px !important; padding-top: 6px !important;
+		font-size: 8.5pt !important; }
+
+	.pzh-sv-tbl table,
+	.pzh-car-table,
+	.pz-hr-pdtable table { font-size: 9pt !important; }
+
+	.pzh-sv-tbl th, .pzh-sv-tbl td,
+	.pzh-car-table th, .pzh-car-table td,
+	.pz-hr-pdtable th, .pz-hr-pdtable td { padding: 4px 7px !important; }
+
+	.pzh-sv-meter { height: 8px !important; }
+
+	/* ── ۴) نشکستن بدموقع ── */
+	thead { display: table-header-group; }   /* سربرگ در هر صفحه تکرار شود */
+	tfoot { display: table-footer-group; }
+	tr, .pzh-sv-q, .pzc-rev, .pz-hr-card,
+	.pzh-doc, .pzh-car-card { break-inside: avoid; page-break-inside: avoid; }
+	h2, h3, .pzh-sv-h3 { break-after: avoid; page-break-after: avoid; }
+	p, li { orphans: 3; widows: 3; }
+
+	/* آخرین عنصر نباید با حاشیهٔ خودش یک صفحهٔ خالی بسازد */
+	.pz-hr-wrap > *:last-child,
+	.pz-hr-card > *:last-child { margin-bottom: 0 !important; }
+
+	/* ── ۵) چیزهایی که اصلاً نباید چاپ شوند ── */
+	.no-print, .pzh-sv-bar, .pzh-back, .pz-hr-back-link, .pzh-pager,
+	.pz-hr-user, .pzc-user, .pzc-actions, .pzc-steps, .pzc-alert,
+	.site-header, .site-footer, #wpadminbar, .pz-loginbtn,
+	.pzh-car-tools, .pzh-zip-group, .pzh-doc-rot,
+	.pzc-doc-act, .pzc-crumb, .pzc-locked { display: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════
+   وقتی جاوااسکریپت برای جا کردن در یک صفحه کوچک می‌کند،
+   این کلاس روی ریشهٔ چاپ می‌نشیند (جزئیات در pz-print.js)
+   ═══════════════════════════════════════════════════ */
+@media print {
+	.pz-fit { zoom: var(--pz-fit, 1); }
+}

@@ -1,0 +1,145 @@
+/* ═══════════════════════════════════════════════════════════
+   🏆 نظرسنجی برگزاری سومین دوره المپیاد فوتسال آقایان — استایل مکمل · نسخه ۶.۱۶.۱
+   استایل پایهٔ فرم، ستاره‌ها (.pz-sv-stars) و دکمه‌های بله/خیر (.pzfac-yesno)
+   از assets/css/fac.css و کشویی‌های گرادیان (.pzc-sel) از assets/css/pz-select.css می‌آید.
+   ═══════════════════════════════════════════════════════════ */
+
+/* جلوگیری از بریده شدن کشویی (.pzc-sel-menu) توسط مرز کارت (.pz-hr-card) و رفع تداخل label */
+.pzc-wrap .pz-hr-card:not(.pzc-profile),
+.pz-hr-card:has(.pzc-sel.open),
+.pz-hr-card:has(.pzfac-pop.open) {
+	overflow: visible;
+}
+.pzc-wrap label.pzfac-f {
+	margin-top: 0;
+	margin-bottom: 0;
+	color: var(--ink);
+}
+.pzfac-f:has(.pzc-sel.open),
+.pzfac-row:has(.pzc-sel.open) {
+	position: relative;
+	z-index: 50;
+}
+
+/* گزینه‌های چندانتخابی سؤال ۱۱ (هم‌سبک با .pzfac-yesno) */
+.pzfutsal-checks {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 10px;
+	width: 100%;
+	margin-top: 10px;
+}
+.pzfutsal-checks label {
+	display: flex !important;
+	align-items: center;
+	gap: 9px;
+	cursor: pointer;
+	margin: 0 !important;
+	padding: 10px 14px;
+	border-radius: 11px;
+	font-size: 13.5px;
+	color: var(--ink);
+	background: var(--bg, #f4f8f9);
+	border: 1px solid var(--line, rgba(0,0,0,.14));
+	transition: border-color .18s, background .18s;
+}
+html[data-theme="dark"] .pzfutsal-checks label {
+	background: #0d1a20;
+	border-color: rgba(255,255,255,.14);
+}
+.pzfutsal-checks input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+	margin: 0;
+	padding: 0 !important;
+	width: 18px !important;
+	height: 18px !important;
+	min-width: 0 !important;
+	flex: 0 0 auto;
+	border-radius: 5px;
+	border: 2px solid var(--line, rgba(0,0,0,.28));
+	background: transparent;
+	display: inline-grid;
+	place-content: center;
+	cursor: pointer;
+	transition: border-color .18s, background .18s;
+}
+html[data-theme="dark"] .pzfutsal-checks input[type="checkbox"] {
+	border-color: rgba(255,255,255,.28);
+}
+.pzfutsal-checks input[type="checkbox"]::before {
+	content: "✓";
+	font-size: 12px;
+	font-weight: 800;
+	color: #fff;
+	transform: scale(0);
+	transition: transform .15s;
+	line-height: 1;
+}
+.pzfutsal-checks input[type="checkbox"]:checked {
+	border-color: var(--brand, #2e9f8b);
+	background: var(--brand, #2e9f8b);
+}
+.pzfutsal-checks input[type="checkbox"]:checked::before {
+	transform: scale(1);
+}
+.pzfutsal-checks label:has(input:checked) {
+	border-color: var(--brand, #2e9f8b);
+	background: color-mix(in srgb, var(--brand, #2e9f8b) 10%, transparent);
+	font-weight: 700;
+}
+
+/* زیربخش ستاره‌های سؤال ۱۰ (برنامه‌های گردشگری) */
+.pzfutsal-q10-sub {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-top: 10px;
+	padding-top: 12px;
+	border-top: 1px dashed var(--line, rgba(255,255,255,.14));
+}
+.pzfutsal-q10-sub > span {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+/* جدول فهرست ارزیابی‌های فوتسال در کارتابل (/hr/?view=futsal) */
+.pzh-car-table.pzh-futsal-list { min-width: 1180px; }
+.pzh-car-table.pzh-futsal-list th:nth-child(1), .pzh-car-table.pzh-futsal-list td:nth-child(1) { width: 46px; }
+.pzh-car-table.pzh-futsal-list th:nth-child(2), .pzh-car-table.pzh-futsal-list td:nth-child(2) { width: 155px; }
+.pzh-car-table.pzh-futsal-list th:nth-child(3), .pzh-car-table.pzh-futsal-list td:nth-child(3) { width: 110px; }
+.pzh-car-table.pzh-futsal-list th:nth-child(4), .pzh-car-table.pzh-futsal-list td:nth-child(4) { width: 115px; }
+.pzh-car-table.pzh-futsal-list th:nth-child(5), .pzh-car-table.pzh-futsal-list td:nth-child(5) { width: 95px; }
+.pzh-car-table.pzh-futsal-list th:nth-child(6), .pzh-car-table.pzh-futsal-list td:nth-child(6) { width: 165px; }
+.pzh-car-table.pzh-futsal-list th:nth-child(7), .pzh-car-table.pzh-futsal-list td:nth-child(7) { width: 95px; }
+.pzh-car-table.pzh-futsal-list th:nth-child(8), .pzh-car-table.pzh-futsal-list td:nth-child(8) { width: 115px; }
+.pzh-car-table.pzh-futsal-list th:nth-child(9), .pzh-car-table.pzh-futsal-list td:nth-child(9) { width: 135px; }
+.pzh-car-table.pzh-futsal-list thead th:nth-child(10), .pzh-car-table.pzh-futsal-list td:nth-child(10) { width: 150px; }
+
+/* واکنش‌گرایی روی گوشی ۴۱۲px (قانون ۱۵) */
+@media (max-width: 700px) {
+	.pzfutsal-checks {
+		grid-template-columns: 1fr;
+	}
+	.pzfutsal-q10-sub {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+/* ☀️ ۶.۱۶.۸ — وضوح کامل گزینه‌های المپیاد فوتسال آقایان در حالت روز */
+html[data-theme="light"] .pzfutsal-checks label {
+	border: 1.5px solid rgba(19,92,125,.36);
+	background: #f6fbfc;
+}
+html[data-theme="light"] .pzfutsal-checks input[type="checkbox"] {
+	border-color: rgba(19,92,125,.55);
+}
+
+/* نسخهٔ پرسش‌نامهٔ مصوب: محورها و بازخورد متنی */
+.pzfutsal-axis-title{flex:1 1 100%;margin:20px 0 2px;padding:10px 13px;border-inline-start:4px solid var(--brand);border-radius:8px;background:color-mix(in srgb,var(--brand) 10%,var(--surface));color:var(--ink);font-size:15px}
+.pzfutsal-check-hint{display:block;width:100%;margin-top:5px;color:var(--muted)}
+.pzfutsal-open-answer{width:100%;min-height:86px;margin-top:10px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;line-height:1.8}

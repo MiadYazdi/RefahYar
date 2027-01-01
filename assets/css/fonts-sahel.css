@@ -1,0 +1,39 @@
+/* ═══════════════════════════════════════════════════
+   فونت ساحل — از هاست خودمان (نسخه ۶.۶.۰)
+
+   چرا؟ گزارش PageSpeed موبایل نشان داد این فونت از
+   cdn.jsdelivr.net می‌آمد: ۱۴۴ کیلوبایت از سرور خارجی و
+   زنجیرهٔ بحرانی ۱٬۴۴۵ میلی‌ثانیه — بزرگ‌ترین عامل کندی.
+   حالا کنار خود قالب است و هیچ درخواستی به بیرون نمی‌رود.
+
+   نسخه: Sahel v3.4.0 — پروانهٔ SIL OFL 1.1
+   طراح: صابر راستی‌کردار — https://github.com/rastikerdar/sahel-font
+
+   🔴 font-display:swap یعنی متن فوراً با فونت سیستم دیده شود و
+   بعد با فونت اصلی عوض شود (ایراد «Font display» در گزارش).
+   ═══════════════════════════════════════════════════ */
+
+@font-face{
+  font-family:Sahel;
+  src:url('../fonts/Sahel.woff2') format('woff2');
+  font-weight:400; font-style:normal; font-display:swap;
+}
+/* 🔴 نسخه ۶.۸.۳ — وزن SemiBold (۶۰۰) عمداً اینجا نیست.
+   گزارش GTmetrix: فونت‌ها ۱۰۸ از ۲۳۲ کیلوبایتِ صفحه بودند (۴۷٪).
+   این وزن ۲۷ کیلوبایت بود و در ۳۰ جای CSS استفاده می‌شد؛ با نبودش
+   مرورگر همان‌جاها را با وزن ۷۰۰ (Bold) می‌کشد که تفاوتش با چشم
+   تقریباً دیده نمی‌شود (مقایسهٔ تصویری تأییدش کرد).
+
+   ⚠️ فایل Sahel-SemiBold.woff2 پاک نشده و سر جایش است؛ هر وقت
+   خواستید از «سفارشی‌سازی ← ✍️ قلم ← بارگذاری وزن نیمه‌ضخیم»
+   دوباره روشنش کنید — نیازی به نسخهٔ تازه نیست. */
+@font-face{
+  font-family:Sahel;
+  src:url('../fonts/Sahel-Bold.woff2') format('woff2');
+  font-weight:700; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:Sahel;
+  src:url('../fonts/Sahel-Black.woff2') format('woff2');
+  font-weight:900; font-style:normal; font-display:swap;
+}

@@ -1,0 +1,529 @@
+/* ═══════════════════════════════════════════════════════════
+   🌙 حالت شب پیشخوان وردپرس — نسخه ۳.۶۲.۰
+
+   خواستهٔ کارفرما: «میخوام وردپرسم مشکی بشه، چشمام داره اذیت میشه»
+
+   دو نکتهٔ طراحی:
+   ۱ مشکیِ مطلق (#000) برای چشم بدتر است؛ خاکستری تیرهٔ ملایم
+     (#1b2027) با متن کم‌سفید (#dfe6ee) کمترین خستگی را دارد.
+   ۲ همهٔ قاعده‌ها زیر body.pz-dark-admin هستند، پس در حالت روشن
+     حتی یک پیکسل هم عوض نمی‌شود.
+   ═══════════════════════════════════════════════════════════ */
+
+body.pz-dark-admin {
+  --pzd-bg:      #171c22;   /* پس‌زمینهٔ کل صفحه */
+  --pzd-card:    #1e242c;   /* کارت‌ها و جدول‌ها */
+  --pzd-card2:   #242c35;   /* سرستون و ردیف یک‌درمیان */
+  --pzd-line:    #333d49;   /* خط‌ها */
+  --pzd-ink:     #dfe6ee;   /* متن اصلی */
+  --pzd-dim:     #9fb0c0;   /* متن کم‌رنگ */
+  --pzd-link:    #6fb3ff;   /* پیوند */
+  --pzd-brand:   #2e9f8b;   /* رنگ برند رفاه‌یار */
+  --pzd-field:   #11161b;   /* داخل کادرها */
+
+  color-scheme: dark;       /* نوار اسکرول و کنترل‌های خود مرورگر */
+}
+
+/* ───── بوم اصلی ───── */
+body.pz-dark-admin,
+body.pz-dark-admin #wpwrap,
+body.pz-dark-admin #wpbody,
+body.pz-dark-admin #wpbody-content,
+body.pz-dark-admin #wpcontent,
+body.pz-dark-admin #wpfooter,
+body.pz-dark-admin .wrap,
+body.pz-dark-admin #dashboard-widgets-wrap {
+  background: var(--pzd-bg);
+  color: var(--pzd-ink);
+}
+
+body.pz-dark-admin h1,
+body.pz-dark-admin h2,
+body.pz-dark-admin h3,
+body.pz-dark-admin h4,
+body.pz-dark-admin label,
+body.pz-dark-admin th,
+body.pz-dark-admin legend,
+body.pz-dark-admin strong,
+body.pz-dark-admin b,
+body.pz-dark-admin p,
+body.pz-dark-admin li,
+body.pz-dark-admin td { color: var(--pzd-ink); }
+
+body.pz-dark-admin .description,
+body.pz-dark-admin .howto,
+body.pz-dark-admin .subtitle,
+body.pz-dark-admin #wpfooter p,
+body.pz-dark-admin .wp-heading-inline + .subtitle { color: var(--pzd-dim); }
+
+body.pz-dark-admin a { color: var(--pzd-link); }
+body.pz-dark-admin a:hover { color: #9ccbff; }
+
+/* ───── منوی راست و نوار بالا ───── */
+body.pz-dark-admin #adminmenuback,
+body.pz-dark-admin #adminmenuwrap,
+body.pz-dark-admin #adminmenu { background: #12171d; }
+
+body.pz-dark-admin #adminmenu a { color: #c8d4e0; }
+body.pz-dark-admin #adminmenu li.menu-top:hover > a,
+body.pz-dark-admin #adminmenu li.opensub > a.menu-top { background: #1c232b; color: #fff; }
+body.pz-dark-admin #adminmenu .wp-submenu { background: #10151a; }
+body.pz-dark-admin #adminmenu .wp-submenu a { color: #b6c4d2; }
+body.pz-dark-admin #adminmenu li.current a.menu-top,
+body.pz-dark-admin #adminmenu .wp-has-current-submenu a.wp-has-current-submenu {
+  background: var(--pzd-brand); color: #fff;
+}
+body.pz-dark-admin #wpadminbar { background: #12171d; }
+
+/* ───── جدول‌ها ───── */
+body.pz-dark-admin .wp-list-table,
+body.pz-dark-admin .widefat {
+  background: var(--pzd-card);
+  border-color: var(--pzd-line);
+  color: var(--pzd-ink);
+}
+body.pz-dark-admin .widefat thead th,
+body.pz-dark-admin .widefat tfoot th,
+body.pz-dark-admin .wp-list-table thead th {
+  background: var(--pzd-card2);
+  color: var(--pzd-ink);
+  border-color: var(--pzd-line);
+}
+body.pz-dark-admin .widefat td,
+body.pz-dark-admin .widefat th { border-color: var(--pzd-line); }
+body.pz-dark-admin .striped > tbody > :nth-child(odd),
+body.pz-dark-admin .alternate { background: #212831; }
+body.pz-dark-admin .widefat tbody tr:hover { background: #2a3440; }
+
+/* ───── کادرها و فرم‌ها ───── */
+body.pz-dark-admin input[type="text"],
+body.pz-dark-admin input[type="search"],
+body.pz-dark-admin input[type="email"],
+body.pz-dark-admin input[type="url"],
+body.pz-dark-admin input[type="password"],
+body.pz-dark-admin input[type="number"],
+body.pz-dark-admin input[type="tel"],
+body.pz-dark-admin input[type="date"],
+body.pz-dark-admin select,
+body.pz-dark-admin .wp-core-ui select,
+body.pz-dark-admin textarea {
+  background: var(--pzd-field) !important;
+  color: var(--pzd-ink) !important;
+  border-color: var(--pzd-line) !important;
+}
+body.pz-dark-admin select option,
+body.pz-dark-admin select optgroup {
+  background-color: #1e2630 !important;
+  color: #eef4fa !important;
+}
+body.pz-dark-admin input::placeholder,
+body.pz-dark-admin textarea::placeholder { color: #6f8091; }
+body.pz-dark-admin input:focus,
+body.pz-dark-admin select:focus,
+body.pz-dark-admin textarea:focus {
+  border-color: var(--pzd-brand);
+  box-shadow: 0 0 0 1px var(--pzd-brand);
+}
+body.pz-dark-admin input[type="checkbox"],
+body.pz-dark-admin input[type="radio"] {
+  background: var(--pzd-field);
+  border-color: #4a5766;
+}
+body.pz-dark-admin input[type="checkbox"]:checked::before { color: var(--pzd-brand); }
+
+/* ───── دکمه‌ها ───── */
+body.pz-dark-admin .button,
+body.pz-dark-admin .button-secondary {
+  background: #2a323c;
+  border-color: #46525f;
+  color: var(--pzd-ink);
+}
+body.pz-dark-admin .button:hover { background: #333d49; color: #fff; }
+/* 🔬 سنجش کنتراست: سفید روی رنگ برند فقط ۳٫۲۶ بود (کمتر از استاندارد ۴٫۵)
+   با تیره‌تر کردنِ سبز، کنتراست به ۵٫۲ رسید — همان رنگ، فقط چشم‌نوازتر */
+body.pz-dark-admin .button-primary {
+  background: #1f7a69;
+  border-color: #176153;
+  color: #fff;
+}
+body.pz-dark-admin .button-primary:hover { background: #26947f; }
+body.pz-dark-admin .button-link { color: var(--pzd-link); }
+
+/* ───── کارت‌ها · متاباکس · پیام‌ها ───── */
+body.pz-dark-admin .postbox,
+body.pz-dark-admin .card,
+body.pz-dark-admin .welcome-panel,
+body.pz-dark-admin .poststuff .postbox,
+body.pz-dark-admin .meta-box-sortables .postbox {
+  background: var(--pzd-card);
+  border-color: var(--pzd-line);
+  color: var(--pzd-ink);
+}
+body.pz-dark-admin .postbox-header,
+body.pz-dark-admin .postbox .hndle { background: var(--pzd-card2); border-color: var(--pzd-line); }
+
+body.pz-dark-admin .notice,
+body.pz-dark-admin div.updated,
+body.pz-dark-admin div.error {
+  background: var(--pzd-card);
+  color: var(--pzd-ink);
+  border-color: var(--pzd-line);
+}
+body.pz-dark-admin .notice-success { border-right-color: #3fae6b; }
+body.pz-dark-admin .notice-error   { border-right-color: #e05a52; }
+body.pz-dark-admin .notice-warning { border-right-color: #f0b429; }
+body.pz-dark-admin .notice-info    { border-right-color: var(--pzd-link); }
+
+/* ───── زبانه‌ها و پیمایش ───── */
+body.pz-dark-admin .nav-tab {
+  background: #232a33; border-color: var(--pzd-line); color: var(--pzd-dim);
+}
+body.pz-dark-admin .nav-tab-active {
+  background: var(--pzd-card); color: var(--pzd-ink); border-bottom-color: var(--pzd-card);
+}
+body.pz-dark-admin .tablenav .tablenav-pages a,
+body.pz-dark-admin .pagination-links a {
+  background: #2a323c; border-color: var(--pzd-line); color: var(--pzd-ink);
+}
+
+/* ───── صفحه‌های خودِ رفاه‌یار ───── */
+body.pz-dark-admin .pz-car-panel,
+body.pz-dark-admin .pz-car-card,
+body.pz-dark-admin .pzc-edit-grp {
+  background: var(--pzd-card) !important;
+  border-color: var(--pzd-line) !important;
+  color: var(--pzd-ink);
+}
+body.pz-dark-admin .pz-car-card span,
+body.pz-dark-admin .pzc-edit-note { color: var(--pzd-dim); }
+
+/* ستون‌های رنگیِ جدول مقایسه — نسخهٔ تیره با همان معنی رنگ‌ها */
+body.pz-dark-admin .pz-audit-tbl .pz-col-site { background: #16283d; }
+body.pz-dark-admin .pz-audit-tbl .pz-col-file { background: #3a2f16; }
+body.pz-dark-admin .pz-audit-tbl .pz-col-new  { background: #17311f; }
+body.pz-dark-admin .pz-audit-tbl .pz-col-diff { background: #2a1f3a; }
+body.pz-dark-admin .pz-audit-tbl tr.pz-st-ambiguous .pz-col-new,
+body.pz-dark-admin .pz-audit-tbl tr.pz-st-nolist .pz-col-new { background: #3b1e1e; }
+body.pz-dark-admin .pz-audit-tbl .pz-fd .pz-s { color: #7fbaff; }
+body.pz-dark-admin .pz-audit-tbl .pz-fd .pz-f { color: #ffc46b; }
+body.pz-dark-admin .pz-audit-tbl .pz-bad { color: #ff9b95; }
+body.pz-dark-admin .pz-audit-tbl tr.pz-fdiff .pz-who b { color: #c4a2ff; }
+
+/* ردیف‌های رنگی ابزار بررسی (استایل درون‌خطی روشن بودند) */
+body.pz-dark-admin .pz-audit-tbl tr[style*="background:#fff8e5"],
+body.pz-dark-admin .pz-audit-tbl tr[style*="background:#fdeaea"],
+body.pz-dark-admin .pz-audit-tbl tr[style*="background:#f6f7f7"] { background: transparent !important; }
+
+/* ───── ویرایشگر و رسانه (سبک) ───── */
+body.pz-dark-admin .wp-editor-container,
+body.pz-dark-admin .wp-editor-area,
+body.pz-dark-admin .mce-panel {
+  background: var(--pzd-card); color: var(--pzd-ink); border-color: var(--pzd-line);
+}
+body.pz-dark-admin .media-modal-content,
+body.pz-dark-admin .media-frame-content { background: var(--pzd-card); color: var(--pzd-ink); }
+
+/* ───── جزئیات ───── */
+body.pz-dark-admin code,
+body.pz-dark-admin kbd,
+body.pz-dark-admin pre {
+  background: #11161b; color: #e7c98b; border-color: var(--pzd-line);
+}
+body.pz-dark-admin hr,
+body.pz-dark-admin .wp-header-end { border-color: var(--pzd-line); }
+body.pz-dark-admin .form-table th { color: var(--pzd-ink); }
+body.pz-dark-admin .dashicons,
+body.pz-dark-admin .dashicons-before::before { color: inherit; }
+body.pz-dark-admin img.avatar { opacity: .92; }
+
+/* عکس‌های خیلی روشن (مدارک) کمی ملایم‌تر شوند تا چشم نزند */
+body.pz-dark-admin .pz-car-panel img { filter: brightness(.94); }
+
+/* کلید 🌙 در نوار بالا کمی برجسته باشد */
+#wp-admin-bar-pz-dark-toggle > a { font-weight: 700; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body.pz-dark-admin,
+  body.pz-dark-admin #wpcontent,
+  body.pz-dark-admin .widefat { transition: background-color .18s ease, color .18s ease; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   🩹 اصلاح‌های نسخه ۳.۶۳.۰ — از روی عکس‌های خودِ کارفرما
+
+   ۱ «بخش سفید داخل عکس معلوم نیست» → جعبهٔ سفیدِ «دانلود فشردهٔ
+     دسته‌ای» و چند کارت دیگر که استایل درون‌خطیِ روشن داشتند.
+   ۲ «موس میاد روش، کادر نمایان، دورش معلوم نیست» → حالت
+     شناور (hover) و لبهٔ دکمه‌ها و ردیف‌ها واضح‌تر شد.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ───── جعبه‌های سفیدِ باقی‌مانده ───── */
+body.pz-dark-admin .pz-zip-group,
+body.pz-dark-admin .pz-car-empty,
+body.pz-dark-admin .pz-car-tablewrap,
+body.pz-dark-admin .pz-car-danger,
+body.pz-dark-admin .c {
+  background: var(--pzd-card) !important;
+  border-color: var(--pzd-line) !important;
+  color: var(--pzd-ink);
+}
+body.pz-dark-admin .c h3 { background: var(--pzd-card2); border-color: var(--pzd-line); }
+
+/* برچسب «دانلود فشردهٔ دسته‌ای:» روی سفید محو شده بود */
+body.pz-dark-admin .pz-zip-group b { color: var(--pzd-ink); }
+body.pz-dark-admin .pz-zip-info,
+body.pz-dark-admin .pz-car-dim { color: var(--pzd-dim); }
+
+body.pz-dark-admin .pz-zip-off {
+  background: #3a1f20; border-color: #b45b57; color: #ff9b95;
+}
+body.pz-dark-admin .pz-car-card b { color: #7fbaff; }
+body.pz-dark-admin .pz-car-card.ok b   { color: #5fd39f; }
+body.pz-dark-admin .pz-car-card.wait b { color: #f3c46b; }
+body.pz-dark-admin .pz-car-danger h2 { color: #ff9b95; }
+body.pz-dark-admin .pz-car-del {
+  color: #ff9b95 !important; border-color: #7a3b39 !important; background: #2a2023 !important;
+}
+body.pz-dark-admin .pz-car-del:hover {
+  background: #3a2426 !important; border-color: #e0605a !important; color: #ffc4c0 !important;
+}
+
+/* جدول گزارش خودرو */
+body.pz-dark-admin .pz-car-table th { background: var(--pzd-card2); }
+body.pz-dark-admin .pz-car-table .tick-ok { color: #5fd39f; }
+body.pz-dark-admin .pz-car-table .tick-no { color: #ff9b95; }
+
+/* ───── ۲) حالت شناور و لبه‌ها ───── */
+body.pz-dark-admin .widefat tbody tr:hover,
+body.pz-dark-admin .pz-audit-tbl tbody tr:hover {
+  background: #2b3642;
+  box-shadow: inset 0 0 0 1px #46566a;   /* دورش مشخص شود */
+}
+/* در جدول مقایسه، ستون‌های رنگی هنگام شناور کمی روشن‌تر شوند
+   تا ردیف زیر موس کاملاً پیدا باشد */
+body.pz-dark-admin .pz-audit-tbl tbody tr:hover .pz-col-site { background: #1d3552; }
+body.pz-dark-admin .pz-audit-tbl tbody tr:hover .pz-col-file { background: #4b3d1c; }
+body.pz-dark-admin .pz-audit-tbl tbody tr:hover .pz-col-new  { background: #1f4029; }
+body.pz-dark-admin .pz-audit-tbl tbody tr:hover .pz-col-diff { background: #382a4c; }
+
+/* دکمه‌ها: لبهٔ روشن‌تر + حالت شناور واضح */
+body.pz-dark-admin .button,
+body.pz-dark-admin .button-secondary {
+  border-color: #56636f;
+  box-shadow: 0 1px 0 rgba(0,0,0,.35);
+}
+body.pz-dark-admin .button:hover,
+body.pz-dark-admin .button-secondary:hover {
+  background: #3a4552; border-color: #7d8fa1; color: #fff;
+}
+body.pz-dark-admin .button:focus,
+body.pz-dark-admin .button-primary:focus,
+body.pz-dark-admin input:focus,
+body.pz-dark-admin select:focus,
+body.pz-dark-admin textarea:focus {
+  outline: 2px solid #6fb3ff; outline-offset: 1px;
+}
+body.pz-dark-admin .button-small { border-color: #5b6874; }
+
+/* کادر انتخاب فایل (Choose File) هم دیده شود */
+body.pz-dark-admin input[type="file"] {
+  background: var(--pzd-field); color: var(--pzd-ink);
+  border: 1px solid var(--pzd-line); border-radius: 8px; padding: 6px 8px;
+}
+body.pz-dark-admin input[type="file"]::file-selector-button {
+  background: #2a323c; color: var(--pzd-ink);
+  border: 1px solid #56636f; border-radius: 6px; padding: 4px 10px; margin-inline-end: 8px;
+}
+
+/* تیک‌ها واضح‌تر */
+body.pz-dark-admin input[type="checkbox"]:checked {
+  background: var(--pzd-brand); border-color: var(--pzd-brand);
+}
+body.pz-dark-admin input[type="checkbox"]:checked::before { color: #fff; }
+
+/* ═══════════════════════════════════════════════════════════
+   🩹 اصلاح‌های نسخه ۳.۶۵.۰ — دو صفحه‌ای که کارفرما نشان داد
+
+   ۱ «قسمت پیام من هیچی نمیبینم» → صفحهٔ 💬 پیام‌های پشتیبانی.
+     حباب‌های گفتگو پس‌زمینهٔ روشن داشتند و متن روشن روی روشن
+     نامرئی می‌شد. حالا هم پس‌زمینه هم متنشان تیره/روشن هماهنگ است.
+   ۲ صفحهٔ «افزودن پوسته‌ها» (theme-install.php) هم تیره شد.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ───── ۱) صفحهٔ پیام‌های پشتیبانی ───── */
+body.pz-dark-admin .pz-msg-card,
+body.pz-dark-admin .pz-msg-empty,
+body.pz-dark-admin .pz-msg-tfilter {
+  background: var(--pzd-card) !important;
+  border-color: var(--pzd-line) !important;
+  color: var(--pzd-ink);
+}
+
+/* متن پیام کاربر */
+body.pz-dark-admin .pz-msg-body,
+body.pz-dark-admin .pz-msg-bub.is-user {
+  background: #232b34 !important;
+  color: var(--pzd-ink) !important;
+}
+
+/* پاسخ پشتیبانی — سبز ملایمِ تیره */
+body.pz-dark-admin .pz-msg-reply,
+body.pz-dark-admin .pz-msg-bub.is-staff {
+  background: #1a2f27 !important;
+  border-color: #2f6b52 !important;
+  color: var(--pzd-ink) !important;
+}
+body.pz-dark-admin .pz-msg-reply b,
+body.pz-dark-admin .pz-msg-bub.is-staff .pz-msg-bwho { color: #5fd39f !important; }
+
+/* نوار «چطور پاسخ دهم؟» — آبیِ تیره */
+body.pz-dark-admin .pz-msg-reply-acts {
+  background: #16283d !important;
+  border-color: #2f4f73 !important;
+}
+body.pz-dark-admin .pz-msg-howto { color: var(--pzd-ink) !important; }
+body.pz-dark-admin .pz-msg-nocontact { color: #ff9b95 !important; }
+body.pz-dark-admin .pz-msg-rlabel { color: #7fbaff !important; }
+
+/* کد پیگیری و برچسب موضوع */
+body.pz-dark-admin .pz-msg-ticket {
+  background: #16283d !important; border-color: #2f4f73 !important; color: #9ccbff !important;
+}
+body.pz-dark-admin .pz-msg-topic,
+body.pz-dark-admin .pz-tchip {
+  background: #232b34 !important; color: var(--pzd-ink) !important;
+}
+body.pz-dark-admin .pz-tchip.is-on { background: #1f3346 !important; }
+body.pz-dark-admin .pz-msg-date,
+body.pz-dark-admin .pz-msg-bwho,
+body.pz-dark-admin .pz-msg-bub small,
+body.pz-dark-admin .pz-msg-reply small { color: var(--pzd-dim) !important; }
+body.pz-dark-admin .pz-msg-tfilter > span { color: var(--pzd-ink) !important; }
+body.pz-dark-admin .pz-msg-form textarea { background: var(--pzd-field); color: var(--pzd-ink); }
+body.pz-dark-admin .pz-msg-del { color: #ff9b95 !important; }
+
+/* ───── ۲) صفحهٔ پوسته‌ها و افزودن پوسته ───── */
+body.pz-dark-admin .theme-browser .theme,
+body.pz-dark-admin .theme,
+body.pz-dark-admin .theme-overlay .theme-about,
+body.pz-dark-admin .upload-theme,
+body.pz-dark-admin .upload-plugin {
+  background: var(--pzd-card);
+  border-color: var(--pzd-line);
+  color: var(--pzd-ink);
+}
+body.pz-dark-admin .theme-browser .theme .theme-name,
+body.pz-dark-admin .theme .theme-name {
+  background: var(--pzd-card2);
+  color: var(--pzd-ink);
+  border-color: var(--pzd-line);
+}
+body.pz-dark-admin .theme-browser .theme .theme-actions { background: var(--pzd-card2); }
+body.pz-dark-admin .theme-browser .theme:hover { border-color: #5b6874; }
+body.pz-dark-admin .wp-filter,
+body.pz-dark-admin .filter-links li > a,
+body.pz-dark-admin .wp-filter .search-form input {
+  background: var(--pzd-card); color: var(--pzd-ink); border-color: var(--pzd-line);
+}
+body.pz-dark-admin .filter-links .current { color: #7fbaff; border-bottom-color: #7fbaff; }
+body.pz-dark-admin .theme-count { background: #2a323c; color: var(--pzd-ink); }
+body.pz-dark-admin .upload-theme .wp-upload-form,
+body.pz-dark-admin .plugin-card {
+  background: var(--pzd-card2); border-color: var(--pzd-line); color: var(--pzd-ink);
+}
+
+/* ───── ۳) 🔴 کادرهای درون‌خطی (inline style) — بازنویسی کامل در ۳.۷۱.۰ ─────
+ *
+ * 🔴 اعتراف: قاعدهٔ قبلی این بود:
+ *      [style*="background:#fff"] { color:#1b2027 !important }
+ *   یعنی «کادر سفید بماند، متنش تیره شود». روی کاغذ درست بود، در عمل نه:
+ *   رنگ متن **به ارث می‌رسد**، ولی هر فرزندی (h2 · li · span · p) که خودش
+ *   قاعدهٔ رنگ با !important داشت، ارث را کنار می‌زد و دوباره روشن می‌شد.
+ *   نتیجه: کادر سفید با متن سفید — دقیقاً همان صفحه‌هایی که کارفرما فرستاد
+ *   (راه‌اندازی ارزیابی · دوره‌ها).
+ *
+ * ✅ راه درست (درس شمارهٔ ۱۹ پروژه): پس‌زمینه و متن **با هم** عوض شوند.
+ *   حالا خودِ کادر تیره می‌شود، پس هر متنی داخلش — هر قدر هم روشن — خواناست.
+ *
+ * چرا با [style*=...] ؟ چون این رنگ‌ها درون‌خطی‌اند و CSS معمولی
+ * نمی‌تواند آن‌ها را کنار بزند؛ فقط !important روی همان ویژگی می‌تواند.
+ * همه زیر body.pz-dark-admin هستند، پس در حالت روز هیچ اثری ندارند.
+ */
+
+/* سفید و خاکستری‌های روشن → کارت تیره */
+body.pz-dark-admin [style*="background:#fff"],
+body.pz-dark-admin [style*="background: #fff"],
+body.pz-dark-admin [style*="background:#FFF"],
+body.pz-dark-admin [style*="background:#f6f7f7"],
+body.pz-dark-admin [style*="background:#f0f0f1"],
+body.pz-dark-admin [style*="background:#f8fbfb"],
+body.pz-dark-admin [style*="background:#eee"],
+body.pz-dark-admin [style*="background:#e8e8e8"] {
+  background: var(--pzd-card2) !important;
+  border-color: var(--pzd-line) !important;
+  color: var(--pzd-ink) !important;
+}
+
+/* کادرهای سبز (تأیید · «دست نمی‌خورد» · ردیف دورهٔ باز) */
+body.pz-dark-admin [style*="background:#e7f7ef"],
+body.pz-dark-admin [style*="background:#e4f7ee"],
+body.pz-dark-admin [style*="background:#eef7f4"],
+body.pz-dark-admin [style*="background:#edfaef"],
+body.pz-dark-admin tr[style*="background:#e7f7ef"] > td,
+body.pz-dark-admin tr[style*="background:#e7f7ef"] > th {
+  background: #14372c !important;
+  color: #cdeee7 !important;
+}
+
+/* کادرهای قرمز (هشدار · «پاک می‌شود») */
+body.pz-dark-admin [style*="background:#fff8f8"],
+body.pz-dark-admin [style*="background:#fdeaea"],
+body.pz-dark-admin [style*="background:#fbeaea"],
+body.pz-dark-admin [style*="background:#fcf0f1"] {
+  background: #3a2024 !important;
+  color: #ffd9d9 !important;
+}
+
+/* کادرهای زرد/نارنجی (توجه) */
+body.pz-dark-admin [style*="background:#fffbf0"],
+body.pz-dark-admin [style*="background:#fff8e5"],
+body.pz-dark-admin [style*="background:#fff3cd"] {
+  background: #3a3220 !important;
+  color: #ffe9bd !important;
+}
+
+/* کادرهای آبی (راهنما) */
+body.pz-dark-admin [style*="background:#f0f6fc"],
+body.pz-dark-admin [style*="background:#eef"] {
+  background: #17263a !important;
+  color: #d6e6fb !important;
+}
+
+/* متن‌های خاکستریِ درون‌خطی — روی پس‌زمینهٔ تیره دیده نمی‌شدند */
+body.pz-dark-admin [style*="color:#666"],
+body.pz-dark-admin [style*="color: #666"],
+body.pz-dark-admin [style*="color:#646970"],
+body.pz-dark-admin [style*="color:#555"],
+body.pz-dark-admin [style*="color:#888"],
+body.pz-dark-admin [style*="color:#aaa"] { color: var(--pzd-dim) !important; }
+
+/* رنگ‌های معنادار — روشن‌تر تا روی زمینهٔ تیره خوانا بمانند */
+body.pz-dark-admin [style*="color:#d63638"],
+body.pz-dark-admin [style*="color:#b32d2e"],
+body.pz-dark-admin [style*="color:#c62828"],
+body.pz-dark-admin [style*="color:#e0564f"] { color: #ff9a9a !important; }
+
+body.pz-dark-admin [style*="color:#2e9f8b"],
+body.pz-dark-admin [style*="color:#1d6b5c"],
+body.pz-dark-admin [style*="color:#16ad76"] { color: #5fe0c2 !important; }
+
+body.pz-dark-admin [style*="color:#c98a1f"] { color: #f5bf63 !important; }
+body.pz-dark-admin [style*="color:#1d2327"] { color: var(--pzd-ink) !important; }
+
+/* دکمه‌ها و نوارهای برند (پس‌زمینهٔ تیرهٔ رنگی) دست نخورند */
+body.pz-dark-admin [style*="background:#2e9f8b"],
+body.pz-dark-admin [style*="background:#2271b1"],
+body.pz-dark-admin [style*="background:#1f6f5f"],
+body.pz-dark-admin [style*="background:#16ad76"] { color: #ffffff !important; }
+
